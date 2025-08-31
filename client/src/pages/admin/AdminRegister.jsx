@@ -8,6 +8,8 @@ const AdminRegister = () => {
   const [showPassword, setShowPassword] = useState(false);
    const [successMessage, setSuccessMessage] = useState(""); 
    const [errorMessage, seterrorMessage] = useState('')
+   
+
 
      const [loading, setLoading] = useState(false)
   const navigate = useNavigate();
@@ -18,6 +20,7 @@ const AdminRegister = () => {
     confirmPassword: "",
     agreeToTerms: false,
   });
+
 
 
 
@@ -33,6 +36,8 @@ const AdminRegister = () => {
 
 const handleSubmit = async (e) => {
   e.preventDefault();
+  const backendUrl = import.meta.env.BACKEND_URL ;
+   console.log(backendUrl);
   if (formData.password !== formData.confirmPassword) {
     seterrorMessage("Passwords don't match!");
     return;
@@ -41,7 +46,7 @@ const handleSubmit = async (e) => {
 
   try {
 
-    const backendUrl = import.meta.env.BACKEND_URL ;
+   
     const response = await axios.post(`${backendUrl}/admin/register`, {
       fullname: formData.name, 
       email: formData.email,
