@@ -5,7 +5,7 @@ require('dotenv').config()
 const ConnectDb = require('./db/db')
 // calling the function we exported from db.js
 ConnectDb()
-const Port = process.env.Port 
+const Port = process.env.PORT || 8000
 
 const server = http.createServer(app)
 
