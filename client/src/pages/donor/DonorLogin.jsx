@@ -24,7 +24,7 @@ const DonorLogin = () => {
     setLoading(true);
     
     try {
-       const backendUrl = process.env.VITE_BACKEND_URL ;
+       const backendUrl = import.meta.env.VITE_BACKEND_URL ;
       const response = await axios.post(`${backendUrl}/donor/login`, {
         email: formData.email,
         password: formData.password

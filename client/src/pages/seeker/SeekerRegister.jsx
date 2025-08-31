@@ -9,6 +9,8 @@ const SeekerRegister = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+    
   const [formData, setFormData] = useState({
     fullname: "",
     email: "",
@@ -42,7 +44,8 @@ const SeekerRegister = () => {
     setLoading(true);
     
     try {
-     const backendUrl = process.env.VITE_BACKEND_URL ;
+     const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    //  console.log(backendUrl);
       const response = await axios.post(`${backendUrl}/seeker/register`, {
         fullname: formData.fullname,
         email: formData.email,
