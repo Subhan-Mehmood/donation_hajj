@@ -40,7 +40,8 @@ const handleSubmit = async (e) => {
    setLoading(true)
 
   try {
-    const backendUrl = import.meta.env.BACKEND_URL || "http://localhost:8000";
+
+    const backendUrl = import.meta.env.BACKEND_URL ;
     const response = await axios.post(`${backendUrl}/admin/register`, {
       fullname: formData.name, 
       email: formData.email,

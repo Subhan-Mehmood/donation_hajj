@@ -42,7 +42,8 @@ const SeekerRegister = () => {
     setLoading(true);
     
     try {
-      const response = await axios.post('http://localhost:8000/seeker/register', {
+     const backendUrl = process.env.BACKEND_URL ;
+      const response = await axios.post(`${backendUrl}/seeker/register`, {
         fullname: formData.fullname,
         email: formData.email,
         password: formData.password

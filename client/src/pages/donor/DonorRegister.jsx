@@ -42,7 +42,8 @@ const DonorRegister = () => {
     setLoading(true);
     
     try {
-      const response = await axios.post('http://localhost:8000/donor/register', {
+       const backendUrl = process.env.BACKEND_URL ;
+      const response = await axios.post(`${backendUrl}/donor/register`, {
         fullname: formData.fullname,
         email: formData.email,
         password: formData.password

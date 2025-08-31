@@ -22,8 +22,8 @@ const AdminLogin = () => {
     e.preventDefault();
 
     try {
-      const backendUrl = import.meta.env.BACKEND_URL || "http://localhost:8000";
-      const response = await axios.post("http://localhost:8000/admin/login", {
+      const backendUrl = import.meta.env.BACKEND_URL ;
+      const response = await axios.post(`${backendUrl}/admin/login`, {
         email: formData.email,
         password: formData.password
       });
