@@ -42,7 +42,7 @@ const DonorRegister = () => {
     setLoading(true);
     
     try {
-       const backendUrl = process.env.BACKEND_URL ;
+       const backendUrl = process.env.VITE_BACKEND_URL ;
       const response = await axios.post(`${backendUrl}/donor/register`, {
         fullname: formData.fullname,
         email: formData.email,

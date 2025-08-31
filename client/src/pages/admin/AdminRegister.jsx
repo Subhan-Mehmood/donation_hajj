@@ -36,7 +36,7 @@ const AdminRegister = () => {
 
 const handleSubmit = async (e) => {
   e.preventDefault();
-  const backendUrl = import.meta.env.BACKEND_URL ;
+  const backendUrl = import.meta.env.VITE_BACKEND_URL ;
    console.log(backendUrl);
   if (formData.password !== formData.confirmPassword) {
     seterrorMessage("Passwords don't match!");

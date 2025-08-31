@@ -42,7 +42,7 @@ const SeekerRegister = () => {
     setLoading(true);
     
     try {
-     const backendUrl = process.env.BACKEND_URL ;
+     const backendUrl = process.env.VITE_BACKEND_URL ;
       const response = await axios.post(`${backendUrl}/seeker/register`, {
         fullname: formData.fullname,
         email: formData.email,

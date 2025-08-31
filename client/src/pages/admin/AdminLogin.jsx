@@ -22,7 +22,7 @@ const AdminLogin = () => {
     e.preventDefault();
 
     try {
-      const backendUrl = import.meta.env.BACKEND_URL ;
+      const backendUrl = import.meta.env.VITE_BACKEND_URL ;
       const response = await axios.post(`${backendUrl}/admin/login`, {
         email: formData.email,
         password: formData.password
