@@ -2,7 +2,17 @@ const express = require("express")
 const app = express()
 
 const cors = require('cors')
-app.use(cors())
+const corsOptions = {
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:5173', // Vite default
+    'http://ckwgk0sos8cks0ckkcow0oc0.65.109.13.90.sslip.io', // Your frontend domain
+    // Add any other domains you need
+  ],
+  credentials: true,
+  optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
 
 // middlewares for post request
 app.use(express.json())
