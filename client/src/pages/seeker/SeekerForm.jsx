@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { User, Mail, Phone, MapPin, Upload, Users, DollarSign, FileText, UserCheck, CheckCircle, AlertCircle } from 'lucide-react';
+import axios from "axios";
 
 const SeekerForm = () => {
   const [formData, setFormData] = useState({
@@ -36,13 +37,24 @@ const SeekerForm = () => {
     setErrorMessage("");
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+      const formDataObj = new FormData();
+      Object.keys(formData).forEach(key => {
+        if (formData[key] !== null) formDataObj.append(key, formData[key]);
+      });
+
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
+      console.log('submitting to:', `${backendUrl}/application/submit`);
+
+      const response = await axios.post(`${backendUrl}/application/submit`, formDataObj, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      console.log("Response:", response.data);
+
       setSuccessMessage("✅ Application submitted successfully! We will review your request within 2-3 business days.");
       setSubmitted(true);
-      
-      // Reset form after 5 seconds
+
       setTimeout(() => {
         setSubmitted(false);
         setSuccessMessage("");
@@ -61,9 +73,11 @@ const SeekerForm = () => {
           travelType: "Hajj"
         });
       }, 5000);
-      
+
     } catch (error) {
       setErrorMessage("❌ Failed to submit application. Please try again.");
+        console.error("Submission error:", error.response || error.message || error);
+
     } finally {
       setLoading(false);
     }
@@ -127,7 +141,7 @@ const SeekerForm = () => {
         {/* Form */}
         <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
           <form onSubmit={handleSubmit} className="space-y-8">
-            
+
             {/* Personal Information Section */}
             <div className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
@@ -302,6 +316,8 @@ const SeekerForm = () => {
                   <p className="text-sm text-gray-500 mb-4">
                     Supported formats: JPG, PNG, PDF (Max 5MB)
                   </p>
+
+                  {/* File Input */}
                   <input
                     type="file"
                     name="idUpload"
@@ -309,7 +325,6 @@ const SeekerForm = () => {
                     accept=".jpg,.jpeg,.png,.pdf"
                     className="hidden"
                     id="idUpload"
-                    required
                   />
                   <label
                     htmlFor="idUpload"
@@ -356,7 +371,7 @@ const SeekerForm = () => {
 
               <div className="space-y-4">
                 <h3 className="text-lg font-medium text-gray-900">Reference Contact (Imam/Elder/Community Leader)</h3>
-                
+
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">

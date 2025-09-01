@@ -1,81 +1,188 @@
-import React, { useState } from 'react';
-import { Heart, CheckCircle, XCircle, MapPin, Calendar, DollarSign, Eye, FileText, User, Shield, Zap, Clock } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import {
+  Heart,
+  CheckCircle,
+  XCircle,
+  MapPin,
+  Calendar,
+  DollarSign,
+  Eye,
+  FileText,
+  User,
+  Shield,
+  Zap,
+  Clock,
+} from "lucide-react";
+import axios from "axios";
 
-// Mock Data
-const mockPendingApplications = [
-  {
-    id: 1,
-    name: 'Ahmed Hassan',
-    age: 45,
-    location: 'Cairo, Egypt',
-    pilgrimage: 'Hajj 2024',
-    amount: 4500,
-    story: 'I have been saving for 15 years but medical expenses for my mother have made it impossible to complete my Hajj journey.',
-    documents: ['income_certificate.pdf', 'medical_bills.jpg', 'id_card.jpg'],
-    submittedAt: '2024-01-15',
-    status: 'pending'
-  },
-  {
-    id: 2,
-    name: 'Fatima Al-Zahra',
-    age: 38,
-    location: 'Karachi, Pakistan',
-    pilgrimage: 'Umrah',
-    amount: 1800,
-    story: 'As a widow raising three children, I dream of performing Umrah but cannot afford the journey.',
-    documents: ['widow_certificate.pdf', 'salary_slip.jpg', 'family_photo.jpg'],
-    submittedAt: '2024-01-20',
-    status: 'pending'
-  }
-];
+const API_BASE_URL = import.meta.env.VITE_BACKEND_URL;
 
 // Admin Application Card Component
-const AdminApplicationCard = ({ application, onApprove, onReject }) => {
+const AdminApplicationCard = ({
+  application,
+  onApprove,
+  onReject,
+  isProcessing,
+}) => {
   const [showDetails, setShowDetails] = useState(false);
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
+  // Function to handle secure document viewing
+  // Updated function to handle secure document viewing
+  const handleViewDocument = async (applicationId) => {
+    try {
+      const response = await axios.get(
+        `${API_BASE_URL}/application/file/${applicationId}`,
+        {
+          responseType: "blob", // This is crucial - tells axios to handle binary data
+        }
+      );
+
+      // Create blob URL and open in new tab
+      const blob = new Blob([response.data], {
+        type: response.headers["content-type"],
+      });
+      const url = window.URL.createObjectURL(blob);
+      window.open(url, "_blank");
+
+      // Clean up the blob URL after a short delay
+      setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      console.error("Error viewing document:", error);
+      alert("Failed to load document. Please try again.");
+    }
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "approved":
+        return "bg-green-50 text-green-700 border-green-200";
+      case "rejected":
+        return "bg-red-50 text-red-700 border-red-200";
+      case "pending":
+        return "bg-yellow-50 text-yellow-700 border-yellow-200";
+      default:
+        return "bg-gray-50 text-gray-700 border-gray-200";
+    }
+  };
 
   return (
     <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
       <div className="p-6">
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
             <div className="flex items-center space-x-3 mb-3">
               <div className="h-12 w-12 bg-blue-50 rounded-full flex items-center justify-center">
                 <User className="h-6 w-6 text-blue-600" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">{application.name}</h3>
-                <p className="text-gray-600">{application.age} years old • {application.location}</p>
+                <h3 className="text-lg font-semibold text-gray-900">
+                  {application.fullName}
+                </h3>
+                <p className="text-gray-600">
+                  {application.email} • {application.phone}
+                </p>
+                <p className="text-sm text-gray-500">{application.address}</p>
               </div>
+            </div>
+
+            <div className="flex items-center space-x-2 mb-4">
+              <span
+                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(
+                  application.status
+                )}`}
+              >
+                {application.status.charAt(0).toUpperCase() +
+                  application.status.slice(1)}
+              </span>
             </div>
 
             <div className="grid md:grid-cols-3 gap-4 mb-4">
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-gray-400" />
-                <span className="text-sm text-gray-600">{application.pilgrimage}</span>
+                <span className="text-sm text-gray-600">
+                  {application.travelType}
+                </span>
               </div>
               <div className="flex items-center space-x-2">
-                <DollarSign className="h-4 w-4 text-gray-400" />
-                <span className="text-sm text-gray-600">${application.amount}</span>
+                <User className="h-4 w-4 text-gray-400" />
+                <span className="text-sm text-gray-600">
+                  Family: {application.familySize}
+                </span>
               </div>
               <div className="flex items-center space-x-2">
                 <Calendar className="h-4 w-4 text-gray-400" />
-                <span className="text-sm text-gray-600">{application.submittedAt}</span>
+                <span className="text-sm text-gray-600">
+                  {formatDate(application.submittedAt)}
+                </span>
               </div>
             </div>
 
-            <p className="text-gray-700 mb-4">{application.story}</p>
+            <div className="mb-4">
+              <h4 className="font-medium text-gray-900 mb-2">
+                Financial Background:
+              </h4>
+              <p className="text-sm text-gray-600">
+                Income Bracket: {application.incomeBracket}
+              </p>
+            </div>
+
+            <div className="mb-4">
+              <h4 className="font-medium text-gray-900 mb-2">
+                Reason for Application:
+              </h4>
+              <p className="text-gray-700">{application.hajjReason}</p>
+            </div>
 
             {showDetails && (
               <div className="bg-gray-50 rounded-lg p-4 mb-4">
-                <h4 className="font-medium text-gray-900 mb-2">Supporting Documents:</h4>
-                <div className="space-y-2">
-                  {application.documents.map((doc, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <FileText className="h-4 w-4 text-blue-500" />
-                      <span className="text-sm text-gray-600">{doc}</span>
-                      <button className="text-blue-600 hover:text-blue-700 text-sm">View</button>
-                    </div>
-                  ))}
+                <h4 className="font-medium text-gray-900 mb-3">
+                  Additional Information:
+                </h4>
+
+                <div className="grid md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <h5 className="font-medium text-gray-800 text-sm">
+                      Reference Details:
+                    </h5>
+                    <p className="text-sm text-gray-600">
+                      Name: {application.referenceName}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      Phone: {application.referencePhone}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      Relation: {application.referenceRelation}
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <h5 className="font-medium text-gray-800 text-sm mb-2">
+                    ID Document:
+                  </h5>
+                  <div className="flex items-center space-x-2">
+                    <FileText className="h-4 w-4 text-blue-500" />
+                    <span className="text-sm text-gray-600">
+                      ID/Passport Document
+                    </span>
+                    {application.idFile && (
+                      <button
+                        onClick={() => handleViewDocument(application._id)}
+                        className="text-blue-600 cursor-pointer hover:text-blue-700 text-sm underline"
+                        type="button"
+                      >
+                        View Document
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
@@ -88,25 +195,29 @@ const AdminApplicationCard = ({ application, onApprove, onReject }) => {
             className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center space-x-1"
           >
             <Eye className="h-4 w-4" />
-            <span>{showDetails ? 'Hide Details' : 'View Details'}</span>
+            <span>{showDetails ? "Hide Details" : "View Details"}</span>
           </button>
 
-          <div className="flex space-x-3">
-            <button
-              onClick={() => onReject(application.id)}
-              className="bg-red-50 text-red-700 px-4 py-2 rounded-lg hover:bg-red-100 transition-colors duration-200 flex items-center space-x-2"
-            >
-              <XCircle className="h-4 w-4" />
-              <span>Reject</span>
-            </button>
-            <button
-              onClick={() => onApprove(application.id)}
-              className="bg-green-50 text-green-700 px-4 py-2 rounded-lg hover:bg-green-100 transition-colors duration-200 flex items-center space-x-2"
-            >
-              <CheckCircle className="h-4 w-4" />
-              <span>Approve</span>
-            </button>
-          </div>
+          {application.status === "pending" && (
+            <div className="flex space-x-3">
+              <button
+                onClick={() => onReject(application._id)}
+                disabled={isProcessing}
+                className="bg-red-50 text-red-700 px-4 py-2 rounded-lg hover:bg-red-100 transition-colors duration-200 flex items-center space-x-2 disabled:opacity-50"
+              >
+                <XCircle className="h-4 w-4" />
+                <span>{isProcessing ? "Processing..." : "Reject"}</span>
+              </button>
+              <button
+                onClick={() => onApprove(application._id)}
+                disabled={isProcessing}
+                className="bg-green-50 text-green-700 px-4 py-2 rounded-lg hover:bg-green-100 transition-colors duration-200 flex items-center space-x-2 disabled:opacity-50"
+              >
+                <CheckCircle className="h-4 w-4" />
+                <span>{isProcessing ? "Processing..." : "Approve"}</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -115,52 +226,69 @@ const AdminApplicationCard = ({ application, onApprove, onReject }) => {
 
 // Donation Status Manager Component
 const DonationStatusManager = ({ onUpdateStatus }) => {
-  const [selectedDonation, setSelectedDonation] = useState('');
-  const [newStatus, setNewStatus] = useState('');
-  const [updateMessage, setUpdateMessage] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [selectedDonation, setSelectedDonation] = useState("");
+  const [newStatus, setNewStatus] = useState("");
+  const [updateMessage, setUpdateMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   const approvedDonations = [
-    { id: 1, recipientName: 'Mohammad Ali', pilgrimage: 'Hajj 2024', currentStatus: 'ongoing' },
-    { id: 2, recipientName: 'Aisha Ibrahim', pilgrimage: 'Umrah', currentStatus: 'completed' },
-    { id: 3, recipientName: 'Hassan Mahmoud', pilgrimage: 'Hajj 2024', currentStatus: 'pending' }
+    {
+      id: 1,
+      recipientName: "Mohammad Ali",
+      pilgrimage: "Hajj 2024",
+      currentStatus: "ongoing",
+    },
+    {
+      id: 2,
+      recipientName: "Aisha Ibrahim",
+      pilgrimage: "Umrah",
+      currentStatus: "completed",
+    },
+    {
+      id: 3,
+      recipientName: "Hassan Mahmoud",
+      pilgrimage: "Hajj 2024",
+      currentStatus: "pending",
+    },
   ];
 
   const handleStatusUpdate = (e) => {
     e.preventDefault();
     if (selectedDonation && newStatus && updateMessage) {
       onUpdateStatus(selectedDonation, newStatus, updateMessage);
-      setSuccessMessage('Status updated successfully!');
-      setSelectedDonation('');
-      setNewStatus('');
-      setUpdateMessage('');
-      setTimeout(() => setSuccessMessage(''), 3000);
+      setSuccessMessage("Status updated successfully!");
+      setSelectedDonation("");
+      setNewStatus("");
+      setUpdateMessage("");
+      setTimeout(() => setSuccessMessage(""), 3000);
     }
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'completed':
-        return 'bg-green-50 text-green-700';
-      case 'ongoing':
-        return 'bg-blue-50 text-blue-700';
-      case 'pending':
-        return 'bg-yellow-50 text-yellow-700';
+      case "completed":
+        return "bg-green-50 text-green-700";
+      case "ongoing":
+        return "bg-blue-50 text-blue-700";
+      case "pending":
+        return "bg-yellow-50 text-yellow-700";
       default:
-        return 'bg-gray-50 text-gray-700';
+        return "bg-gray-50 text-gray-700";
     }
   };
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Update Donation Progress</h3>
-      
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">
+        Update Donation Progress
+      </h3>
+
       {successMessage && (
         <div className="mb-4 p-3 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm">
           {successMessage}
         </div>
       )}
-      
+
       <form onSubmit={handleStatusUpdate} className="space-y-4">
         <div className="grid md:grid-cols-3 gap-4">
           <div>
@@ -221,14 +349,23 @@ const DonationStatusManager = ({ onUpdateStatus }) => {
       </form>
 
       <div className="mt-6">
-        <h4 className="font-medium text-gray-900 mb-3">Current Donations Status</h4>
+        <h4 className="font-medium text-gray-900 mb-3">
+          Current Donations Status
+        </h4>
         <div className="grid md:grid-cols-3 gap-4">
           {approvedDonations.map((donation) => (
             <div key={donation.id} className="bg-gray-50 p-4 rounded-lg">
-              <h5 className="font-medium text-gray-900">{donation.recipientName}</h5>
+              <h5 className="font-medium text-gray-900">
+                {donation.recipientName}
+              </h5>
               <p className="text-sm text-gray-600">{donation.pilgrimage}</p>
-              <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mt-2 ${getStatusColor(donation.currentStatus)}`}>
-                {donation.currentStatus.charAt(0).toUpperCase() + donation.currentStatus.slice(1)}
+              <span
+                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mt-2 ${getStatusColor(
+                  donation.currentStatus
+                )}`}
+              >
+                {donation.currentStatus.charAt(0).toUpperCase() +
+                  donation.currentStatus.slice(1)}
               </span>
             </div>
           ))}
@@ -240,24 +377,110 @@ const DonationStatusManager = ({ onUpdateStatus }) => {
 
 // Main Admin Dashboard Component
 const AdminDashboard = () => {
-  const [selectedTab, setSelectedTab] = useState('pending');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [selectedTab, setSelectedTab] = useState("pending");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [processing, setProcessing] = useState(false);
 
-  const handleApprove = (id) => {
-    console.log('Approved application:', id);
-    setSuccessMessage('Application approved successfully!');
-    setTimeout(() => setSuccessMessage(''), 3000);
+  // Fetch all applications on component mount
+  useEffect(() => {
+    fetchApplications();
+  }, []);
+
+  const fetchApplications = async () => {
+    try {
+      setLoading(true);
+      const response = await axios.get(`${API_BASE_URL}/application/all`);
+      setApplications(response.data);
+      setErrorMessage("");
+    } catch (error) {
+      console.error("Error fetching applications:", error);
+      setErrorMessage("Failed to load applications. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleReject = (id) => {
-    console.log('Rejected application:', id);
-    setSuccessMessage('Application rejected.');
-    setTimeout(() => setSuccessMessage(''), 3000);
+  const handleApprove = async (applicationId) => {
+    try {
+      setProcessing(true);
+      await axios.put(`${API_BASE_URL}/application/update/${applicationId}`, {
+        status: "approved",
+      });
+
+      setSuccessMessage("Application approved successfully!");
+      setTimeout(() => setSuccessMessage(""), 3000);
+
+      // Refresh applications list
+      await fetchApplications();
+    } catch (error) {
+      console.error("Error approving application:", error);
+      setErrorMessage("Failed to approve application. Please try again.");
+      setTimeout(() => setErrorMessage(""), 3000);
+    } finally {
+      setProcessing(false);
+    }
   };
 
-  const updateDonationStatus = (donationId, newStatus, updateMessage = '') => {
-    console.log('Updating donation status:', { donationId, newStatus, updateMessage });
+  const handleReject = async (applicationId) => {
+    try {
+      setProcessing(true);
+      await axios.put(`${API_BASE_URL}/application/update/${applicationId}`, {
+        status: "rejected",
+      });
+
+      setSuccessMessage("Application rejected.");
+      setTimeout(() => setSuccessMessage(""), 3000);
+
+      // Refresh applications list
+      await fetchApplications();
+    } catch (error) {
+      console.error("Error rejecting application:", error);
+      setErrorMessage("Failed to reject application. Please try again.");
+      setTimeout(() => setErrorMessage(""), 3000);
+    } finally {
+      setProcessing(false);
+    }
   };
+
+  const updateDonationStatus = (donationId, newStatus, updateMessage = "") => {
+    console.log("Updating donation status:", {
+      donationId,
+      newStatus,
+      updateMessage,
+    });
+  };
+
+  // Filter applications based on selected tab
+  const filteredApplications = applications.filter((app) => {
+    if (selectedTab === "pending") return app.status === "pending";
+    if (selectedTab === "approved") return app.status === "approved";
+    if (selectedTab === "rejected") return app.status === "rejected";
+    return true;
+  });
+
+  const pendingCount = applications.filter(
+    (app) => app.status === "pending"
+  ).length;
+  const approvedCount = applications.filter(
+    (app) => app.status === "approved"
+  ).length;
+  const rejectedCount = applications.filter(
+    (app) => app.status === "rejected"
+  ).length;
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading applications...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
@@ -265,39 +488,69 @@ const AdminDashboard = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-            <p className="text-gray-600 mt-2">Review and manage pilgrimage applications</p>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Admin Dashboard
+            </h1>
+            <p className="text-gray-600 mt-2">
+              Review and manage pilgrimage applications
+            </p>
           </div>
           <div className="bg-blue-50 text-blue-700 px-4 py-2 rounded-lg">
-            <span className="font-medium">{mockPendingApplications.length} Pending Reviews</span>
+            <span className="font-medium">{pendingCount} Pending Reviews</span>
           </div>
         </div>
 
-        {/* Success Message */}
+        {/* Success/Error Messages */}
         {successMessage && (
           <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
             {successMessage}
           </div>
         )}
 
+        {errorMessage && (
+          <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-800">
+            {errorMessage}
+          </div>
+        )}
+
         {/* Tab Navigation */}
         <div className="flex space-x-1 bg-white rounded-lg p-1 mb-8 w-fit border border-gray-200">
-          <button 
-            onClick={() => setSelectedTab('pending')}
+          <button
+            onClick={() => setSelectedTab("pending")}
             className={`px-6 py-3 rounded-md text-sm font-medium transition-all duration-200 ${
-              selectedTab === 'pending' 
-                ? 'bg-blue-600 text-white shadow-sm' 
-                : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'
+              selectedTab === "pending"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-gray-600 hover:text-blue-600 hover:bg-gray-50"
             }`}
           >
-            Pending Applications
+            Pending Applications ({pendingCount})
           </button>
-          <button 
-            onClick={() => setSelectedTab('tracking')}
+          <button
+            onClick={() => setSelectedTab("approved")}
             className={`px-6 py-3 rounded-md text-sm font-medium transition-all duration-200 ${
-              selectedTab === 'tracking' 
-                ? 'bg-blue-600 text-white shadow-sm' 
-                : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'
+              selectedTab === "approved"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-gray-600 hover:text-blue-600 hover:bg-gray-50"
+            }`}
+          >
+            Approved ({approvedCount})
+          </button>
+          <button
+            onClick={() => setSelectedTab("rejected")}
+            className={`px-6 py-3 rounded-md text-sm font-medium transition-all duration-200 ${
+              selectedTab === "rejected"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-gray-600 hover:text-blue-600 hover:bg-gray-50"
+            }`}
+          >
+            Rejected ({rejectedCount})
+          </button>
+          <button
+            onClick={() => setSelectedTab("tracking")}
+            className={`px-6 py-3 rounded-md text-sm font-medium transition-all duration-200 ${
+              selectedTab === "tracking"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-gray-600 hover:text-blue-600 hover:bg-gray-50"
             }`}
           >
             Donation Tracking
@@ -305,21 +558,42 @@ const AdminDashboard = () => {
         </div>
 
         {/* Tab Content */}
-        {selectedTab === 'pending' && (
-          <div className="space-y-6">
-            {mockPendingApplications.map((application) => (
-              <AdminApplicationCard 
-                key={application.id} 
-                application={application} 
-                onApprove={handleApprove}
-                onReject={handleReject}
-              />
-            ))}
-          </div>
-        )}
-
-        {selectedTab === 'tracking' && (
+        {selectedTab === "tracking" ? (
           <DonationStatusManager onUpdateStatus={updateDonationStatus} />
+        ) : (
+          <div className="space-y-6">
+            {filteredApplications.length === 0 ? (
+              <div className="text-center py-12">
+                <div className="h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FileText className="h-12 w-12 text-gray-400" />
+                </div>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">
+                  No {selectedTab} applications
+                </h3>
+                <p className="text-gray-600">
+                  {selectedTab === "pending"
+                    ? "No applications are currently pending review."
+                    : `No applications have been ${selectedTab}.`}
+                </p>
+                <button
+                  onClick={fetchApplications}
+                  className="mt-4 text-blue-600 hover:text-blue-700 text-sm font-medium"
+                >
+                  Refresh
+                </button>
+              </div>
+            ) : (
+              filteredApplications.map((application) => (
+                <AdminApplicationCard
+                  key={application._id}
+                  application={application}
+                  onApprove={handleApprove}
+                  onReject={handleReject}
+                  isProcessing={processing}
+                />
+              ))
+            )}
+          </div>
         )}
       </div>
     </div>
