@@ -14,6 +14,7 @@ const donationSchema = new mongoose.Schema(
     subscriptionId: { type: String }, // for recurring
     recurring: { type: String, enum: ["one_time", "monthly"], default: "one_time" },
     status: { type: String, enum: ["pending", "completed", "failed"], default: "pending" },
+    collectedAmount:{type:Number}
   },
   { timestamps: true }
 );

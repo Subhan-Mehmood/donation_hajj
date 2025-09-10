@@ -3,6 +3,8 @@ const getRawBody = require("raw-body"); // ✅ new package
 const Donation = require("../models/donation.model");
 const Application = require("../models/application.model");
 const donorModel = require("../models/donor.model");
+const donationModel = require("../models/donation.model");
+const applicationModel = require("../models/application.model");
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -39,7 +41,13 @@ const createCheckoutSession = async (req, res) => {
             currency: "usd",
             product_data: {
               name: application.fullName || "Donation Case",
-              description: `Donation for ${application.fullName}`,
+              description: `Donation for ${application.fullName}
+
+              Travel Type:${application.travelType}
+               
+              Total Requested Amount:${application.requestedAmount}`
+              
+              ,
             },
             unit_amount: parseInt(amount) * 100,
           },
@@ -119,11 +127,16 @@ const handleStripeWebhook = async (req, res) => {
       await donation.save();
 
       if (session.metadata.recurring === "one_time" || session.subscription) {
-        await Application.findByIdAndUpdate(session.metadata.applicationId, {
+        await donationModel.findByIdAndUpdate(session.metadata.applicationId, {
           $inc: { collectedAmount: donation.amount, donorCount: 1 },
         });
       }
-
+      if (session.metadata.recurring === "one_time" || session.subscription) {
+        await applicationModel.findByIdAndUpdate(session.metadata.applicationId, {
+          $inc: { collectedAmount: donation.amount, donorCount: 1 },
+        });
+      }
+      
       console.log("✅ Donation recorded:", donation.id);
     }
 

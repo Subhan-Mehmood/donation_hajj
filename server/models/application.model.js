@@ -18,6 +18,7 @@ const applicationSchema = new mongoose.Schema({
   referencePhone: String,
   referenceRelation: String,
   requestedAmount: Number,
+  donorCount:{type:Number},
   collectedAmount: { type: Number, default: 0 ,optional: true},
   idFile: String, // S3 URL
   status: { type: String, default: 'pending' }, // pending, approved, rejected

@@ -7,13 +7,14 @@ const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
 
-  const [loading, setLoading] = useState(false); // We won't verify for now
-  const [verified, setVerified] = useState(true); // Always show success
+  const [loading, setLoading] = useState(false); 
+  const [verified, setVerified] = useState(false); 
 
   useEffect(() => {
-    /*
+    
     // Commented out for now, will use later when webhook is ready
     const verifyPayment = async () => {
+      setLoading(true)
       try {
         const response = await axios.get(
           `${import.meta.env.VITE_BACKEND_URL}/api/donations/verify-session?session_id=${sessionId}`,
@@ -25,12 +26,12 @@ const PaymentSuccess = () => {
         );
         if (response.data.success) {
           setVerified(true);
-        } else {
-          setVerified(false);
-        }
+          setLoading(true)
+        } 
       } catch (err) {
         console.error("Verification error:", err);
         setVerified(false);
+        setLoading(false)
       } finally {
         setLoading(false);
       }
@@ -39,7 +40,7 @@ const PaymentSuccess = () => {
     if (sessionId) {
       verifyPayment();
     }
-    */
+  
   }, [sessionId]);
 
   if (loading) {
