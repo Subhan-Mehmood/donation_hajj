@@ -7,6 +7,7 @@ import axios from "axios";
 const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [successMessage, setSuccessMessage] = useState(""); 
+  const [errorMessage, seterrorMessage] = useState('')
   const [loading, setLoading] = useState(false)
    const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -41,7 +42,7 @@ const AdminLogin = () => {
     }, 3000);
     } catch (error) {
       console.error("Login failed:", error.response?.data || error.message);
-      alert(error.response?.data?.message || "Login failed");
+      seterrorMessage(error.response?.data?.message || "Login failed");
     }
   };
   return (
@@ -63,6 +64,12 @@ const AdminLogin = () => {
           {successMessage && (
             <div className="mb-4 p-3 rounded-lg bg-green-100 border border-green-300 text-green-800 text-sm font-medium">
               {successMessage}
+            </div>
+          )}
+          {/* 🔥 Success Message */}
+          {errorMessage && (
+            <div className="mb-4 p-3 rounded-lg bg-red-100 border border-red-300 text-red-800 text-sm font-medium">
+              {errorMessage}
             </div>
           )}
 

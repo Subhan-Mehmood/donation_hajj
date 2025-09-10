@@ -41,8 +41,12 @@ const AdminApplicationCard = ({
       const response = await axios.get(
         `${API_BASE_URL}/application/file/${applicationId}`,
         {
-          responseType: "blob", // This is crucial - tells axios to handle binary data
-        }
+          responseType: "blob",
+          headers:{
+            Authorization : `Bearer ${localStorage.getItem("adminToken")}`
+          }
+          
+        },
       );
 
       // Create blob URL and open in new tab
@@ -131,6 +135,9 @@ const AdminApplicationCard = ({
               </h4>
               <p className="text-sm text-gray-600">
                 Income Bracket: {application.incomeBracket}
+              </p>
+              <p className="text-sm text-gray-600">
+                 Requested Amount: {application.requestedAmount} 
               </p>
             </div>
 
@@ -392,7 +399,11 @@ const AdminDashboard = () => {
   const fetchApplications = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API_BASE_URL}/application/all`);
+      const response = await axios.get(`${API_BASE_URL}/application/all`,{
+        headers:{
+          Authorization : `Bearer ${localStorage.getItem("adminToken")}`
+        }
+      });
       setApplications(response.data);
       setErrorMessage("");
     } catch (error) {
@@ -408,6 +419,10 @@ const AdminDashboard = () => {
       setProcessing(true);
       await axios.put(`${API_BASE_URL}/application/update/${applicationId}`, {
         status: "approved",
+      },{
+        headers:{
+          Authorization : `Bearer ${localStorage.getItem("adminToken")}`
+        }
       });
 
       setSuccessMessage("Application approved successfully!");
@@ -429,9 +444,13 @@ const AdminDashboard = () => {
       setProcessing(true);
       await axios.put(`${API_BASE_URL}/application/update/${applicationId}`, {
         status: "rejected",
+      },{
+        headers:{
+          Authorization : `Bearer ${localStorage.getItem("adminToken")}`
+        }
       });
 
-      setSuccessMessage("Application rejected.");
+      setErrorMessage("Application rejected.");
       setTimeout(() => setSuccessMessage(""), 3000);
 
       // Refresh applications list

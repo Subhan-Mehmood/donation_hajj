@@ -3,5 +3,8 @@
   "scripts": {
     "start": "cd server && node server.js",
     "install": "cd server && npm install"
+  },
+  "dependencies": {
+    "ngrok": "^5.0.0-beta.2"
   }
 }

@@ -1,24 +1,28 @@
 const Application = require('../models/application.model');
 const { uploadFile,getFile } = require('../utils/S3');
 const { s3 } = require('../utils/S3');
-
+const Donation = require('../models/donation.model');
+const seekerModel = require('../models/seeker.model')
 
 // Submit Application
 const submitApplication = async (req, res) => {
   try {
-   
     const file = req.file;
     if (!file) return res.status(400).json({ message: 'ID/Passport file is required' });
-
+    
+    // fetch seeker who applied for this
+    const seeker = await seekerModel.findOne({email:req.body.email})
+   
     const s3Response = await uploadFile(file);
 
     const applicationData = {
       ...req.body,
-      idFile: s3Response.Location
+      idFile: s3Response.Location,
+      seekerId:seeker._id
     };
 
     const application = await Application.create(applicationData);
-    console.log('New application submitted:', application);
+
     res.status(201).json({ message: 'Application submitted successfully', application });
   } catch (error) {
     console.error(error);
@@ -29,7 +33,7 @@ const submitApplication = async (req, res) => {
 // Get all applications (Admin)
 const getApplications = async (req, res) => {
   try {
-    const applications = await Application.find().sort({ submittedAt: -1 });
+    const applications = await Application.find();
     res.status(200).json(applications);
   } catch (error) {
     console.error(error);
@@ -90,10 +94,55 @@ const getApplicationFile = async (req, res) => {
   }
 };
 
+const getApprovedApplications = async (req, res) => {
+  try {
+   
+    const applications = await Application.find({ status: 'approved' });
+   
+    // Only add donor count for each application
+    const applicationsWithStats = await Promise.all(
+      applications.map(async (app) => {
+        const donations = await Donation.find({ seekerId: app.seekerId, status: 'completed' });
+        const donorCount = donations.length;
+        return {
+          ...app.toObject(),
+          donorCount
+        };
+      })
+    );
+    res.status(200).json(applicationsWithStats);
+  } catch (error) {
+    console.error('Error fetching approved applications:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+const getApplicationForPayment = async (req, res) => {
+  try {
+
+    const { applicationId } = req.query;
+    
+    if (!applicationId) {
+      return res.status(400).json({ message: 'Application ID is required' });
+    }
+    const application = await Application.findById(applicationId);
+    if (!application || application.status !== 'approved') {
+      return res.status(404).json({ message: 'Approved application not found' });
+    }
+    res.status(200).json(application);
+  } catch (error) {
+    console.error('Error fetching application for payment:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+}
+
+
+
 module.exports = {
   submitApplication,
   getApplications,
   updateApplicationStatus,
-  getApplicationFile
-
+  getApplicationFile,
+  getApprovedApplications,
+  getApplicationForPayment
 };

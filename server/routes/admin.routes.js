@@ -16,4 +16,5 @@ router.post('/login', [
     body('password').notEmpty().withMessage('Password is required')
 ], adminController.adminLogin);
 
+
 module.exports = router;

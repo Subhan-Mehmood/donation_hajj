@@ -13,7 +13,7 @@ module.exports.adminRegister = async (req, res) => {
     }
      const { fullname, email, password } = req.body;
 
-     console.log(fullname,email,password)
+     
       const adminexists = await adminModel.findOne({email})
 
       if(adminexists){

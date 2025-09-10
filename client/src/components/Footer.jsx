@@ -11,7 +11,7 @@ const Footer = () => {
           <div className="lg:col-span-1">
             <div className="flex items-center mb-4">
               <Heart className="h-8 w-8 text-blue-400 mr-2" />
-              <span className="text-2xl font-bold">PilgrimageGive</span>
+              <span className="text-2xl font-bold">Give With Haji</span>
             </div>
             <p className="text-gray-300 mb-4 leading-relaxed">
               Connecting generous hearts with sacred dreams. Making pilgrimage accessible 

@@ -6,7 +6,7 @@ export default function LearnMore() {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Header */}
       <header className="bg-white shadow-sm py-8 px-12 text-center">
-        <h1 className="text-4xl font-bold text-indigo-700 mb-2">Learn More About Pilgrimage Aid</h1>
+        <h1 className="text-4xl font-bold text-indigo-700 mb-2">Learn More About Give With Haji</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
           Our mission is to connect generous donors with seekers who dream of completing their spiritual journeys. 
           With transparency, security, and compassion, we make pilgrimages possible.
@@ -18,7 +18,7 @@ export default function LearnMore() {
         <h2 className="text-3xl font-bold text-gray-800 mb-8">Our Mission</h2>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
           Many people dream of embarking on a pilgrimage but face financial hardships. On the other hand, donors 
-          want to help but lack trustworthy ways to connect with genuine seekers. Pilgrimage Aid bridges this gap, 
+          want to help but lack trustworthy ways to connect with genuine seekers. Give With Haji bridges this gap, 
           offering a safe platform where seekers and donors come together with faith and trust.
         </p>
       </section>
@@ -81,7 +81,7 @@ export default function LearnMore() {
         <h2 className="text-3xl font-bold text-gray-800 mb-6">Join Us in Making Journeys Possible</h2>
         <p className="text-gray-600 max-w-2xl mx-auto mb-8">
           Whether you are seeking support for your pilgrimage or wish to help others fulfill theirs, 
-          Pilgrimage Aid is here to connect hearts with purpose.
+          Give With Haji is here to connect hearts with purpose.
         </p>
         <div className="space-x-4">
           <Link
@@ -101,7 +101,7 @@ export default function LearnMore() {
 
       {/* Footer */}
       <footer className="bg-gray-100 py-6 text-center text-gray-600 border-t border-gray-300">
-        © {new Date().getFullYear()} Pilgrimage Aid. All Rights Reserved.
+        © {new Date().getFullYear()} Give With Haji. All Rights Reserved.
       </footer>
     </div>
   );

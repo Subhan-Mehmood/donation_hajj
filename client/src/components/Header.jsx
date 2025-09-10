@@ -12,7 +12,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Heart className="h-8 w-8 text-blue-600 mr-2" />
-            <Link to="/" className="text-2xl font-bold text-gray-800">PilgrimageGive</Link>
+            <Link to="/" className="text-2xl font-bold text-gray-800">Give With Haji</Link>
           </div>
 
           {/* Desktop Navigation */}

@@ -11,6 +11,7 @@ const SeekerForm = () => {
     idUpload: null,
     familySize: "",
     incomeBracket: "",
+    requestedAmount: "",
     hajjReason: "",
     referenceName: "",
     referencePhone: "",
@@ -47,7 +48,8 @@ const SeekerForm = () => {
 
       const response = await axios.post(`${backendUrl}/application/submit`, formDataObj, {
         headers: {
-          'Content-Type': 'multipart/form-data'
+          'Content-Type': 'multipart/form-data',
+          "Authorization" : `Bearer ${localStorage.getItem("seekerToken")}`
         }
       });
       console.log("Response:", response.data);
@@ -70,9 +72,10 @@ const SeekerForm = () => {
           referenceName: "",
           referencePhone: "",
           referenceRelation: "",
+          requestedAmount:'',
           travelType: "Hajj"
         });
-      }, 5000);
+      }, 15000);
 
     } catch (error) {
       setErrorMessage("❌ Failed to submit application. Please try again.");
@@ -101,7 +104,7 @@ const SeekerForm = () => {
                 <ul className="text-sm text-blue-700 space-y-1 text-left">
                   <li>• Admin team reviews your application</li>
                   <li>• Document verification process</li>
-                  <li>• Email notification with decision</li>
+                  <li>• Admin will contact you if case it approved</li>
                   <li>• If approved, your case goes live for donations</li>
                 </ul>
               </div>
@@ -111,6 +114,7 @@ const SeekerForm = () => {
       </div>
     );
   }
+ 
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -294,6 +298,26 @@ const SeekerForm = () => {
                 </div>
               </div>
             </div>
+
+            
+
+  <div>
+    <label className="block text-sm font-medium text-gray-700 mb-2">
+      Requested Amount *
+    </label>
+    <div className="relative">
+      <DollarSign className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+      <input
+        type="number"
+        name="requestedAmount"
+        value={formData.requestedAmount}
+        onChange={handleChange}
+        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        placeholder="Enter amount needed"
+        required
+      />
+    </div>
+  </div>
 
             {/* Documentation */}
             <div className="space-y-6">

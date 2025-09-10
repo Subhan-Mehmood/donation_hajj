@@ -13,6 +13,13 @@ import CommunityPage from "./pages/community/CommunityPage";
 import ContactPage from "./pages/ContactPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import DonorDashboard from "./pages/donor/DonorDashboard";
+import AdminProtected from "./protection/AdminProtected";
+import DonorProtected from "./protection/DonorProtected";
+import SeekerProtected from "./protection/SeekerProtected";
+
+import PaymentCancel from "./pages/PaymentCancel";
+import PaymentSuccess from "./pages/PaymentSuccess";
+
 
 function App() {
   return (
@@ -27,17 +34,34 @@ function App() {
         {/* Admin */}
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/register" element={<AdminRegister />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard/>} />
+
+        <Route path="/admin/dashboard" element={
+          <AdminProtected>
+            <AdminDashboard/>
+          </AdminProtected>
+        } />
+
         {/* Donor */}
         <Route path="/donor/login" element={<DonorLogin />} />
         <Route path="/donor/register" element={<DonorRegister />} />
-        <Route path="/donor/dashboard" element={<DonorDashboard />} />
+
+        <Route path="/donor/dashboard" element={
+          <DonorProtected>
+          <DonorDashboard />
+          </DonorProtected>
+          } />
 
         <Route path="/learn-more" element={<LearnMore />} />
-        <Route path="/seeker-form" element={ <SeekerForm/>} />
+        <Route path="/seeker-form" element={ 
+          <SeekerProtected>
+            <SeekerForm/>
+          </SeekerProtected>
+          } />
         <Route path="/details" element={<PilgrimagePlatform/>} />
         <Route path="/community" element={<CommunityPage/>} />
         <Route path="/contact" element={<ContactPage/>} />
+        <Route path="/donor/success" element={<PaymentSuccess />} />
+        <Route path="/donor/cancel" element={<PaymentCancel />} />
       </Routes>
 
   );

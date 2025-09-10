@@ -1,385 +1,345 @@
-import React, { useState } from 'react';
-import { Heart, CheckCircle, MapPin, Clock, DollarSign, Users, Star, Zap, Eye } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import {
+  Heart,
+  CheckCircle,
+  MapPin,
+  Eye,
+  ArrowLeft,
+  Users,
+  Globe,
+  Gift,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
-// Mock Data
-const mockApprovedApplications = [
-  {
-    id: 3,
-    name: 'Mohammad Ali',
-    age: 52,
-    location: 'Damascus, Syria',
-    pilgrimage: 'Hajj 2024',
-    amount: 4200,
-    story: 'After losing my job due to the conflict, I have been unable to fulfill my lifelong dream of Hajj.',
-    raised: 2100,
-    donors: 15,
-    daysLeft: 45,
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face',
-    verified: true,
-    status: 'ongoing'
+// API functions
+const api = {
+  getApprovedApplications: async () => {
+    try {
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
+      const response = await fetch(`${backendUrl}/application/approved`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("donorToken")}`,
+        },
+      });
+      return await response.json();
+    } catch (error) {
+      console.error("Error fetching applications:", error);
+      return [];
+    }
   },
-  {
-    id: 5,
-    name: 'Hassan Mahmoud',
-    age: 41,
-    location: 'Rabat, Morocco',
-    pilgrimage: 'Hajj 2024',
-    amount: 3800,
-    story: 'After my father passed away, I took care of family debts and now need help to fulfill his wish for me to perform Hajj.',
-    raised: 950,
-    donors: 5,
-    daysLeft: 67,
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face',
-    verified: true,
-    status: 'pending'
-  }
-];
-
-const mockDonorHistory = [
-  {
-    id: 1,
-    recipientName: 'Mohammad Ali',
-    pilgrimage: 'Hajj 2024',
-    amount: 250,
-    donatedAt: '2024-01-25',
-    status: 'ongoing',
-    updates: [
-      { date: '2024-01-25', message: 'Donation received - Thank you for your generous support!', type: 'received' },
-      { date: '2024-02-01', message: 'Visa application submitted to Saudi embassy', type: 'progress' },
-      { date: '2024-02-10', message: 'Starting flight booking process', type: 'progress' }
-    ]
-  },
-  {
-    id: 2,
-    recipientName: 'Aisha Ibrahim',
-    pilgrimage: 'Umrah',
-    amount: 150,
-    donatedAt: '2024-01-20',
-    status: 'completed',
-    updates: [
-      { date: '2024-01-20', message: 'Donation received - Thank you for your support!', type: 'received' },
-      { date: '2024-01-25', message: 'Visa approved successfully', type: 'progress' },
-      { date: '2024-02-01', message: 'Journey started - Departed for Mecca', type: 'progress' },
-      { date: '2024-02-05', message: 'Umrah completed successfully! May Allah accept our prayers.', type: 'completed' }
-    ]
-  },
-  {
-    id: 3,
-    recipientName: 'Hassan Mahmoud',
-    pilgrimage: 'Hajj 2024',
-    amount: 100,
-    donatedAt: '2024-01-18',
-    status: 'pending',
-    updates: [
-      { date: '2024-01-18', message: 'Donation received - Thank you!', type: 'received' },
-      { date: '2024-01-22', message: 'Waiting for additional funding to reach target amount', type: 'waiting' }
-    ]
-  }
-];
+};
+  // globall variable
+ const donorData = JSON.parse(localStorage.getItem('donorData'))
+      console.log(donorData)
+ 
+ 
 
 // Donation Card Component
-const DonationCard = ({ application }) => {
-  const [donationAmount, setDonationAmount] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
-  const progress = (application.raised / application.amount) * 100;
+const DonationCard = ({ application, onDonate }) => {
+  const [donationAmount, setDonationAmount] = useState("");
+  const [recurring, setRecurring] = useState(false);
 
-  const handleDonate = (e) => {
-    e.preventDefault();
-    if (donationAmount && parseFloat(donationAmount) > 0) {
-      setSuccessMessage(`Thank you! Your donation of $${donationAmount} has been processed.`);
-      setDonationAmount('');
-      setTimeout(() => setSuccessMessage(''), 5000);
+
+  const handleCustomDonate = () => {
+    if ((donationAmount && parseFloat(donationAmount) > 0) || recurring) {
+      onDonate(application, donationAmount, recurring);
     }
   };
 
-  const getStatusBadge = (status) => {
-    const badges = {
-      pending: { color: 'bg-yellow-50 text-yellow-700 border-yellow-200', text: 'Pending' },
-      ongoing: { color: 'bg-blue-50 text-blue-700 border-blue-200', text: 'In Progress' },
-      completed: { color: 'bg-green-50 text-green-700 border-green-200', text: 'Completed' }
-    };
-    return badges[status] || badges.pending;
+  const handleQuickDonate = () => {
+    onDonate(application, "50", recurring);
   };
 
-  const badge = getStatusBadge(application.status);
+  const progress = application.collectedAmount
+    ? (application.collectedAmount / application.requestedAmount) * 100
+    : 0;
 
   return (
-    <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
-      <div className="relative">
-        <img
-          src={application.image}
-          alt={application.name}
-          className="w-full h-48 object-cover"
-        />
+    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+      <div className="relative bg-gradient-to-br from-blue-50 to-indigo-50 p-6">
         <div className="absolute top-4 left-4">
-          <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${badge.color}`}>
-            {badge.text}
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-200">
+            ✓ Verified
           </span>
         </div>
-        {application.verified && (
-          <div className="absolute top-4 right-4 bg-blue-600 text-white p-2 rounded-full">
-            <CheckCircle className="h-4 w-4" />
-          </div>
-        )}
+        <div className="absolute top-4 right-4 bg-blue-600 text-white p-2 rounded-full shadow-md">
+          <CheckCircle className="h-4 w-4" />
+        </div>
+        <div className="pt-8">
+          <h3 className="text-xl font-bold text-gray-900 mb-1">
+            {application.fullName}
+          </h3>
+          <p className="text-sm font-semibold text-blue-600 uppercase tracking-wide">
+            {application.travelType}
+          </p>
+        </div>
       </div>
 
       <div className="p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">{application.name}</h3>
-        <p className="text-gray-600 text-sm mb-3">{application.location}</p>
-        
-        <div className="flex items-center space-x-4 mb-4 text-sm text-gray-600">
-          <span className="flex items-center space-x-1">
-            <MapPin className="h-4 w-4" />
-            <span>{application.pilgrimage}</span>
-          </span>
-          {application.status !== 'completed' && application.daysLeft > 0 && (
-            <span className="flex items-center space-x-1">
-              <Clock className="h-4 w-4" />
-              <span>{application.daysLeft} days left</span>
-            </span>
-          )}
+        <div className="flex items-start space-x-2 mb-4 text-sm text-gray-600">
+          <MapPin className="h-4 w-4 mt-0.5 text-gray-400" />
+          <div>
+            <span className="font-medium text-gray-700">Location:</span>
+            <p className="text-gray-600 mt-0.5">{application.address}</p>
+          </div>
         </div>
 
-        <p className="text-gray-700 text-sm mb-4 line-clamp-2">{application.story}</p>
+        <div className="mb-6">
+          <p className="text-gray-700 text-sm leading-relaxed line-clamp-3 bg-gray-50 p-3 rounded-lg border-l-4 border-blue-300">
+            "{application.hajjReason}"
+          </p>
+        </div>
 
-        <div className="mb-4">
-          <div className="flex justify-between text-sm mb-2">
-            <span className="text-gray-600">Progress</span>
-            <span className="font-medium">${application.raised} of ${application.amount}</span>
+        <div className="mb-6">
+          <div className="flex justify-between text-sm mb-3">
+            <span className="text-gray-600 font-medium">Fundraising Progress</span>
+            <span className="font-semibold text-gray-800">
+              ${application.collectedAmount || 0} of ${application.requestedAmount}
+            </span>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+          <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+            <div
+              className="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-500 ease-out shadow-sm"
               style={{ width: `${Math.min(progress, 100)}%` }}
             ></div>
           </div>
-          <div className="flex justify-between text-xs text-gray-500 mt-1">
-            <span>{Math.round(progress)}% funded</span>
-            <span>{application.donors} donors</span>
+          <div className="flex justify-between text-xs text-gray-500 mt-2">
+            <span className="font-medium">{Math.round(progress)}% completed</span>
+            <span>{application.donorCount || 0} generous donors</span>
           </div>
         </div>
 
-        {successMessage && (
-          <div className="mb-4 p-3 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm">
-            {successMessage}
-          </div>
-        )}
-
-        {application.status !== 'completed' ? (
-          <div className="space-y-3">
-            <form onSubmit={handleDonate} className="flex space-x-2">
+        <div className="space-y-3">
+          <div className="flex space-x-2">
+            {!recurring ? (
               <input
                 type="number"
-                placeholder="Amount ($)"
+                placeholder="Enter amount ($)"
                 value={donationAmount}
                 onChange={(e) => setDonationAmount(e.target.value)}
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"
                 min="1"
               />
-              <button
-                type="submit"
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200"
+            ) : (
+              <select
+                value={donationAmount}
+                onChange={(e) => setDonationAmount(e.target.value)}
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none bg-white"
               >
-                Donate
-              </button>
-            </form>
-            <button className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center space-x-2">
-              <Heart className="h-4 w-4" />
-              <span>Quick Donate $50</span>
+                <option value="">Select monthly amount</option>
+                <option value="10">$10/month</option>
+                <option value="20">$20/month</option>
+                <option value="30">$30/month</option>
+              </select>
+            )}
+            <button
+              type="button"
+              onClick={handleCustomDonate}
+              disabled={!donationAmount || parseFloat(donationAmount) <= 0}
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200 font-medium"
+            >
+              {recurring ? "Donate Monthly" : "Donate"}
             </button>
           </div>
-        ) : (
-          <div className="w-full bg-green-50 text-green-700 py-3 px-4 rounded-lg font-medium text-center flex items-center justify-center space-x-2 border border-green-200">
-            <CheckCircle className="h-4 w-4" />
-            <span>Journey Completed!</span>
-          </div>
-        )}
+
+          {/* Recurring checkbox */}
+          <label className="flex items-center space-x-2 text-sm text-gray-600">
+            <input
+              type="checkbox"
+              checked={recurring}
+              onChange={(e) => {
+                setRecurring(e.target.checked);
+                setDonationAmount(""); // reset amount when switching modes
+              }}
+              className="h-4 w-4 text-blue-600 border-gray-300 rounded"
+            />
+            <span>Make this a monthly donation</span>
+          </label>
+
+          <button
+            onClick={handleQuickDonate}
+            disabled={recurring}
+            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 flex items-center justify-center space-x-2 shadow-md hover:shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
+          >
+            <Heart className="h-4 w-4" />
+            <span>Quick Donate $50</span>
+          </button>
+        </div>
       </div>
     </div>
   );
 };
 
-// Donation Tracking Component
-const DonationTracking = ({ donorHistory }) => {
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'completed':
-        return 'bg-green-50 text-green-700';
-      case 'ongoing':
-        return 'bg-blue-50 text-blue-700';
-      case 'pending':
-        return 'bg-yellow-50 text-yellow-700';
-      default:
-        return 'bg-gray-50 text-gray-700';
-    }
-  };
+// Donation History Component
+const DonationHistory = ({ onBack }) => {
+  const [donations, setDonations] = useState([]);
 
-  const getUpdateIcon = (type) => {
-    switch (type) {
-      case 'received':
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'progress':
-        return <Zap className="h-4 w-4 text-blue-500" />;
-      case 'completed':
-        return <Star className="h-4 w-4 text-yellow-500" />;
-      case 'waiting':
-        return <Clock className="h-4 w-4 text-yellow-500" />;
-      default:
-        return <Eye className="h-4 w-4 text-gray-500" />;
-    }
-  };
-
-  const getTotalDonated = () => {
-    return donorHistory.reduce((total, donation) => total + donation.amount, 0);
-  };
-
-  const getCompletedCount = () => {
-    return donorHistory.filter(donation => donation.status === 'completed').length;
-  };
+  useEffect(() => {
+    const fetchDonations = async () => {
+      try {
+        const backendUrl = import.meta.env.VITE_BACKEND_URL;
+        const res = await axios.get(`${backendUrl}/donation/my-donations`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("donorToken")}`,
+          },
+        });
+        setDonations(res.data);
+      } catch (err) {
+        console.error("Error fetching donations:", err);
+      }
+    };
+    fetchDonations();
+  }, []);
 
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Summary Cards */}
-      <div className="grid md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white border border-blue-200 rounded-xl p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-gray-600 text-sm">Total Donated</p>
-              <p className="text-2xl font-bold text-blue-600">${getTotalDonated()}</p>
-            </div>
-            <DollarSign className="h-8 w-8 text-blue-600" />
-          </div>
-        </div>
+    <div className="p-6">
+      <button
+        onClick={onBack}
+        className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 mb-6"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        <span>Back to Dashboard</span>
+      </button>
 
-        <div className="bg-white border border-green-200 rounded-xl p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-gray-600 text-sm">Completed Journeys</p>
-              <p className="text-2xl font-bold text-green-600">{getCompletedCount()}</p>
-            </div>
-            <CheckCircle className="h-8 w-8 text-green-600" />
-          </div>
-        </div>
+      <h2 className="text-2xl font-bold mb-4">My Donations</h2>
 
-        <div className="bg-white border border-purple-200 rounded-xl p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-gray-600 text-sm">Lives Impacted</p>
-              <p className="text-2xl font-bold text-purple-600">{donorHistory.length}</p>
-            </div>
-            <Users className="h-8 w-8 text-purple-600" />
-          </div>
+      {/* Impact section */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+        <div className="bg-white p-6 rounded-xl shadow text-center">
+          <Users className="h-10 w-10 mx-auto text-blue-600 mb-3" />
+          <h3 className="text-lg font-semibold">Lives Impacted</h3>
+          <p className="text-gray-600">Your donations change destinies</p>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow text-center">
+          <Globe className="h-10 w-10 mx-auto text-blue-600 mb-3" />
+          <h3 className="text-lg font-semibold">Global Reach</h3>
+          <p className="text-gray-600">Supporting believers worldwide</p>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow text-center">
+          <Gift className="h-10 w-10 mx-auto text-blue-600 mb-3" />
+          <h3 className="text-lg font-semibold">Blessings Multiplied</h3>
+          <p className="text-gray-600">Every gift brings barakah</p>
         </div>
       </div>
 
-      {/* Donation History */}
-      <div className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200">
-        <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
-          <h2 className="text-xl font-bold text-gray-900">My Donation History & Tracking</h2>
-        </div>
-        
-        <div className="p-6">
-          {donorHistory.length > 0 ? (
-            <div className="space-y-6">
-              {donorHistory.map((donation) => (
-                <div key={donation.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow duration-200">
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900">{donation.recipientName}</h3>
-                      <p className="text-gray-600">{donation.pilgrimage}</p>
-                      <p className="text-sm text-gray-500">Donated on {donation.donatedAt}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-2xl font-bold text-green-600">${donation.amount}</p>
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(donation.status)}`}>
-                        {donation.status.charAt(0).toUpperCase() + donation.status.slice(1)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <h4 className="font-medium text-gray-900">Progress Updates:</h4>
-                    <div className="space-y-2">
-                      {donation.updates.map((update, index) => (
-                        <div key={index} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
-                          {getUpdateIcon(update.type)}
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm text-gray-900">{update.message}</p>
-                            <p className="text-xs text-gray-500 mt-1">{update.date}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
+      {donations.length === 0 ? (
+        <p className="text-gray-600">No donations yet.</p>
+      ) : (
+        <div className="space-y-4">
+          {donations.map((donation) => (
+            <div
+              key={donation._id}
+              className="p-4 bg-white shadow rounded-lg border border-gray-100"
+            >
+              <p className="font-semibold text-gray-800">
+                {donation.applicantName}
+              </p>
+              <p className="text-gray-600">
+                ${donation.amount} –{" "}
+                {donation.recurring === "monthly" ? "Monthly" : "One-time"}
+              </p>
+              <p className="text-xs text-gray-500">
+                {new Date(donation.createdAt).toLocaleDateString()}
+              </p>
             </div>
-          ) : (
-            <div className="text-center py-12">
-              <Heart className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No donations yet</h3>
-              <p className="text-gray-500">Start making a difference by supporting a pilgrimage journey!</p>
-            </div>
-          )}
+          ))}
         </div>
-      </div>
+      )}
     </div>
   );
 };
 
 // Main Donor Dashboard Component
 const DonorDashboard = () => {
-  const [activeTab, setActiveTab] = useState('browse');
+  const [applications, setApplications] = useState([]);
+  const [viewHistory, setViewHistory] = useState(false);
+  const navigate = useNavigate();
+
+
+
+  useEffect(() => {
+    const fetchApplications = async () => {
+      const data = await api.getApprovedApplications();
+      setApplications(data);
+    };
+    fetchApplications();
+  }, []);
+
+  const handleDonate = async (application, amount, recurring) => {
+    try {
+      const backendUrl = import.meta.env.VITE_BACKEND_URL
+      
+      const res = await axios.post(
+        `${backendUrl}/api/donations/create-checkout-session`,
+        {
+          applicationId: application._id,
+          donorId:donorData._id,
+          amount,
+          recurring: recurring ? "monthly" : "one_time",
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("donorToken")}`,
+          },
+        }
+      );
+      window.location.href = res.data.url;
+    } catch (err) {
+      console.error("Error creating checkout session:", err);
+      alert("Failed to start donation process.");
+    }
+  };
+
+  if (viewHistory) {
+    return <DonationHistory onBack={() => setViewHistory(false)} />;
+  }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 py-10 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+        {/* Hero text restored */}
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6 leading-tight">
             Make a Difference Today
+            <span className="block text-3xl text-blue-600 mt-2">
+              ✨ Transform Lives Through Giving
+            </span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Help fellow believers complete their spiritual journey. Every donation brings someone closer to fulfilling their dream.
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Help fellow believers complete their spiritual journey. Every donation
+            brings someone closer to fulfilling their sacred dream of pilgrimage.
           </p>
         </div>
 
-        <div className="flex justify-center mb-8">
-          <div className="bg-white rounded-lg p-1 flex border border-gray-200">
-            <button
-              onClick={() => setActiveTab('browse')}
-              className={`px-6 py-3 rounded-md text-sm font-medium transition-all duration-200 flex items-center space-x-2 ${
-                activeTab === 'browse'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'
-              }`}
-            >
-              <Eye className="h-4 w-4" />
-              <span>Browse Campaigns</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('tracking')}
-              className={`px-6 py-3 rounded-md text-sm font-medium transition-all duration-200 flex items-center space-x-2 ${
-                activeTab === 'tracking'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'
-              }`}
-            >
-              <Heart className="h-4 w-4" />
-              <span>My Donations</span>
-            </button>
-          </div>
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 flex items-center">
+            <Heart className="h-8 w-8 text-blue-600 mr-3" />
+            Donor Dashboard
+          </h1>
+          <button
+            onClick={() => setViewHistory(true)}
+            className="flex items-center space-x-2 text-blue-600 hover:text-blue-800"
+          >
+            <Eye className="h-5 w-5" />
+            <span>View My Donations</span>
+          </button>
         </div>
 
-        {activeTab === 'browse' && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockApprovedApplications.map((application) => (
-              <DonationCard key={application.id} application={application} />
+        {applications.length === 0 ? (
+          <p className="text-gray-600 text-center mt-20 text-lg">
+            No approved applications available right now.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {applications.map((app) => (
+              <DonationCard
+                key={app._id}
+                application={app}
+                onDonate={handleDonate}
+              />
             ))}
           </div>
-        )}
-
-        {activeTab === 'tracking' && (
-          <DonationTracking donorHistory={mockDonorHistory} />
         )}
       </div>
     </div>
