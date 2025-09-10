@@ -22,7 +22,7 @@ const createCheckoutSession = async (req, res) => {
     console.log("💡 Request body received:", req.body);
 
     const application = await Application.findById(applicationId);
-    const donorData = await donorModel.findOne({donorId:donorId});
+    const donorData = await donorModel.findById(donorId);
     console.log(application)
     console.log(donorData)
 
