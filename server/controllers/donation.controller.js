@@ -21,8 +21,8 @@ const createCheckoutSession = async (req, res) => {
     const { applicationId, donorId, amount, recurring } = req.body;
     console.log("💡 Request body received:", req.body);
 
-    const application = await Application.findById(applicationId);
-    const donorData = await donorModel.findById(donorId);
+    const application = await Application.find(applicationId);
+    const donorData = await donorModel.find(donorId);
 
     if (!application || application.status !== "approved")
       return res.status(404).json({ message: "Approved application not found" });
@@ -62,7 +62,7 @@ const createCheckoutSession = async (req, res) => {
       metadata: {
         donorId,
         applicationId,
-        donorName: donorData.fullname,
+        donorName: donorData?.fullname,
         applicantName: application.fullName,
         recurring: recurring || "one_time",
         amount: amount.toString(),
