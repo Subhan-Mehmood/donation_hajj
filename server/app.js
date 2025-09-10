@@ -16,7 +16,8 @@ const corsOptions = {
   origin: [
     "http://localhost:3000",
     "http://localhost:5173",
-    "http://ckwgk0sos8cks0ckkcow0oc0.65.109.13.90.sslip.io",
+    "https://app.givewithhaji.com",
+    "https://api.givewithhaji.com"
   ],
   credentials: true,
   optionsSuccessStatus: 200,
