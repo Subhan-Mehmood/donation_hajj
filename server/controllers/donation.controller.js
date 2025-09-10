@@ -3,7 +3,6 @@ const getRawBody = require("raw-body"); // ✅ new package
 const Donation = require("../models/donation.model");
 const Application = require("../models/application.model");
 const donorModel = require("../models/donor.model");
-const donationModel = require("../models/donation.model");
 const applicationModel = require("../models/application.model");
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -127,7 +126,7 @@ const handleStripeWebhook = async (req, res) => {
       await donation.save();
 
       if (session.metadata.recurring === "one_time" || session.subscription) {
-        await donationModel.findByIdAndUpdate(session.metadata.applicationId, {
+        await Donation.findByIdAndUpdate(session.metadata.applicationId, {
           $inc: { collectedAmount: donation.amount, donorCount: 1 },
         });
       }
@@ -136,7 +135,7 @@ const handleStripeWebhook = async (req, res) => {
           $inc: { collectedAmount: donation.amount, donorCount: 1 },
         });
       }
-      
+
       console.log("✅ Donation recorded:", donation.id);
     }
 
@@ -175,6 +174,7 @@ const handleStripeWebhook = async (req, res) => {
         updateData.$inc.donorCount = 1;
 
       await Application.findByIdAndUpdate(existingDonation.applicationId, updateData);
+      await Donation.findByIdAndUpdate(existingDonation.applicationId, updateData);
       console.log("✅ Recurring donation recorded:", newDonation.id);
     }
 
@@ -212,8 +212,26 @@ const verifySession = async (req, res) => {
   }
 };
 
+const GetHistory = async (req , res) =>{
+  const {donorId} = req.params
+ 
+  if(!donorId) {
+    console.log('Donor Id is missing')
+  }
+  const history = await Donation.find({donorId:donorId})
+  
+   if(!history) {
+    console.log('donations is missing or donor  Id is wrong')
+  }
+  return res.status(200).json({
+    history,
+    Message:"success"
+  })
+}
+
 module.exports = {
   createCheckoutSession,
   handleStripeWebhook,
   verifySession,
+  GetHistory
 };

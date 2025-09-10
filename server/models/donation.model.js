@@ -7,7 +7,7 @@ const donationSchema = new mongoose.Schema(
     applicationId: { type: mongoose.Schema.Types.ObjectId, ref: "Application", required: true },
     applicantName: { type: String, required: true },
     amount: { type: Number, required: true },
-    donorCount: { type: Number, default: 0 },
+    donorCount: { type: Number},
     currency: { type: String, default: "usd" },
     stripePaymentId: { type: String },
     stripeSessionId: { type: String, required: true },

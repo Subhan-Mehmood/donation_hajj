@@ -29,13 +29,13 @@ const AdminLogin = () => {
         password: formData.password
       });
 
-      console.log("Login success:", response.data);
+      console.log("Login success:", response.data.admin);
 
-      // save token or user data in localStorage
-      if (response.data.token) {
+
         localStorage.setItem("adminToken", response.data.token);
-      }
-         setSuccessMessage("✅ Admin logged in  successfully redirecting to Dashboard!");
+
+      localStorage.setItem("adminData", JSON.stringify(response.data.admin));
+    setSuccessMessage("✅ Admin logged in  successfully redirecting to Dashboard!");
     setLoading(false)
     setTimeout(() => {
       navigate("/admin/dashboard"); // 👈 redirect after login

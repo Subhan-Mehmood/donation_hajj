@@ -5,19 +5,16 @@ import {
   XCircle,
   MapPin,
   Calendar,
-  DollarSign,
   Eye,
   FileText,
   User,
-  Shield,
   Zap,
-  Clock,
 } from "lucide-react";
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_BACKEND_URL;
+const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-// Admin Application Card Component
+// ------------------ Application Card ------------------
 const AdminApplicationCard = ({
   application,
   onApprove,
@@ -26,37 +23,29 @@ const AdminApplicationCard = ({
 }) => {
   const [showDetails, setShowDetails] = useState(false);
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+  const formatDate = (dateString) =>
+    new Date(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
     });
-  };
 
-  // Function to handle secure document viewing
-  // Updated function to handle secure document viewing
   const handleViewDocument = async (applicationId) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/application/file/${applicationId}`,
+        `${VITE_BACKEND_URL}/application/file/${applicationId}`,
         {
           responseType: "blob",
-          headers:{
-            Authorization : `Bearer ${localStorage.getItem("adminToken")}`
-          }
-          
-        },
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+          },
+        }
       );
-
-      // Create blob URL and open in new tab
       const blob = new Blob([response.data], {
         type: response.headers["content-type"],
       });
       const url = window.URL.createObjectURL(blob);
       window.open(url, "_blank");
-
-      // Clean up the blob URL after a short delay
       setTimeout(() => window.URL.revokeObjectURL(url), 1000);
     } catch (error) {
       console.error("Error viewing document:", error);
@@ -137,7 +126,7 @@ const AdminApplicationCard = ({
                 Income Bracket: {application.incomeBracket}
               </p>
               <p className="text-sm text-gray-600">
-                 Requested Amount: {application.requestedAmount} 
+                Requested Amount: {application.requestedAmount}
               </p>
             </div>
 
@@ -153,7 +142,6 @@ const AdminApplicationCard = ({
                 <h4 className="font-medium text-gray-900 mb-3">
                   Additional Information:
                 </h4>
-
                 <div className="grid md:grid-cols-2 gap-4 mb-4">
                   <div>
                     <h5 className="font-medium text-gray-800 text-sm">
@@ -170,7 +158,6 @@ const AdminApplicationCard = ({
                     </p>
                   </div>
                 </div>
-
                 <div>
                   <h5 className="font-medium text-gray-800 text-sm mb-2">
                     ID Document:
@@ -231,56 +218,48 @@ const AdminApplicationCard = ({
   );
 };
 
-// Donation Status Manager Component
-const DonationStatusManager = ({ onUpdateStatus }) => {
+
+
+// ------------------ Donation Status Manager ------------------
+const DonationStatusManager = ({ donations, onUpdateStatus }) => {
   const [selectedDonation, setSelectedDonation] = useState("");
   const [newStatus, setNewStatus] = useState("");
   const [updateMessage, setUpdateMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const adminData = JSON.parse(localStorage.getItem('adminData'))
 
-  const approvedDonations = [
-    {
-      id: 1,
-      recipientName: "Mohammad Ali",
-      pilgrimage: "Hajj 2024",
-      currentStatus: "ongoing",
-    },
-    {
-      id: 2,
-      recipientName: "Aisha Ibrahim",
-      pilgrimage: "Umrah",
-      currentStatus: "completed",
-    },
-    {
-      id: 3,
-      recipientName: "Hassan Mahmoud",
-      pilgrimage: "Hajj 2024",
-      currentStatus: "pending",
-    },
-  ];
-
-  const handleStatusUpdate = (e) => {
+  const handleStatusUpdate = async (e) => {
     e.preventDefault();
     if (selectedDonation && newStatus && updateMessage) {
-      onUpdateStatus(selectedDonation, newStatus, updateMessage);
-      setSuccessMessage("Status updated successfully!");
-      setSelectedDonation("");
-      setNewStatus("");
-      setUpdateMessage("");
-      setTimeout(() => setSuccessMessage(""), 3000);
-    }
-  };
+      try {
+        // find the selected donation details (applicant + donor)
+        const donation = donations.find((d) => d._id === selectedDonation);
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case "completed":
-        return "bg-green-50 text-green-700";
-      case "ongoing":
-        return "bg-blue-50 text-blue-700";
-      case "pending":
-        return "bg-yellow-50 text-yellow-700";
-      default:
-        return "bg-gray-50 text-gray-700";
+        await axios.post(
+          `${VITE_BACKEND_URL}/tracking/updatestatus`,
+          {
+            donationId: donation._id,
+            donorId: donation.donorId, // must exist in your donation object
+            adminId: adminData._id,
+            applicantName: donation.applicantName,
+            newStatus,
+            updateMessage,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+            },
+          }
+        );
+        setSuccessMessage("Status updated successfully!");
+        setSelectedDonation("");
+        setNewStatus("");
+        setUpdateMessage("");
+        setTimeout(() => setSuccessMessage(""), 3000);
+      } catch (error) {
+        console.error("Error updating tracking:", error);
+        alert("Failed to update donation tracking.");
+      }
     }
   };
 
@@ -308,9 +287,9 @@ const DonationStatusManager = ({ onUpdateStatus }) => {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="">Choose donation...</option>
-              {approvedDonations.map((donation) => (
-                <option key={donation.id} value={donation.id}>
-                  {donation.recipientName} - {donation.pilgrimage}
+              {donations.map((donation) => (
+                <option key={donation._id} value={donation._id}>
+                  {donation.applicantName} from {donation.donorName}
                 </option>
               ))}
             </select>
@@ -360,19 +339,16 @@ const DonationStatusManager = ({ onUpdateStatus }) => {
           Current Donations Status
         </h4>
         <div className="grid md:grid-cols-3 gap-4">
-          {approvedDonations.map((donation) => (
-            <div key={donation.id} className="bg-gray-50 p-4 rounded-lg">
+          {donations.map((donation) => (
+            <div key={donation._id} className="bg-gray-50 p-4 rounded-lg">
               <h5 className="font-medium text-gray-900">
-                {donation.recipientName}
+                {donation.applicantName}
               </h5>
-              <p className="text-sm text-gray-600">{donation.pilgrimage}</p>
-              <span
-                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mt-2 ${getStatusColor(
-                  donation.currentStatus
-                )}`}
-              >
-                {donation.currentStatus.charAt(0).toUpperCase() +
-                  donation.currentStatus.slice(1)}
+              <p className="text-sm text-gray-600">
+                Donor: {donation.donorName}
+              </p>
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mt-2 bg-blue-50 text-blue-700">
+                {donation.status || "pending"}
               </span>
             </div>
           ))}
@@ -382,27 +358,30 @@ const DonationStatusManager = ({ onUpdateStatus }) => {
   );
 };
 
-// Main Admin Dashboard Component
+
+// ------------------ Main Admin Dashboard ------------------
 const AdminDashboard = () => {
   const [selectedTab, setSelectedTab] = useState("pending");
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [applications, setApplications] = useState([]);
+  const [donations, setDonations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
 
-  // Fetch all applications on component mount
   useEffect(() => {
     fetchApplications();
+    fetchDonations();
   }, []);
 
+  // ------------------ Fetch Applications ------------------
   const fetchApplications = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API_BASE_URL}/application/all`,{
-        headers:{
-          Authorization : `Bearer ${localStorage.getItem("adminToken")}`
-        }
+      const response = await axios.get(`${VITE_BACKEND_URL}/application/all`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+        },
       });
       setApplications(response.data);
       setErrorMessage("");
@@ -414,26 +393,56 @@ const AdminDashboard = () => {
     }
   };
 
+  // ------------------ Fetch Donations History ------------------
+  const fetchDonations = async () => {
+    try {
+            const donorData = JSON.parse(localStorage.getItem('donorData'))
+      const response = await axios.get(
+        `${VITE_BACKEND_URL}/api/donations/gethistory/${donorData._id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("donorToken")}`,
+          },
+        }
+      );
+      const donationsData = Array.isArray(response.data.history)
+        ? response.data.history
+        : [];
+      setDonations(donationsData);
+  
+
+      // Notify new donation
+      if (donationsData.length > donations.length) {
+        const latest = donationsData[donationsData.length - 1];
+        setSuccessMessage(
+          `New donation received for ${latest.applicantName} from ${latest.donorName}`
+        );
+        setTimeout(() => setSuccessMessage(""), 5000);
+      }
+    } catch (error) {
+      console.log(error.message);
+      setDonations([]);
+    }
+  };
+
+  // ------------------ Approve/Reject ------------------
   const handleApprove = async (applicationId) => {
     try {
       setProcessing(true);
-      await axios.put(`${API_BASE_URL}/application/update/${applicationId}`, {
-        status: "approved",
-      },{
-        headers:{
-          Authorization : `Bearer ${localStorage.getItem("adminToken")}`
+      await axios.put(
+        `${VITE_BACKEND_URL}/application/update/${applicationId}`,
+        { status: "approved" },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+          },
         }
-      });
-
+      );
       setSuccessMessage("Application approved successfully!");
       setTimeout(() => setSuccessMessage(""), 3000);
-
-      // Refresh applications list
       await fetchApplications();
     } catch (error) {
-      console.error("Error approving application:", error);
-      setErrorMessage("Failed to approve application. Please try again.");
-      setTimeout(() => setErrorMessage(""), 3000);
+      setErrorMessage("Failed to approve application.");
     } finally {
       setProcessing(false);
     }
@@ -442,37 +451,27 @@ const AdminDashboard = () => {
   const handleReject = async (applicationId) => {
     try {
       setProcessing(true);
-      await axios.put(`${API_BASE_URL}/application/update/${applicationId}`, {
-        status: "rejected",
-      },{
-        headers:{
-          Authorization : `Bearer ${localStorage.getItem("adminToken")}`
+      await axios.put(
+        `${VITE_BACKEND_URL}/application/update/${applicationId}`,
+        { status: "rejected" },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+          },
         }
-      });
-
+      );
       setErrorMessage("Application rejected.");
-      setTimeout(() => setSuccessMessage(""), 3000);
-
-      // Refresh applications list
+      setTimeout(() => setErrorMessage(""), 3000);
       await fetchApplications();
     } catch (error) {
-      console.error("Error rejecting application:", error);
-      setErrorMessage("Failed to reject application. Please try again.");
-      setTimeout(() => setErrorMessage(""), 3000);
+      setErrorMessage("Failed to reject application.");
     } finally {
       setProcessing(false);
     }
   };
 
-  const updateDonationStatus = (donationId, newStatus, updateMessage = "") => {
-    console.log("Updating donation status:", {
-      donationId,
-      newStatus,
-      updateMessage,
-    });
-  };
 
-  // Filter applications based on selected tab
+
   const filteredApplications = applications.filter((app) => {
     if (selectedTab === "pending") return app.status === "pending";
     if (selectedTab === "approved") return app.status === "approved";
@@ -504,7 +503,6 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">
@@ -519,20 +517,18 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Success/Error Messages */}
         {successMessage && (
           <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
             {successMessage}
           </div>
         )}
-
         {errorMessage && (
           <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-800">
             {errorMessage}
           </div>
         )}
 
-        {/* Tab Navigation */}
+        {/* Tabs */}
         <div className="flex space-x-1 bg-white rounded-lg p-1 mb-8 w-fit border border-gray-200">
           <button
             onClick={() => setSelectedTab("pending")}
@@ -576,9 +572,12 @@ const AdminDashboard = () => {
           </button>
         </div>
 
-        {/* Tab Content */}
+        {/* Content */}
         {selectedTab === "tracking" ? (
-          <DonationStatusManager onUpdateStatus={updateDonationStatus} />
+          <DonationStatusManager
+            donations={donations}
+            
+          />
         ) : (
           <div className="space-y-6">
             {filteredApplications.length === 0 ? (
