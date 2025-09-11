@@ -21,8 +21,9 @@ import {
   Truck,
   RefreshCw
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useLocation } from "react-router-dom";
 import axios from "axios";
+
 
 // API functions
 const api = {
@@ -42,11 +43,10 @@ const api = {
   },
 };
 
-// Global variable
-const donorData = JSON.parse(localStorage.getItem('donorData'))
+ 
 
 // Header Component
-const DashboardHeader = ({ onViewHistory, onLogout }) => {
+const DashboardHeader = ({ onViewHistory, onLogout , donorData}) => {
   return (
     <div className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4">
@@ -146,7 +146,8 @@ const StatsCards = ({ applications }) => {
 };
 
 // Tracking Updates Component
-const TrackingUpdates = () => {
+const TrackingUpdates = ({donorData}) => {
+  console.log(donorData)
   const [trackingUpdates, setTrackingUpdates] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -166,15 +167,16 @@ const TrackingUpdates = () => {
     } catch (error) {
       console.error("Error fetching tracking updates:", error);
       setTrackingUpdates([]);
+      setLoading(false)
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (donorData?._id) {
+  
       fetchTrackingUpdates();
-    }
+    
   }, []);
 
   const getStatusIcon = (status) => {
@@ -422,7 +424,7 @@ const DonationCard = ({ application, onDonate }) => {
 };
 
 // Donation History Component
-const DonationHistory = ({ onBack }) => {
+const DonationHistory = ({ onBack,donorData }) => {
   const [donations, setDonations] = useState([]);
 
   const getHistory = async () => {
@@ -600,7 +602,9 @@ const DonorDashboard = () => {
   const [applications, setApplications] = useState([]);
   const [viewHistory, setViewHistory] = useState(false);
   const navigate = useNavigate();
-
+   const location = useLocation();
+  const donorData = location.state?.donor || JSON.parse(localStorage.getItem("donorData"));
+   console.log(donorData)
   useEffect(() => {
     const fetchApplications = async () => {
       const data = await api.getApprovedApplications();
@@ -637,11 +641,11 @@ const DonorDashboard = () => {
   const handleLogout = () => {
     localStorage.removeItem("donorToken");
     localStorage.removeItem("donorData");
-    navigate("/login");
+    navigate("/donor/login");
   };
 
   if (viewHistory) {
-    return <DonationHistory onBack={() => setViewHistory(false)} />;
+    return <DonationHistory    donorData={donorData}  onBack={() => setViewHistory(false)} />;
   }
 
   return (
@@ -649,6 +653,7 @@ const DonorDashboard = () => {
       <DashboardHeader 
         onViewHistory={() => setViewHistory(true)}
         onLogout={handleLogout}
+        donorData={donorData}
       />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
@@ -666,7 +671,7 @@ const DonorDashboard = () => {
         <StatsCards applications={applications} />
 
         {/* Tracking Updates Section */}
-        <TrackingUpdates />
+        <TrackingUpdates  donorData={donorData} />
 
         {/* Applications Section */}
         <div className="mb-6">

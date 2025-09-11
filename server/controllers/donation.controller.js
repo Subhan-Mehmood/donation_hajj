@@ -19,14 +19,12 @@ const MONTHLY_PRICE_IDS = {
 const createCheckoutSession = async (req, res) => {
   try {
     const { applicationId, donorId, amount, recurring } = req.body;
-    console.log("💡 Request body received:", req.body);
-
+  
     const application = await Application.findById(applicationId);
     const donorData = await donorModel.findById(donorId);
-    console.log(application)
-    console.log(donorData)
 
-  
+    console.log(donorData)
+    
     if (!application || application.status !== "approved")
       return res.status(404).json({ message: "Approved application not found" });
 
@@ -65,7 +63,7 @@ const createCheckoutSession = async (req, res) => {
       metadata: {
         donorId,
         applicationId,
-        donorName: donorData?.fullname,
+        donorName: donorData.fullname,
         applicantName: application.fullName,
         recurring: recurring || "one_time",
         amount: amount.toString(),
@@ -74,7 +72,7 @@ const createCheckoutSession = async (req, res) => {
       cancel_url: `${process.env.CLIENT_URL}/donor/cancel`,
     });
 
-    console.log("✅ Checkout session created:", session.id);
+   
     res.status(200).json({ url: session.url });
   } catch (error) {
     console.error("❌ Error in createCheckoutSession:", error);
@@ -87,30 +85,27 @@ const createCheckoutSession = async (req, res) => {
 // ---------------------------
 const handleStripeWebhook = async (req, res) => {
   try {
-    console.log("🔔 Webhook hit!");
+   
     const rawBody = await getRawBody(req); // ✅ Get raw body buffer
-    console.log("💡 Raw body length:", rawBody.length);
-
+    
     const sig = req.headers["stripe-signature"];
-    console.log("💡 Stripe signature header:", sig);
-
+   
     let event;
     try {
       event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET);
-      console.log("✅ Stripe webhook verified:", event.type);
+      
     } catch (err) {
       console.error("❌ Webhook signature verification failed:", err.message);
-      console.log("💡 Raw body as string:", rawBody.toString());
       return res.status(400).send(`Webhook Error: ${err.message}`);
     }
 
     // Handle checkout completed
     if (event.type === "checkout.session.completed") {
       const session = event.data.object;
-      console.log("💡 Checkout session completed:", session.id);
-
-      const existingDonation = await Donation.findOne({ stripeSessionId: session.id });
-      if (existingDonation) return res.status(200).send();
+    
+     //  const existingDonation = await Donation.findOne({ stripeSessionId: session.id });
+     // if (existingDonation) return res.status(200).send();
+      console.log(session.metadata)
 
       const donation = new Donation({
         donorId: session.metadata.donorId,
@@ -139,14 +134,14 @@ const handleStripeWebhook = async (req, res) => {
         });
       }
 
-      console.log("✅ Donation recorded:", donation.id);
+      
     }
 
     // Handle recurring subscription payment
     if (event.type === "invoice.payment_succeeded") {
       const invoice = event.data.object;
       const subscriptionId = invoice.subscription;
-      console.log("💡 Recurring payment succeeded for subscription:", subscriptionId);
+      
 
       const existingDonation = await Donation.findOne({ subscriptionId });
       if (!existingDonation) return res.status(200).send();
@@ -178,7 +173,7 @@ const handleStripeWebhook = async (req, res) => {
 
       await Application.findByIdAndUpdate(existingDonation.applicationId, updateData);
       await Donation.findByIdAndUpdate(existingDonation.applicationId, updateData);
-      console.log("✅ Recurring donation recorded:", newDonation.id);
+      
     }
 
     // Subscription cancelled
@@ -200,7 +195,7 @@ const verifySession = async (req, res) => {
   const { session_id } = req.query;
   try {
     const session = await stripe.checkout.sessions.retrieve(session_id);
-    console.log("💡 Retrieved session:", session.id);
+   
     if (session.payment_status === "paid") {
       const donation = await Donation.findOne({ stripeSessionId: session_id });
       if (!donation)

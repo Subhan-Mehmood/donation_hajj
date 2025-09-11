@@ -38,8 +38,8 @@ const DonorLogin = () => {
         // Redirect to donor dashboard
         
         setSuccessMessage("Login successful! Redirecting to your dashboard...");
-        setTimeout(() => {
-          navigate('/donor/dashboard');
+          setTimeout(() => {
+          navigate('/donor/dashboard', { state: { donor: response.data.donor } });
         }, 1500);
         
       }
