@@ -2,12 +2,51 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GIVE WITH HAJI</title>
+    <style>
+      /* Aggressive CSS to hide Google Translate before it loads */
+      .goog-te-banner-frame,
+      .goog-te-menu-frame,
+      .goog-te-ftab,
+      .goog-te-balloon-frame,
+      .goog-te-gadget,
+      .goog-te-gadget span,
+      .goog-logo-link,
+      #goog-gt-tt,
+      .goog-te-spinner-pos,
+      .goog-te-menu2,
+      iframe[src*="translate.google"],
+      iframe[src*="translate.googleusercontent"] {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        opacity: 0 !important;
+        position: absolute !important;
+        left: -9999px !important;
+        top: -9999px !important;
+        z-index: -1 !important;
+        pointer-events: none !important;
+      }
+      
+      body {
+        top: 0 !important;
+        position: static !important;
+        margin-top: 0 !important;
+      }
+      
+      body.goog-te-bok {
+        top: 0 !important;
+        position: static !important;
+      }
+    </style>
   </head>
   <body>
+    <!-- React Root -->
     <div id="root"></div>
+    <!-- React Entry -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

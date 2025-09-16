@@ -9,6 +9,7 @@ const donorRoutes = require("./routes/donor.routes");
 const applicationRoutes = require("./routes/application.routes");
 const donationRoutes = require("./routes/donation.routes");
 const trackingRoutes = require("./routes/tracking.routes")
+const storiesRoutes = require("./routes/stories.routes")
 
 // Webhook controller
 const { handleStripeWebhook } = require("./controllers/donation.controller");
@@ -39,6 +40,7 @@ app.use("/admin", adminRoutes);
 app.use("/seeker", seekerRoutes);
 app.use("/donor", donorRoutes);
 app.use("/tracking", trackingRoutes);
+app.use("/stories", storiesRoutes);
 
 // Test endpoint
 app.get("/", (req, res) => {

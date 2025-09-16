@@ -35,7 +35,6 @@ exports.createStatusUpdate = async (req, res) => {
 exports.getDonorUpdates = async (req, res) => {
   try {
     const { donorId } = req.params;
-  console.log(donorId)
     const updates = await Tracking.find({ donorId })
     res.status(200).json(updates);
   } catch (error) {

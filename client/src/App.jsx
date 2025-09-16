@@ -8,7 +8,7 @@ import AdminLogin from "./pages/admin/AdminLogin";
 import DonorLogin from "./pages/donor/DonorLogin";
 import LearnMore from "./pages/LearnMore";
 import SeekerForm from "./pages/seeker/SeekerForm";
-import PilgrimagePlatform from "./pages/PilgrimagePlatform";
+
 import CommunityPage from "./pages/community/CommunityPage";
 import ContactPage from "./pages/ContactPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -57,7 +57,7 @@ function App() {
             <SeekerForm/>
           </SeekerProtected>
           } />
-        <Route path="/details" element={<PilgrimagePlatform/>} />
+        
         <Route path="/community" element={<CommunityPage/>} />
         <Route path="/contact" element={<ContactPage/>} />
         <Route path="/donor/success" element={<PaymentSuccess />} />

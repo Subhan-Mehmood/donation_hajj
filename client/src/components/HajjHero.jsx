@@ -74,9 +74,9 @@ const HajjHero = () => {
           {/* Illustration / Image */}
           <div className="flex justify-center lg:justify-end">
             <img
-              src="src/images/download.jpeg"
+              src="/images/download.jpeg"
               alt="Hajj pilgrimage"
-              className="rounded-3xl shadow-xl object-cover  w-[60%] max-w-md lg:max-w-full"
+              className="rounded-3xl shadow-xl object-cover  w-[60%] h-80 max-w-md lg:max-w-full"
             />
           </div>
         </div>

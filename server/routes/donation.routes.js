@@ -2,7 +2,7 @@
 
 const express = require('express');
 const router = express.Router();
-const { createCheckoutSession, verifySession,GetHistory } = require('../controllers/donation.controller');
+const { createCheckoutSession, verifySession,GetHistory,getDonations } = require('../controllers/donation.controller');
 const authMiddleware = require('../Middlewares/Auth/Auth');
 
 
@@ -12,7 +12,6 @@ router.post(
   createCheckoutSession
 );
 
-
 router.get(
   '/verify-session',
   authMiddleware.AuthMiddlewareDonor,
@@ -21,6 +20,6 @@ router.get(
 
 router.get('/gethistory/:donorId',authMiddleware.AuthMiddlewareDonor, GetHistory)
 
-
+router.get('/all',authMiddleware.AuthMiddleware,getDonations)
 
 module.exports = router;

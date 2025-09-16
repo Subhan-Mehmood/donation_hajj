@@ -226,10 +226,19 @@ const GetHistory = async (req , res) =>{
     Message:"success"
   })
 }
-
+const getDonations = async (req,res)=>{
+  try {
+    const Donations = await Donation.find();
+    res.status(200).json(Donations);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error' });
+  }
+}
 module.exports = {
   createCheckoutSession,
   handleStripeWebhook,
   verifySession,
-  GetHistory
+  GetHistory,
+  getDonations
 };

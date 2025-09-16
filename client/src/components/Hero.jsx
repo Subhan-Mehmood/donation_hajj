@@ -79,21 +79,21 @@ const Hero = () => {
                 <div className="grid grid-cols-2 gap-6">
                   <div className="bg-white bg-opacity-20 rounded-xl p-4 text-center">
                     <Users className="h-12 w-12 mx-auto mb-3 text-blue-900" />
-                    <div className="font-bold text-xl mb-1">Community First</div>
+                    <div className="  text-sm  md:text-xl font-bold mb-1">Community First</div>
                     <div className="text-sm">
                       Together we uplift every pilgrim
                     </div>
                   </div>
                   <div className="bg-white bg-opacity-20 rounded-xl p-4 text-center">
                     <Target className="h-12 w-12 mx-auto mb-3 text-blue-900" />
-                    <div className="font-bold text-xl mb-1">Purpose Driven</div>
+                    <div className="font-bold md:text-xl mb-1">Purpose Driven</div>
                     <div className="text-sm">
                       Every donation serves a mission
                     </div>
                   </div>
                   <div className="bg-white bg-opacity-20 rounded-xl p-4 text-center col-span-2">
                     <Heart className="h-12 w-12 mx-auto mb-3 text-blue-900" />
-                    <div className="font-bold text-xl mb-1">
+                    <div className="font-bold md:text-xl mb-1">
                       Transparent & Fair
                     </div>
                     <div className="text-sm">
