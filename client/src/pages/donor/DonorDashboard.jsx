@@ -332,16 +332,28 @@ const DonationCard = ({ application, onDonate }) => {
     ? (application.collectedAmount / application.requestedAmount) * 100
     : 0;
 
+  // Check if the application is completed (fully funded)
+  const isCompleted = (application.collectedAmount || 0) >= application.requestedAmount;
+
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300">
       {/* Header Section */}
-      <div className="bg-blue-50 border-b border-blue-100 p-4 sm:p-6">
+      <div className={`border-b p-4 sm:p-6 ${isCompleted ? 'bg-green-50 border-green-100' : 'bg-blue-50 border-blue-100'}`}>
         <div className="flex items-start justify-between mb-3 sm:mb-4">
           <div className="flex items-center space-x-2">
-            <BadgeCheck className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
-            <span className="text-xs sm:text-sm font-medium text-green-700">Verified</span>
+            {isCompleted ? (
+              <>
+                <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
+                <span className="text-xs sm:text-sm font-medium text-green-700">Completed</span>
+              </>
+            ) : (
+              <>
+                <BadgeCheck className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
+                <span className="text-xs sm:text-sm font-medium text-green-700">Verified</span>
+              </>
+            )}
           </div>
-          <div className="bg-blue-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs font-medium">
+          <div className={`text-white px-2 sm:px-3 py-1 rounded-full text-xs font-medium ${isCompleted ? 'bg-green-600' : 'bg-blue-600'}`}>
             {application.travelType}
           </div>
         </div>
@@ -374,7 +386,7 @@ const DonationCard = ({ application, onDonate }) => {
           
           <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
             <div
-              className="bg-blue-600 h-2 transition-all duration-500"
+              className={`h-2 transition-all duration-500 ${isCompleted ? 'bg-green-600' : 'bg-blue-600'}`}
               style={{ width: `${Math.min(progress, 100)}%` }}
             ></div>
           </div>
@@ -386,61 +398,69 @@ const DonationCard = ({ application, onDonate }) => {
         </div>
 
         {/* Donation Section */}
-        <div className="space-y-3 sm:space-y-4">
-          <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
-            {!recurring ? (
-              <input
-                type="number"
-                placeholder="Enter amount ($)"
-                value={donationAmount}
-                onChange={(e) => setDonationAmount(e.target.value)}
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
-                min="1"
-              />
-            ) : (
-              <select
-                value={donationAmount}
-                onChange={(e) => setDonationAmount(e.target.value)}
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white text-sm"
+        {isCompleted ? (
+          <div className="text-center py-4 sm:py-6">
+            <CheckCircle className="w-8 h-8 sm:w-10 sm:h-10 text-green-600 mx-auto mb-3" />
+            <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Goal Achieved!</h3>
+            <p className="text-xs sm:text-sm text-gray-600">This fundraising request has been fully funded. Thank you to all the generous donors!</p>
+          </div>
+        ) : (
+          <div className="space-y-3 sm:space-y-4">
+            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+              {!recurring ? (
+                <input
+                  type="number"
+                  placeholder="Enter amount ($)"
+                  value={donationAmount}
+                  onChange={(e) => setDonationAmount(e.target.value)}
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
+                  min="1"
+                />
+              ) : (
+                <select
+                  value={donationAmount}
+                  onChange={(e) => setDonationAmount(e.target.value)}
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white text-sm"
+                >
+                  <option value="">Select monthly amount</option>
+                  <option value="10">$10/month</option>
+                  <option value="20">$20/month</option>
+                  <option value="30">$30/month</option>
+                </select>
+              )}
+              
+              <button
+                onClick={handleCustomDonate}
+                disabled={!donationAmount || parseFloat(donationAmount) <= 0}
+                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium text-sm w-full sm:w-auto"
               >
-                <option value="">Select monthly amount</option>
-                <option value="10">$10/month</option>
-                <option value="20">$20/month</option>
-                <option value="30">$30/month</option>
-              </select>
-            )}
-            
+                Donate
+              </button>
+            </div>
+
+            <label className="flex items-center space-x-2 text-xs sm:text-sm text-gray-600">
+              <input
+                type="checkbox"
+                checked={recurring}
+                onChange={(e) => {
+                  setRecurring(e.target.checked);
+                  setDonationAmount("");
+                }}
+                className="w-4 h-4 text-blue-600 border-gray-300 rounded"
+              />
+              <span>Make this a monthly donation</span>
+            </label>
+
             <button
-              onClick={handleCustomDonate}
-              disabled={!donationAmount || parseFloat(donationAmount) <= 0}
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium text-sm w-full sm:w-auto"
+              onClick={handleQuickDonate}
+              disabled={recurring}
+              className="w-full bg-blue-800 text-white py-2 sm:py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm sm:text-base"
             >
-              Donate
+              <Heart className="w-4 h-4" />
+              <span>Quick Donate $50</span>
             </button>
           </div>
-
-          <label className="flex items-center space-x-2 text-xs sm:text-sm text-gray-600">
-            <input
-              type="checkbox"
-              checked={recurring}
-              onChange={(e) => {
-                setRecurring(e.target.checked);
-                setDonationAmount("");
-              }}
-              className="w-4 h-4 text-blue-600 border-gray-300 rounded"
-            />
-            <span>Make this a monthly donation</span>
-          </label>
-
-          <button
-            onClick={handleQuickDonate}
-            disabled={recurring}
-            className="w-full bg-blue-800 text-white py-2 sm:py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm sm:text-base"
-          >
-            <Heart className="w-4 h-4" />
-            <span>Quick Donate $50</span>
-          </button>
-        </div>
+        )}
       </div>
     </div>
   );
