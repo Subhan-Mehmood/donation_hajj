@@ -20,6 +20,7 @@ const corsOptions = {
     "http://localhost:5173",
     "https://app.givewithhaji.com",
     "https://api.givewithhaji.com"
+    "https://givewithhaji.com"
   ],
   credentials: true,
   optionsSuccessStatus: 200,
