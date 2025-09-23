@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Mail, Lock, Heart, Gift } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, Heart, ArrowLeft } from 'lucide-react';
 import axios from 'axios';
 
 const DonorLogin = () => {
@@ -24,24 +24,20 @@ const DonorLogin = () => {
     setLoading(true);
     
     try {
-       const backendUrl = import.meta.env.VITE_BACKEND_URL ;
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
       const response = await axios.post(`${backendUrl}/donor/login`, {
         email: formData.email,
         password: formData.password
       });
 
       if (response.data.token) {
-        // Store token in localStorage
         localStorage.setItem('donorToken', response.data.token);
         localStorage.setItem('donorData', JSON.stringify(response.data.donor));
         
-        // Redirect to donor dashboard
-        
         setSuccessMessage("Login successful! Redirecting to your dashboard...");
-          setTimeout(() => {
+        setTimeout(() => {
           navigate('/donor/dashboard', { state: { donor: response.data.donor } });
         }, 1500);
-        
       }
     } catch (error) {
       if (error.response?.data?.message) {
@@ -57,21 +53,28 @@ const DonorLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
+        {/* Back Button */}
+        <Link 
+          to="/" 
+          className="inline-flex items-center text-gray-600 hover:text-blue-600 mb-8 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Home
+        </Link>
+
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
-            <div className="bg-green-100 p-4 rounded-full shadow-lg">
-              <Gift className="h-8 w-8 text-green-600" />
-            </div>
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+            <Heart className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back, Donor</h1>
-          <p className="text-gray-600">Continue making dreams come true</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+          <p className="text-gray-600">Sign in to your donor account</p>
         </div>
 
         {/* Form Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 backdrop-blur-sm">
+        <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email Field */}
             <div className="space-y-2">
@@ -79,7 +82,7 @@ const DonorLogin = () => {
                 Email Address
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
@@ -87,7 +90,7 @@ const DonorLogin = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                  className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white text-gray-900 placeholder-gray-500"
                   placeholder="Enter your email"
                   required
                 />
@@ -100,7 +103,7 @@ const DonorLogin = () => {
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <Lock className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
@@ -108,14 +111,14 @@ const DonorLogin = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                  className="w-full pl-12 pr-12 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white text-gray-900 placeholder-gray-500"
                   placeholder="Enter your password"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-gray-100 rounded-r-xl transition-colors"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center hover:bg-gray-100 rounded-r-2xl transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
@@ -126,30 +129,34 @@ const DonorLogin = () => {
               </div>
             </div>
 
-         
-
             {/* Error Message */}
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl text-sm">
                 {error}
               </div>
             )}
 
-            
-          {/* 🔥 Success Message */}
-          {successMessage && (
-            <div className="mb-4 p-3 rounded-lg bg-green-100 border border-green-300 text-green-800 text-sm font-medium">
-              {successMessage}
-            </div>
-          )}
-       
+            {/* Success Message */}
+            {successMessage && (
+              <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-2xl text-sm font-medium">
+                {successMessage}
+              </div>
+            )}
+
             {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-3 px-4 rounded-xl font-semibold hover:from-green-700 hover:to-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transform transition-all duration-200 hover:scale-[1.02] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-4 px-6 rounded-2xl font-semibold hover:from-blue-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform transition-all duration-300 hover:scale-[1.02] shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
-              {loading ? "Signing In..." : "Sign In to Give"}
+              {loading ? (
+                <div className="flex items-center justify-center">
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                  Signing In...
+                </div>
+              ) : (
+                "Sign In"
+              )}
             </button>
           </form>
 
@@ -160,7 +167,7 @@ const DonorLogin = () => {
                 <div className="w-full border-t border-gray-200" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500">New to giving?</span>
+                <span className="px-4 bg-white text-gray-500">Don't have an account?</span>
               </div>
             </div>
           </div>
@@ -169,19 +176,18 @@ const DonorLogin = () => {
           <div className="mt-6 text-center">
             <Link
               to="/donor/register"
-              className="inline-flex items-center justify-center w-full py-3 px-4 border border-green-200 rounded-xl text-green-600 font-semibold hover:bg-green-50 transition-all duration-200 hover:scale-[1.02]"
+              className="inline-flex items-center justify-center w-full py-4 px-6 border-2 border-gray-200 rounded-2xl text-gray-700 font-semibold hover:border-blue-600 hover:text-blue-600 transition-all duration-300 hover:scale-[1.02]"
             >
-              Start Your Giving Journey
+              Create Account
             </Link>
           </div>
         </div>
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <div className="flex items-center justify-center space-x-2 text-gray-500">
-            <Heart className="h-4 w-4 text-red-400" />
-            <span className="text-sm">Trusted by thousands of generous hearts</span>
-          </div>
+          <p className="text-sm text-gray-500">
+            Secure login protected by industry-standard encryption
+          </p>
         </div>
       </div>
     </div>
