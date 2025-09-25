@@ -30,24 +30,20 @@ const DonorLogin = () => {
     setLoading(true);
     
     try {
-       const backendUrl = import.meta.env.VITE_BACKEND_URL ;
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
       const response = await axios.post(`${backendUrl}/donor/login`, {
         email: formData.email,
         password: formData.password
       });
 
       if (response.data.token) {
-        // Store token in localStorage
         localStorage.setItem('donorToken', response.data.token);
         localStorage.setItem('donorData', JSON.stringify(response.data.donor));
         
-        // Redirect to donor dashboard
-        
         setSuccessMessage("Login successful! Redirecting to your dashboard...");
-          setTimeout(() => {
+        setTimeout(() => {
           navigate('/donor/dashboard', { state: { donor: response.data.donor } });
         }, 1500);
-        
       }
     } catch (error) {
       if (error.response?.data?.message) {

@@ -11,24 +11,17 @@ const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [error, setError] = useState("");
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-  });
+  })
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value,
-    });
-  };
-
-    const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      const backendUrl = import.meta.env.VITE_BACKEND_URL ;
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
       const response = await axios.post(`${backendUrl}/admin/login`, {
         email: formData.email,
         password: formData.password
@@ -36,19 +29,25 @@ const AdminLogin = () => {
 
       console.log("Login success:", response.data.admin);
 
-
-        localStorage.setItem("adminToken", response.data.token);
-
+      localStorage.setItem("adminToken", response.data.token);
       localStorage.setItem("adminData", JSON.stringify(response.data.admin));
-    setSuccessMessage("✅ Admin logged in  successfully redirecting to Dashboard!");
-    setLoading(false)
-    setTimeout(() => {
-      navigate("/admin/dashboard"); // 👈 redirect after login
-    }, 3000);
+      setSuccessMessage("✅ Admin logged in successfully redirecting to Dashboard!");
+      setLoading(false)
+      setTimeout(() => {
+        navigate("/admin/dashboard");
+      }, 3000);
     } catch (error) {
       console.error("Login failed:", error.response?.data || error.message);
       seterrorMessage(error.response?.data?.message || "Login failed");
     }
+  };
+
+   const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked : value,
+    });
   };
 
   return (
@@ -168,7 +167,10 @@ const AdminLogin = () => {
         </div>
       </div>
     </div>
+
   );
 };
+
+
 
 export default AdminLogin;

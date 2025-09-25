@@ -44,8 +44,7 @@ const SeekerRegister = () => {
     setLoading(true);
     
     try {
-     const backendUrl = import.meta.env.VITE_BACKEND_URL;
-    //  console.log(backendUrl);
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
       const response = await axios.post(`${backendUrl}/seeker/register`, {
         fullname: formData.fullname,
         email: formData.email,
@@ -53,16 +52,13 @@ const SeekerRegister = () => {
       });
 
       if (response.data.token) {
-        // Store token in localStorage
         localStorage.setItem('seekerToken', response.data.token);
         localStorage.setItem('seekerData', JSON.stringify(response.data.seeker));
         
-        // Redirect to seeker login
         setSuccessMessage("Registration successful! Redirecting to login...");
         setTimeout(() => {
           navigate('/seeker/login');
         }, 1500);
-
       }
     } catch (error) {
       if (error.response?.data?.message) {

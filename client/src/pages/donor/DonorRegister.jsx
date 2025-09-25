@@ -44,7 +44,7 @@ const DonorRegister = () => {
     setLoading(true);
     
     try {
-       const backendUrl = import.meta.env.VITE_BACKEND_URL ;
+      const backendUrl = import.meta.env.VITE_BACKEND_URL;
       const response = await axios.post(`${backendUrl}/donor/register`, {
         fullname: formData.fullname,
         email: formData.email,
@@ -52,16 +52,13 @@ const DonorRegister = () => {
       });
 
       if (response.data.token) {
-        // Store token in localStorage
         localStorage.setItem('donorToken', response.data.token);
         localStorage.setItem('donorData', JSON.stringify(response.data.donor));
         
-        // Redirect to donor login
         setSuccessMessage("Registration successful! Redirecting to login...");
         setTimeout(() => {
           navigate('/donor/login');
         }, 1500);
-        
       }
     } catch (error) {
       if (error.response?.data?.message) {
