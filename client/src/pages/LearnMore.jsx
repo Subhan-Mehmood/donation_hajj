@@ -1,155 +1,284 @@
-import { Heart, Users, Shield, Globe, Target, BookOpen, Handshake } from "lucide-react";
+import { Heart, Users, Shield, Globe, Target, BookOpen, Handshake, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 
 export default function LearnMore() {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
+    <div className="min-h-screen bg-white">
+      {/* Hero Section with Header Overlay */}
+      <section className="relative h-72 sm:h-80 md:h-96 bg-cover bg-center bg-no-repeat">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/easy.jpg')" }}
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/50" />
+        
+        {/* Header positioned on top */}
+        <div className="relative z-20">
+          <Header />
+        </div>
+        
+        {/* Hero Content */}
+        <div className="relative z-10 flex items-center justify-center h-full px-4">
+          <div className="text-center text-white">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">About Us</h1>
+          </div>
+        </div>
+      </section>
 
-       <Header/>
+      {/* Who We Are Section */}
+      <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-6">Who We Are</h2>
+              <p className="text-base sm:text-lg leading-relaxed mb-6">
+                Give With Haji is a global faith-driven initiative dedicated to helping Muslims around the world fulfill their lifelong dream of performing Hajj and Umrah. We connect generous donors with sincere seekers who cannot afford the financial costs of the sacred journey. By building a transparent and trustworthy platform, we ensure that every contribution creates a real, lasting impact.
+              </p>
+              <p className="text-base sm:text-lg text-white leading-relaxed">
+                By building a transparent and trustworthy platform, we ensure that every contribution creates a real, 
+                lasting impact.
+              </p>
+            </div>
+            
+            {/* Right Logo */}
+            <div className="flex justify-center">
+              <div className="w-48 sm:w-64 md:w-80 h-48 sm:h-64 md:h-80 flex items-center justify-center">
+                <img 
+                  src="/images/logo.png" 
+                  alt="Islamic Calligraphy" 
+                  className="w-full h-full object-contain opacity-80"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Story Section */}
+      <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left Kaaba Image */}
+            <div className="flex justify-center">
+              <div className="w-64 sm:w-80 md:w-96 h-56 sm:h-64 md:h-80">
+                <img 
+                  src="/images/kaaba.png" 
+                  alt="Kaaba" 
+                  className="w-full h-full object-cover rounded-lg shadow-lg"
+                />
+              </div>
+            </div>
+            
+            {/* Right Content */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-6">Our Story</h2>
+              <p className="text-base sm:text-lg leading-relaxed mb-6">
+                The journey began with a simple question: “How many believers dream of visiting the House of Allah but never get the chance?”
+              </p>
               
-      <header className="bg-white shadow-sm py-12 px-12 text-center">
-        <h1 className="text-4xl font-bold text-indigo-700 mb-4">
-          Learn More About Give With Haji
-        </h1>
-        <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed text-lg">
-          Give With Haji is more than a platform—it’s a movement rooted in compassion, trust, and community. 
-          Our mission is simple yet powerful: to bridge the gap between generous donors and seekers who long 
-          to complete their sacred journey of pilgrimage but are held back by financial hardships.
-        </p>
-      </header>
-
-      {/* Mission Section */}
-      <section className="px-12 py-20 bg-gray-100 text-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8">Our Mission</h2>
-        <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
-          Every year, countless individuals aspire to fulfill their spiritual duty of pilgrimage, 
-          but rising costs and limited resources prevent them from achieving their dream. 
-          Meanwhile, many donors wish to contribute but lack a transparent and trustworthy way to do so. <br /><br />
-          <strong>Give With Haji</strong> was founded to solve this problem. 
-          We create a safe, transparent, and faith-driven platform where seekers can share their story, 
-          and donors can offer support, ensuring that no one’s journey of faith is left incomplete due to financial barriers.
-        </p>
-      </section>
-
-      {/* How It Works */}
-      <section className="px-12 py-20 bg-white">
-        <h2 className="text-3xl font-bold text-gray-800 text-center mb-12">How It Works</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
-          <div className="bg-gray-50 p-8 rounded-xl shadow-md">
-            <Users className="mx-auto text-indigo-600 w-12 h-12 mb-4" />
-            <h3 className="text-xl font-semibold text-indigo-600 mb-2">For Seekers</h3>
-            <p className="text-gray-600">
-              Create a profile, share your personal story, and verify your details. 
-              Our platform ensures authenticity so that donors can trust your journey. 
-              Your dream becomes visible to a global community of supporters.
-            </p>
-          </div>
-          <div className="bg-gray-50 p-8 rounded-xl shadow-md">
-            <Heart className="mx-auto text-green-600 w-12 h-12 mb-4" />
-            <h3 className="text-xl font-semibold text-green-600 mb-2">For Donors</h3>
-            <p className="text-gray-600">
-              Browse genuine seeker profiles, donate securely, and witness the impact of your generosity. 
-              From the moment you give, you’ll receive updates on how your contribution is transforming lives.
-            </p>
-          </div>
-          <div className="bg-gray-50 p-8 rounded-xl shadow-md">
-            <Shield className="mx-auto text-red-600 w-12 h-12 mb-4" />
-            <h3 className="text-xl font-semibold text-red-600 mb-2">Transparency & Security</h3>
-            <p className="text-gray-600">
-              Every seeker is verified, and every donation is tracked. 
-              Donors receive real-time progress updates, ensuring complete trust and accountability. 
-              Your faith and generosity are protected at every step.
-            </p>
+              {/* Quote Box */}
+              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md border-l-4 border-[#C8A44D] mb-6">
+                <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">
+                  "It was overwhelming to discover that millions of Muslims long to perform 
+                  Hajj or Umrah, yet financial limitations hold them back. At 
+                  the same time, countless believers with the resources that 
+                  brings both worldly and spiritual reward."
+                </p>
+                <br />
+                <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">Give With Haji was born to bridge that gap — connecting donors who wish to give with seekers who need support. Since our inception, we’ve helped seekers from across the globe, proving that generosity knows no borders.</p>
+              </div>
+              
+              <p className="text-base sm:text-lg text-white leading-relaxed">
+                Give With Hajj was born to bridge that gap — connecting 
+                donors who wish to give with seekers who need support. Since 
+                our inception, we've helped seekers from across the globe, 
+                proving that generosity knows no borders.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="px-12 py-20 bg-gray-100">
-        <h2 className="text-3xl font-bold text-gray-800 text-center mb-12">Our Core Values</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-6xl mx-auto">
-          <div className="bg-white rounded-xl shadow-md p-8">
-            <Target className="mx-auto text-indigo-600 w-12 h-12 mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-indigo-600">Purpose-Driven</h3>
-            <p className="text-gray-600">
-              Our work is fueled by a higher purpose—connecting hearts with faith and enabling seekers 
-              to fulfill one of life’s most sacred duties.
-            </p>
-          </div>
-          <div className="bg-white rounded-xl shadow-md p-8">
-            <Handshake className="mx-auto text-green-600 w-12 h-12 mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-green-600">Trust & Accountability</h3>
-            <p className="text-gray-600">
-              From transparent processes to verified seekers, we hold ourselves accountable to the trust 
-              that both donors and seekers place in us.
-            </p>
-          </div>
-          <div className="bg-white rounded-xl shadow-md p-8">
-            <BookOpen className="mx-auto text-red-600 w-12 h-12 mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-red-600">Education & Awareness</h3>
-            <p className="text-gray-600">
-              We don’t just facilitate donations—we also raise awareness about the struggles seekers face 
-              and the blessings of helping them on their path.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Community Impact */}
-      <section className="px-12 py-20 bg-white">
-        <h2 className="text-3xl font-bold text-gray-800 text-center mb-12">Our Community Impact</h2>
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-gray-50 rounded-xl shadow-md p-8">
-            <Globe className="text-indigo-600 w-10 h-10 mb-4" />
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">Global Reach</h3>
-            <p className="text-gray-600">
-              With seekers and donors from across the globe, our community transcends borders. 
-              Together, we prove that faith, generosity, and unity can overcome any distance.
-            </p>
-          </div>
-          <div className="bg-gray-50 rounded-xl shadow-md p-8">
-            <Heart className="text-green-600 w-10 h-10 mb-4" />
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">Thousands Impacted</h3>
-            <p className="text-gray-600">
-              Every contribution changes lives. Our platform has already helped countless seekers 
-              embark on their spiritual journey, and with your support, we will reach thousands more.
-            </p>
+      {/* Our Mission Section */}
+      <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8 font-semibold">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-gray-800 mb-2">Our Mission</h2>
+          <p className="text-base sm:text-lg text-white mb-8 sm:mb-12 max-w-3xl mx-auto">
+            Our mission is to create a transparent, reliable, and impactful system where:
+          </p>
+          
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-gray-200">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Heart className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+              </div>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Donors can contribute with full confidence that their funds are 
+                used wisely.
+              </p>
+            </div>
+            
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-gray-200">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+              </div>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Seekers are treated with dignity and fairness throughout the 
+                process.
+              </p>
+            </div>
+            
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-gray-200">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
+                <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+              </div>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Every donation becomes a means of multiplying blessing and 
+                changing lives.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="bg-indigo-50 py-20 text-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-6">
-          Join Us in Making Journeys Possible
-        </h2>
-        <p className="text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed">
-          Whether you are a seeker striving to complete your pilgrimage or a donor looking 
-          to uplift someone’s life, <strong>Give With Haji</strong> offers a transparent, secure, 
-          and compassionate way to connect. <br />
-          Together, we can ensure that financial hardship never stands in the way of spiritual fulfillment.
-        </p>
-        <div className="space-x-4">
-          <Link
-            to="/seeker/login"
-            className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold shadow hover:bg-indigo-700"
-          >
-            I Am a Seeker
-          </Link>
-          <Link
-            to="/donor/login"
-            className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow hover:bg-green-700"
-          >
-            I Am a Donor
-          </Link>
+      {/* Our Core Values Section */}
+      <section 
+        className="py-16 md:py-20 px-4 sm:px-6 lg:px-8 relative bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/arfa.jpg')" }}
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/40" />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+            {/* Left Content */}
+            <div className="p-6 sm:p-8">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-8">Our Core Values</h2>
+              
+              <div className="space-y-6">
+                {[
+                  { title: "Trust & Transparency", text: "Every donation is tracked, verified, and reported." },
+                  { title: "Fairness & Integrity", text: "Funds are allocated with honesty and equal opportunity." },
+                  { title: "Global Reach", text: "Serving seekers from diverse backgrounds and countries." },
+                  { title: "Community", text: "Donors and seekers form one united Ummah." },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start space-x-4">
+                    <div className="w-8 h-8 bg-[#C8A44D] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <CheckCircle className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-800 mb-1">{item.title}</h3>
+                      <p className="text-white text-sm sm:text-base">{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Right Kaaba Image */}
+          <div className="hidden md:flex items-center justify-center lg:justify-end">
+  <div className="w-56 sm:w-64 md:w-80 h-40 sm:h-52 md:h-64 p-2 sm:p-4">
+    <img 
+      src="/images/kaaba.png" 
+      alt="Kaaba" 
+      className="w-full h-full object-cover rounded-lg"
+    />
+  </div>
+</div>
+          </div>
         </div>
       </section>
 
-    <Footer/>
+      {/* Our Impact So Far Section */}
+      <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-8 sm:mb-12">Our Impact So Far</h2>
+          
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border-l-4 border-[#C8A44D]">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#C8A44D] mb-2">120+</div>
+              <div className="text-gray-800 font-bold mb-2">Seekers Supported</div>
+              <div className="text-sm">from Pakistan, Indonesia, Nigeria, UAE, and more.</div>
+            </div>
+            
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border-l-4 border-[#C8A44D]">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#C8A44D] mb-2">$250,000+</div>
+              <div className="text-gray-800 font-bold mb-2">Donations Raised</div>
+              <div className="text-sm">from donors across 20+ countries.</div>
+            </div>
+            
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border-l-4 border-[#C8A44D]">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#C8A44D] mb-2">18</div>
+              <div className="text-gray-800 font-bold mb-2">Countries Reached</div>
+              <div className="text-sm">proving that generosity has no borders.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us & Together Section */}
+      <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+            {/* Left - Why Choose Us */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-6 sm:mb-8">Why Choose Us?</h2>
+              
+              <div className="space-y-6">
+                {[
+                  { title: "Verified Seekers:", text: "Every applicant undergoes a transparent verification process." },
+                  { title: "Secure Donations:", text: "100% of funds go directly to seeker support." },
+                  { title: "Clear Reporting:", text: "Donors receive regular updates on where and how their contributions are used." },
+                  { title: "Community Driven:", text: "We believe in collective barakah — every donor and seeker is part of our family." },
+                ].map((item, idx) => (
+                  <div key={idx}>
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2">{item.title}</h3>
+                    <p className="text-sm sm:text-base">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Right - Together Section */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">Together, We Make Sacred Journeys Possible</h2>
+              
+              <p className="text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">
+                The gates of mercy open doors to the holiest places on earth. Every dollar 
+                given is a step closer for a seeker standing at the gates of Makkah and 
+                Madinah.
+              </p>
+              
+              <p className="text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
+                Join us in this mission — let's build a legacy of faith, compassion, and unity 
+                that will shine on the Day of Judgment.
+              </p>
+              
+              <div className="space-y-3 sm:space-y-4">
+                <Link
+                  to="/seeker/login"
+                  className="block w-full bg-[#C8A44D] text-white text-center px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-[#B8944D] transition-colors duration-300"
+                >
+                  I Am a Seeker
+                </Link>
+                <Link
+                  to="/donor/login"
+                  className="block w-full bg-yellow-500 text-white text-center px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-yellow-600 transition-colors duration-300"
+                >
+                  I Am a Donor
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }
-

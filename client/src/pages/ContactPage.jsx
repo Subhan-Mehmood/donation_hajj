@@ -1,126 +1,180 @@
-import React from "react";
-import { Mail, Phone, MapPin, Clock, Info, Heart } from "lucide-react";
-import { Link } from "react-router-dom";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Clock, ChevronDown, ChevronUp } from 'lucide-react';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 const ContactPage = () => {
+  const [openFAQ, setOpenFAQ] = useState(null);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+
+  const faqs = [
+    {
+      question: "How can I make a donation?",
+      answer: "You can donate easily through our secure online portal. First Login than Just click 'Donate Now' and follow the steps."
+    },
+    {
+      question: "Is my donation secure?",
+      answer: "Yes, we ensure 100% security of all transactions with complete transparency and reporting."
+    },
+    {
+      question: "How do I get updates on my donation?",
+      answer: "You’ll receive updates and impact reports via admin on your dashbaord once your donation has been processed."
+    }
+  ];
+
+  const toggleFAQ = (index) => {
+    setOpenFAQ(openFAQ === index ? null : index);
+  };
+
+  const handleInputChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-blue-50 via-white to-yellow-50">
+    <div className="min-h-screen flex flex-col">
+      {/* Hero Section */}
+      <div 
+        className="relative h-[500px] bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('/images/arfa.jpg')`
+        }}
+      >
+        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="relative z-20">
+          <Header />
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center z-10">
+          <h1 className="text-4xl md:text-6xl font-bold text-white text-center">
+            Contact Us
+          </h1>
+        </div>
+      </div>
+
       {/* Main Content */}
-      <Header/>
-      <div className="flex-grow py-16 px-6 relative">
-        <div className="max-w-5xl mx-auto">
-
-          {/* Heading */}
-          <div className="text-center mb-16">
-            <h1 className="text-4xl font-extrabold text-indigo-700 mb-2 tracking-wide">
-              Contact Us
-            </h1>
-            <p className="text-lg text-blue-700 max-w-2xl mx-auto">
-              We’re here to help. Whether you have questions about donations,
-              applications, or general inquiries — reach out and we’ll respond
-              promptly, Insha’Allah.
-            </p>
+      <div className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          
+          {/* Contact Form + Info */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            
+            {/* Form */}
+            <div className="bg-white rounded-lg shadow-lg p-8">
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">Get in touch</h2>
+              <p className="text-gray-600 mb-6">
+                We're here to answer your questions and support you every step of the way.
+              </p>
+              
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-sm text-gray-600 mb-1">Your Name:</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter Full Name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-sm text-gray-600 mb-1">Your Email:</label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-sm text-gray-600 mb-1">Subject:</label>
+                  <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-sm text-gray-600 mb-1">Message:</label>
+                  <textarea
+                    name="message"
+                    placeholder="Write your message..."
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    className="w-full p-3 border border-gray-300 rounded h-32 focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
+                    required
+                  />
+                </div>
+                
+                <button
+                  type="submit"
+                  className="w-full bg-[#C8A44D] text-white py-3 rounded font-bold hover:bg-[#b8943f] transition"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+            
+            {/* Image / Info */}
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <img 
+                src="/images/start.jpg" 
+                alt="Office" 
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
 
-          {/* Info Section */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-20">
-            <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-xl transition">
-              <Mail className="h-12 w-12 mx-auto text-blue-600 mb-4" />
-              <h2 className="text-xl font-semibold text-gray-800">Email</h2>
-              <p className="text-gray-600 mt-2">support@givewithhaji.org</p>
-            </div>
-            <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-xl transition">
-              <Phone className="h-12 w-12 mx-auto text-green-600 mb-4" />
-              <h2 className="text-xl font-semibold text-gray-800">Phone</h2>
-              <p className="text-gray-600 mt-2">+92 300 1234567</p>
-            </div>
-            <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-xl transition">
-              <MapPin className="h-12 w-12 mx-auto text-red-600 mb-4" />
-              <h2 className="text-xl font-semibold text-gray-800">Office</h2>
-              <p className="text-gray-600 mt-2">
-                123 Donation Street, Lahore, Pakistan
-              </p>
-            </div>
-            <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-xl transition">
-              <Clock className="h-12 w-12 mx-auto text-yellow-600 mb-4" />
-              <h2 className="text-xl font-semibold text-gray-800">
-                Working Hours
-              </h2>
-              <p className="text-gray-600 mt-2">Mon–Fri: 9AM – 6PM</p>
-              <p className="text-gray-600">Sat: 10AM – 4PM</p>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="bg-white shadow-xl rounded-3xl p-10 border border-gray-100">
-            <h2 className="text-3xl font-bold text-blue-900 mb-6 text-center">
-              Send Us a Message
-            </h2>
-            <form className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter your full name"
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Your Message
-                </label>
-                <textarea
-                  placeholder="Type your message here..."
-                  rows="5"
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                ></textarea>
-              </div>
-
-              {/* Styled Button */}
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-indigo-600 to-blue-600 
-                           text-white py-3 rounded-lg font-semibold 
-                           shadow-md hover:from-indigo-700 hover:to-blue-700 
-                           transform hover:-translate-y-0.5 hover:shadow-lg 
-                           transition-all duration-200 ease-in-out"
-              >
-                Send Message
-              </button>
-            </form>
-
-            {/* Extra Info */}
-            <div className="mt-8 flex items-start space-x-3 bg-indigo-50 p-4 rounded-lg border border-indigo-200">
-              <Info className="h-6 w-6 text-indigo-600 mt-1" />
-              <p className="text-gray-700 text-sm leading-relaxed">
-                We usually reply within{" "}
-                <span className="font-semibold">24–48 hours</span>. For urgent
-                matters, please reach out via phone. All queries related to{" "}
-                <span className="text-indigo-600 font-semibold">
-                  donations, seekers, or technical support
-                </span>{" "}
-                are welcome.
-              </p>
+          {/* FAQs */}
+          <div className="bg-white rounded-lg shadow-lg p-8">
+            <h2 className="text-2xl font-bold text-gray-800 mb-6">FAQs</h2>
+            <div className="space-y-4">
+              {faqs.map((faq, index) => (
+                <div key={index} className="border-b border-gray-200 pb-4">
+                  <button
+                    onClick={() => toggleFAQ(index)}
+                    className="w-full flex justify-between items-center text-left"
+                  >
+                    <span className="text-gray-800 font-medium">{faq.question}</span>
+                    {openFAQ === index ? (
+                      <ChevronUp className="w-5 h-5 text-[#C8A44D]" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-[#C8A44D]" />
+                    )}
+                  </button>
+                  {openFAQ === index && (
+                    <p className="mt-2 text-gray-600">{faq.answer}</p>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
+
       <Footer />
     </div>
   );

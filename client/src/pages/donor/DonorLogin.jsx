@@ -1,24 +1,30 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Mail, Lock, Heart, Gift } from 'lucide-react';
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, Heart } from 'lucide-react';
 import axios from 'axios';
+import Header from "../../components/Header";
 
 const DonorLogin = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
-    email: '',
-    password: ''
+    email: "",
+    password: "",
   });
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value, type, checked } = e.target;
+    setFormData({ 
+      ...formData, 
+      [name]: type === 'checkbox' ? checked : value 
+    });
   };
 
-  const handleSubmit = async (e) => {
+ const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -57,130 +63,114 @@ const DonorLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
-            <div className="bg-green-100 p-4 rounded-full shadow-lg">
-              <Gift className="h-8 w-8 text-green-600" />
+    <div className="min-h-screen bg-white">
+     <Header/>
+      {/* Main Content */}
+      <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)]">
+        {/* Left Side - Form */}
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 lg:p-16">
+          <div className="w-full max-w-md">
+            {/* Title */}
+            <div className="mb-8">
+              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">Welcome Back</h1>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Login to give with confidence — verified profiles, clear reporting, real impact.
+              </p>
             </div>
-          </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back, Donor</h1>
-          <p className="text-gray-600">Continue making dreams come true</p>
-        </div>
 
-        {/* Form Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 backdrop-blur-sm">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Field */}
-            <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">
-                Email Address
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
-                </div>
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="space-y-6">
+
+
+              {/* Email */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Email:
+                </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
                   placeholder="Enter your email"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
                   required
                 />
               </div>
-            </div>
 
-            {/* Password Field */}
-            <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">
-                Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" />
+              {/* Password */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Password:
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="****************"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4 text-gray-400" />
+                    ) : (
+                      <Eye className="h-4 w-4 text-gray-400" />
+                    )}
+                  </button>
                 </div>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
-                  placeholder="Enter your password"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-gray-100 rounded-r-xl transition-colors"
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                  ) : (
-                    <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                  )}
-                </button>
               </div>
-            </div>
 
-         
+          
+        
+              {/* Error Message */}
+              {error && (
+                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                  {error}
+                </div>
+              )}
 
-            {/* Error Message */}
-            {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-                {error}
+              {/* Success Message */}
+              {successMessage && (
+                <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+                  {successMessage}
+                </div>
+              )}
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-colors disabled:opacity-50 text-sm"
+              >
+                {loading ? "Signing In..." : "Login"}
+              </button>
+
+              {/* register Link */}
+              <div className="text-center pt-4">
+                <span className="text-gray-600 text-sm">New to Give With Haji? </span>
+                <Link to="/donor/register" className="text-amber-600 hover:text-amber-700 font-medium text-sm">
+                  Register
+                </Link>
               </div>
-            )}
-
-            
-          {/* 🔥 Success Message */}
-          {successMessage && (
-            <div className="mb-4 p-3 rounded-lg bg-green-100 border border-green-300 text-green-800 text-sm font-medium">
-              {successMessage}
-            </div>
-          )}
-       
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-3 px-4 rounded-xl font-semibold hover:from-green-700 hover:to-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transform transition-all duration-200 hover:scale-[1.02] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? "Signing In..." : "Sign In to Give"}
-            </button>
-          </form>
-
-          {/* Divider */}
-          <div className="mt-8">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200" />
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500">New to giving?</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Register Link */}
-          <div className="mt-6 text-center">
-            <Link
-              to="/donor/register"
-              className="inline-flex items-center justify-center w-full py-3 px-4 border border-green-200 rounded-xl text-green-600 font-semibold hover:bg-green-50 transition-all duration-200 hover:scale-[1.02]"
-            >
-              Start Your Giving Journey
-            </Link>
+            </form>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="mt-8 text-center">
-          <div className="flex items-center justify-center space-x-2 text-gray-500">
-            <Heart className="h-4 w-4 text-red-400" />
-            <span className="text-sm">Trusted by thousands of generous hearts</span>
+        {/* Right Side - Centered Kaaba Image */}
+        <div className="flex-1 flex items-center justify-center p-8 bg-gray-50 lg:bg-white">
+          <div className="flex items-center justify-center w-full h-full max-w-full">
+            <img
+              src="/images/kaaba.png"
+              alt="Kaaba"
+              className="w-full h-auto  object-contain rounded-lg"
+            />
           </div>
         </div>
       </div>

@@ -1,1 +1,15 @@
 @import "tailwindcss";
+@layer components {
+  .nav-link {
+    @apply text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 text-base;
+  }
+  .btn-yellow {
+    @apply bg-yellow-600 text-white px-5 py-2 rounded-full hover:bg-yellow-500 transition text-sm;
+  }
+  .btn-amber {
+    @apply bg-yellow-500 text-white px-5 py-2 rounded-full hover:bg-yellow-600 transition text-sm;
+  }
+  .btn-dark {
+    @apply bg-yellow-700 text-white px-5 py-2 rounded-full hover:bg-yellow-800 transition text-sm;
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { User, Mail, Phone, MapPin, Upload, Users, DollarSign, FileText, UserCheck, CheckCircle, AlertCircle } from 'lucide-react';
 import axios from "axios";
+import Header from "../../components/Header";
 
 const SeekerForm = () => {
   const [formData, setFormData] = useState({
@@ -117,18 +118,13 @@ const SeekerForm = () => {
  
 
   return (
+    <div>
+      <Header/>
+    
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl  mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Apply for Pilgrimage Support
-          </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Let us help you fulfill your spiritual journey. Please provide accurate information to help us review your application.
-          </p>
-        </div>
-
+    
         {/* Success/Error Messages */}
         {successMessage && (
           <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
@@ -484,6 +480,7 @@ const SeekerForm = () => {
           </form>
         </div>
       </div>
+    </div>
     </div>
   );
 };

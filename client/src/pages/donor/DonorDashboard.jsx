@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom"; 
 import {
   Heart,
   CheckCircle,
@@ -61,12 +62,14 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
           <div className="flex items-center space-x-3 sm:space-x-4">
             <div className="flex items-center space-x-2 sm:space-x-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-600 rounded-full flex items-center justify-center">
-                <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10  rounded-full flex items-center justify-center">
+                <img src="/images/download.png" alt="" />
               </div>
               <div>
-                <h1 className="text-lg sm:text-xl font-bold text-gray-900">Give With Haji</h1>
-                <p className="text-xs sm:text-sm text-gray-500">Donor Dashboard</p>
+                 <Link to='/' className="text-lg font-bold text-gray-800">
+                    Give With Haji
+                  </Link>
+           
               </div>
             </div>
           </div>
@@ -78,7 +81,7 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
                   <User className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" />
                 </div>
                 <div className="text-xs sm:text-sm min-w-0 flex-1">
-                  <p className="font-medium text-gray-900 truncate">{donorData.name || donorData.fullName || 'Donor'}</p>
+                  <p className="font-bold text-gray-900 truncate">{donorData.name || donorData.fullName || 'Donor'}</p>
                   <p className="text-gray-500 truncate">{donorData.email}</p>
                 </div>
               </div>
@@ -90,7 +93,7 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
                 className="flex items-center justify-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors flex-1 sm:flex-initial"
               >
                 <Eye className="w-4 h-4" />
-                <span className="font-medium text-sm sm:text-base">My Donations</span>
+                <span className="font-bold text-sm sm:text-base">My Donations</span>
               </button>
               
               <button
@@ -98,7 +101,7 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
                 className="flex items-center justify-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-1 sm:flex-initial"
               >
                 <LogOut className="w-4 h-4" />
-                <span className="font-medium text-sm sm:text-base">Logout</span>
+                <span className="font-bold text-sm sm:text-base">Logout</span>
               </button>
             </div>
           </div>
@@ -116,11 +119,13 @@ const StatsCards = ({ applications }) => {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
-        <div className="flex items-center justify-between">
+            
+      <div className="bg-white rounded-xl shadow-sm border-[#C8A44D] border-2 p-4 sm:p-6">
+       
+        <div className="flex  items-center justify-between">
           <div>
-            <p className="text-xs sm:text-sm font-medium text-gray-600">Active Requests</p>
-            <p className="text-xl sm:text-2xl font-bold text-gray-900">{totalRequests}</p>
+            <p className="text-xs  sm:text-sm font-bold text-gray-600">Active Requests</p>
+            <p className="text-xl sm:text-2xl  font-bold text-[#C8A44D]">{totalRequests}</p>
           </div>
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-lg flex items-center justify-center">
             <Users className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
@@ -128,11 +133,11 @@ const StatsCards = ({ applications }) => {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
-        <div className="flex items-center justify-between">
+      <div className="bg-white  rounded-xl shadow-sm border-[#C8A44D] border-2  p-4 sm:p-6">
+        <div className="flex  items-center justify-between">
           <div>
-            <p className="text-xs sm:text-sm font-medium text-gray-600">Total Needed</p>
-            <p className="text-xl sm:text-2xl font-bold text-gray-900">${totalNeeded.toLocaleString()}</p>
+            <p className="text-xs  sm:text-sm font-bold text-gray-600">Total Needed</p>
+            <p className="text-xl sm:text-2xl font-bold text-[#C8A44D]">${totalNeeded.toLocaleString()}</p>
           </div>
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-lg flex items-center justify-center">
             <Target className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
@@ -140,11 +145,11 @@ const StatsCards = ({ applications }) => {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 sm:col-span-2 lg:col-span-1">
+      <div className="bg-white rounded-xl shadow-sm border-[#C8A44D] border-2 p-4 sm:p-6 sm:col-span-2 lg:col-span-1">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs sm:text-sm font-medium text-gray-600">Total Raised</p>
-            <p className="text-xl sm:text-2xl font-bold text-gray-900">${totalRaised.toLocaleString()}</p>
+            <p className="text-xs sm:text-sm font-bold text-gray-600">Total Raised</p>
+            <p className="text-xl sm:text-2xl font-bold text-[#C8A44D]">${totalRaised.toLocaleString()}</p>
           </div>
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-lg flex items-center justify-center">
             <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
@@ -220,7 +225,7 @@ const TrackingUpdates = ({ donorData }) => {
     const style = statusStyles[status?.toLowerCase()] || statusStyles.default;
 
     return (
-      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium capitalize ${style}`}>
+      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-bold capitalize ${style}`}>
         {status || 'Unknown'}
       </span>
     );
@@ -245,7 +250,7 @@ const TrackingUpdates = ({ donorData }) => {
             disabled={loading}
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span className="text-sm font-medium">Refresh</span>
+            <span className="text-sm font-bold">Refresh</span>
           </button>
         </div>
       </div>
@@ -282,7 +287,7 @@ const TrackingUpdates = ({ donorData }) => {
                 <div className="flex-grow min-w-0 w-full">
                   <div className="flex flex-col sm:flex-row items-start justify-between space-y-2 sm:space-y-0">
                     <div className="flex-grow w-full sm:w-auto">
-                      <h3 className="font-medium text-gray-900 mb-1 text-sm sm:text-base">
+                      <h3 className="font-bold text-gray-900 mb-1 text-sm sm:text-base">
                         {update.applicantName}
                       </h3>
                       <p className="text-gray-700 text-xs sm:text-sm mb-2 leading-relaxed">
@@ -344,16 +349,16 @@ const DonationCard = ({ application, onDonate }) => {
             {isCompleted ? (
               <>
                 <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
-                <span className="text-xs sm:text-sm font-medium text-green-700">Completed</span>
+                <span className="text-xs sm:text-sm font-bold text-green-700">Completed</span>
               </>
             ) : (
               <>
                 <BadgeCheck className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
-                <span className="text-xs sm:text-sm font-medium text-green-700">Verified</span>
+                <span className="text-xs sm:text-sm font-bold text-green-700">Verified</span>
               </>
             )}
           </div>
-          <div className={`text-white px-2 sm:px-3 py-1 rounded-full text-xs font-medium ${isCompleted ? 'bg-green-600' : 'bg-blue-600'}`}>
+          <div className={`text-white px-2 sm:px-3 py-1 rounded-full text-xs font-bold ${isCompleted ? 'bg-green-600' : 'bg-blue-600'}`}>
             {application.travelType}
           </div>
         </div>
@@ -369,7 +374,7 @@ const DonationCard = ({ application, onDonate }) => {
       {/* Content Section */}
       <div className="p-4 sm:p-6">
         <div className="mb-4 sm:mb-6">
-          <h4 className="text-xs sm:text-sm font-medium text-gray-900 mb-2">Why this journey matters:</h4>
+          <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-2">Why this journey matters:</h4>
           <p className="text-gray-700 text-xs sm:text-sm leading-relaxed bg-gray-50 p-3 rounded-lg line-clamp-3">
             "{application.hajjReason}"
           </p>
@@ -378,7 +383,7 @@ const DonationCard = ({ application, onDonate }) => {
         {/* Progress Section */}
         <div className="mb-4 sm:mb-6">
           <div className="flex items-center justify-between text-xs sm:text-sm mb-2 sm:mb-3">
-            <span className="font-medium text-gray-900">Progress</span>
+            <span className="font-bold text-gray-900">Progress</span>
             <span className="font-semibold text-gray-900 text-xs sm:text-sm">
               ${application.collectedAmount || 0} / ${application.requestedAmount}
             </span>
@@ -386,7 +391,7 @@ const DonationCard = ({ application, onDonate }) => {
           
           <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
             <div
-              className={`h-2 transition-all duration-500 ${isCompleted ? 'bg-green-600' : 'bg-blue-600'}`}
+              className={`h-2 transition-all duration-500 ${isCompleted ? 'bg-green-600' : 'bg-[#C8A44D]'}`}
               style={{ width: `${Math.min(progress, 100)}%` }}
             ></div>
           </div>
@@ -432,7 +437,7 @@ const DonationCard = ({ application, onDonate }) => {
               <button
                 onClick={handleCustomDonate}
                 disabled={!donationAmount || parseFloat(donationAmount) <= 0}
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium text-sm w-full sm:w-auto"
+                className="bg-[#C8A44D] text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold text-sm w-full sm:w-auto"
               >
                 Donate
               </button>
@@ -454,7 +459,7 @@ const DonationCard = ({ application, onDonate }) => {
             <button
               onClick={handleQuickDonate}
               disabled={recurring}
-              className="w-full bg-blue-800 text-white py-2 sm:py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm sm:text-base"
+              className="w-full bg-[#C8A44D] text-white py-2 sm:py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm sm:text-base"
             >
               <Heart className="w-4 h-4" />
               <span>Quick Donate $50</span>
@@ -515,7 +520,7 @@ const DonationHistory = ({ onBack, donorData }) => {
             className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="font-medium text-sm sm:text-base">Back to Dashboard</span>
+            <span className="font-bold text-sm sm:text-base">Back to Dashboard</span>
           </button>
           
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-2 sm:space-y-0">
@@ -542,7 +547,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-medium text-gray-600">Total Donated</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">Total Donated</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">${totalDonated}</p>
               </div>
             </div>
@@ -554,7 +559,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-medium text-gray-600">Completed</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">Completed</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">{completedDonations}</p>
               </div>
             </div>
@@ -566,7 +571,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <Users className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-medium text-gray-600">Lives Helped</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">Lives Helped</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">{donations.length}</p>
               </div>
             </div>
@@ -578,7 +583,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-medium text-gray-600">Impact Score</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">Impact Score</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">Excellent</p>
               </div>
             </div>
@@ -611,7 +616,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                       </div>
                       
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-medium text-gray-900 text-sm sm:text-base">
+                        <h3 className="font-bold text-gray-900 text-sm sm:text-base">
                           {donation.applicantName}
                         </h3>
                         <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-xs sm:text-sm text-gray-500 space-y-1 sm:space-y-0">
@@ -632,7 +637,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                         ${donation.amount} {donation.currency?.toUpperCase()}
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                        <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-bold ${
                           donation.status === 'completed' 
                             ? 'bg-green-100 text-green-800' 
                             : 'bg-yellow-100 text-yellow-800'
@@ -736,11 +741,10 @@ const DonorDashboard = () => {
         {/* Hero Section */}
         <div className="text-center mb-8 sm:mb-12">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Make Dreams Come True
+           Welcome Back to Your Giving Family
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto px-4">
-            Help fellow believers complete their spiritual journey to the Holy Land. 
-            Your generosity can transform lives and fulfill sacred dreams.
+           <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto px-4">
+           Together, we make sacred journeys possible. Review your support and join new causes today.
           </p>
         </div>
 
