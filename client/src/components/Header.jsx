@@ -98,7 +98,7 @@ const Header = () => {
             <div className="flex flex-col h-full">
               <div className="flex items-center justify-between p-5 border-b border-gray-100">
                 <div className="flex items-center">
-                  <div className="p-2 bg-amber-50 rounded-xl mr-3">
+                  <div className="p-2 w-8 bg-amber-50 rounded-xl mr-3">
                     <img src="/images/download.png" />
                   </div>
                   <span className="text-lg font-bold text-gray-800">
