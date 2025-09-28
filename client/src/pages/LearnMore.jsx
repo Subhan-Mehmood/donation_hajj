@@ -40,7 +40,7 @@ export default function LearnMore() {
                 Give With Haji is a global, faith-driven initiative dedicated to helping Muslims around the world fulfill their lifelong dream of performing Hajj and Umrah. We connect compassionate donors with sincere seekers who face financial barriers on their sacred journey. 
               </p>
               <p className="text-base sm:text-lg  leading-relaxed">
-                With a transparent and trustworthy platform, we ensure every contribution transforms into lasting impact — both for seekers and for the donors who share in their reward.
+                With a transparent and trustworthy platform, we ensure every contribution transforms into lasting impact both for seekers and for the donors who share in their reward.
               </p>
               <br />
               <p className="text-base sm:text-lg leading-relaxed">
@@ -90,11 +90,11 @@ export default function LearnMore() {
                 <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">
                   "We discovered that millions of Muslims long to perform Hajj or Umrah, 
                   yet financial struggles hold them back. At the same time, countless believers 
-                  seek the opportunity to give — gaining both worldly fulfillment and eternal reward."
+                  seek the opportunity to give gaining both worldly fulfillment and eternal reward."
                 </p>
                 <br />
                 <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">
-                  Give With Haji was created to bridge this gap — connecting generous donors with seekers 
+                  Give With Haji was created to bridge this gap ,connecting generous donors with seekers 
                   in need. Since our beginning, we’ve supported believers across the globe, proving that 
                   faith and generosity know no borders.
                 </p>
@@ -251,7 +251,7 @@ export default function LearnMore() {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">Together, We Make Sacred Journeys Possible</h2>
               
               <p className="text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">
-                Every donation is more than money — it is a key that unlocks the gates of Makkah and Madinah for a believer in need. 
+                Every donation is more than money it is a key that unlocks the gates of Makkah and Madinah for a believer in need. 
                 Your support becomes a lifelong prayer on their lips.
               </p>
               

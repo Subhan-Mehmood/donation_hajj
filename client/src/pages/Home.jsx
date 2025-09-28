@@ -72,7 +72,7 @@ export default function HomePage() {
         Our Mission: Making Sacred Journeys Possible
       </h2>
       <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-        Every believer longs to stand in the holy cities, yet financial struggles often hold them back. Our platform bridges the gap—connecting compassionate donors with seekers whose only barrier is resources.
+        Every believer longs to stand in the holy cities, yet financial struggles often hold them back. Our platform bridges the gap connecting compassionate donors with seekers whose only barrier is resources.
       </p>
       <p className="italic text-amber-700 text-lg font-medium">
         "With your support, a dream becomes a sacred reality, fulfilled with dignity and gratitude."

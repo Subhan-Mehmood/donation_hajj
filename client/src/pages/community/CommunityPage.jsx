@@ -113,7 +113,7 @@ const CommunityPage = () => {
           <div className="text-center text-white">
             <h1 className="text-5xl md:text-6xl font-bold mb-4">Sacred Journeys</h1>
             <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
-              Where dreams meet destiny — discover the transformative power of compassion through the voices of pilgrims whose lives were forever changed by your generosity.
+              Where dreams meet destiny discover the transformative power of compassion through the voices of pilgrims whose lives were forever changed by your generosity.
             </p>
           </div>
         </div>
@@ -150,7 +150,7 @@ const CommunityPage = () => {
                   </div>
                 </div>
                 <p className="text-gray-600 font-semibold mb-8 leading-relaxed">
-                  Your contribution doesn't just fund a journey — it transforms lives, strengthens faith, and creates bonds of brotherhood that transcend borders. These authentic testimonials showcase the profound impact of giving, proving that when we lift others up, we all rise together in the spirit of compassion and unity.
+                  Your contribution doesn't just fund a journey it transforms lives, strengthens faith, and creates bonds of brotherhood that transcend borders. These authentic testimonials showcase the profound impact of giving, proving that when we lift others up, we all rise together in the spirit of compassion and unity.
                 </p>
                 <button
                   onClick={() => setShowForm(true)}
@@ -363,7 +363,7 @@ const CommunityPage = () => {
               <div className="text-center mb-12">
                 <h2 className="text-4xl font-bold text-gray-800 mb-6">The Ripple Effect of Compassion</h2>
                 <p className="text-lg text-gray-600 leading-relaxed max-w-4xl mx-auto">
-                  Every story shared here is more than words on a screen — it's a testament to the transformative power of human kindness. 
+                  Every story shared here is more than words on a screen it's a testament to the transformative power of human kindness. 
                   Behind each testimonial lies a profound truth: when we give to help others reach the sacred, we ourselves are blessed beyond measure. 
                   These voices remind us that charity isn't just about changing someone else's life; it's about discovering the divine within ourselves.
                 </p>
@@ -409,7 +409,7 @@ const CommunityPage = () => {
                   <div>
                     <p className="text-xl text-gray-700 italic leading-relaxed mb-4">
                       "In every story we share, we plant seeds of hope in hearts we may never meet. When a seeker tells their tale of transformation, 
-                      they don't just honor their benefactors — they kindle the flame of giving in future donors. This is how compassion multiplies: 
+                      they don't just honor their benefactors they kindle the flame of giving in future donors. This is how compassion multiplies: 
                       one story at a time, one heart at a time, one sacred journey at a time."
                     </p>
                     <div className="flex items-center">
