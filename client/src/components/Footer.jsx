@@ -28,11 +28,10 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-6 text-gray-800">Quick Links</h3>
             <div className="space-y-3 text-sm">
               <Link to="/" className="block hover:text-amber-700 transition-colors">Home</Link>
-              <Link to="/stories" className="block hover:text-amber-700 transition-colors">Stories</Link>
-              <Link to="/how-it-works" className="block hover:text-amber-700 transition-colors">How It Works</Link>
-              <Link to="/donate" className="block hover:text-amber-700 transition-colors">Donate</Link>
-              <Link to="/apply" className="block hover:text-amber-700 transition-colors">Apply for Support</Link>
-              <Link to="/stories" className="block hover:text-amber-700 transition-colors">Stories</Link>
+              <Link to="/community" className="block hover:text-amber-700 transition-colors">Stories</Link>
+              <Link to="/learn-more" className="block hover:text-amber-700 transition-colors">How It Works</Link>
+              <Link to="/donor/login" className="block hover:text-amber-700 transition-colors">Donate</Link>
+              <Link to="/seeker/login" className="block hover:text-amber-700 transition-colors">Apply for Support</Link>
               <Link to="/contact" className="block hover:text-amber-700 transition-colors">Contact</Link>
             </div>
           </div>

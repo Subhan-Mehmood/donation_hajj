@@ -80,6 +80,7 @@ const CommunityPage = () => {
       console.error("Error submitting story:", err.status);
       if (err.status === 401) {
         setErrorMessage("Authorization Failed Please Login First")
+        setShowForm(false);
        setTimeout(() => {
          navigate('/seeker/login')
        }, 5000);
@@ -93,7 +94,7 @@ const CommunityPage = () => {
     <div className="min-h-screen bg-gray-50">
       
       {/* Hero Section with Header Overlay */}
-      <section className="relative h-96 bg-cover bg-center bg-no-repeat">
+      <section className="relative  h-[415px] lg:h-[400px] bg-cover bg-center bg-no-repeat">
         {/* Background Image */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -110,9 +111,9 @@ const CommunityPage = () => {
         {/* Hero Content */}
         <div className="relative z-10 flex items-center justify-center h-full px-4">
           <div className="text-center text-white">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4">Stories</h1>
-            <p className="text-xl md:text-2xl max-w-2xl mx-auto opacity-90">
-              Real journeys, real impact — shared by seekers and donors from around the world.
+            <h1 className="text-5xl md:text-6xl font-bold mb-4">Sacred Journeys</h1>
+            <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
+              Where dreams meet destiny — discover the transformative power of compassion through the voices of pilgrims whose lives were forever changed by your generosity.
             </p>
           </div>
         </div>
@@ -123,10 +124,10 @@ const CommunityPage = () => {
         <section className="py-20">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-              Stories of Hope & Faith
+              Voices of Transformation
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Real journeys, real impact — shared by seekers and donors from around the world.
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+              Every act of generosity creates ripples of hope that span continents. Here, witness the profound impact of your compassion through the authentic voices of those whose spiritual dreams became reality through the kindness of strangers who chose to give.
             </p>
           </div>
 
@@ -141,22 +142,22 @@ const CommunityPage = () => {
                   </div>
                   <div>
                     <h3 className="text-3xl font-bold text-gray-800 mb-3">
-                      Real Stories, Real Impact
+                      Where Generosity Meets Gratitude
                     </h3>
                     <p className="text-lg font-semibold text-gray-600 leading-relaxed mb-6">
-                      See how your kindness has transformed lives and opened doors to the Holy Cities.
+                      Behind every donation is a donor's heart. Behind every pilgrimage is a seeker's prayer. Together, they create stories that inspire the world.
                     </p>
                   </div>
                 </div>
                 <p className="text-gray-600 font-semibold mb-8 leading-relaxed">
-                  Witness the power of compassion as your kindness transforms lives and opens sacred doors to the Holy Cities. Every story shared here represents a life touched by generosity.
+                  Your contribution doesn't just fund a journey — it transforms lives, strengthens faith, and creates bonds of brotherhood that transcend borders. These authentic testimonials showcase the profound impact of giving, proving that when we lift others up, we all rise together in the spirit of compassion and unity.
                 </p>
                 <button
                   onClick={() => setShowForm(true)}
                   className="bg-yellow-500 hover:bg-yellow-600 cursor-pointer text-white px-8 py-3 rounded-lg font-semibold text-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2"
                 >
                   <Plus className="h-5 w-5" />
-                  Share Your Story
+                  Share Your Sacred Story
                 </button>
               </div>
               
@@ -175,7 +176,7 @@ const CommunityPage = () => {
                       </div>
                     </div>
                     <p className="text-gray-700 text-sm italic mb-3">
-                      "Because of your donation, I performed Umrah with my mother. JazakAllah Khair."
+                      "Through your kindness, my mother and I walked in the footsteps of the Prophet (PBUH). Your generosity turned our impossible dream into the most sacred reality. JazakAllah Khair for making us whole."
                     </p>
                    <div className="flex text-amber-400">
                       {[...Array(5)].map((_, i) => (
@@ -195,7 +196,7 @@ const CommunityPage = () => {
                       </div>
                     </div>
                     <p className="text-gray-700 text-sm italic mb-3">
-                      "Your generosity made my dream of visiting Makkah come true. May Allah bless you."
+                      "Standing before the Kaaba, I prayed for every generous soul who made this moment possible. Your donation became my spiritual rebirth. May Allah multiply your rewards infinitely."
                     </p>
                    <div className="flex text-amber-400">
                       {[...Array(5)].map((_, i) => (
@@ -225,6 +226,16 @@ const CommunityPage = () => {
               </div>
             </div>
           )}
+
+          {/* Community Stories Header */}
+          <div className="text-center mb-12">
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              Community Testimonials
+            </h3>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Real pilgrims sharing authentic experiences of how your donations transformed their spiritual journey and touched their hearts forever. Each story is a testament to the power of collective compassion.
+            </p>
+          </div>
 
           {/* Stories Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -281,7 +292,7 @@ const CommunityPage = () => {
                     <div className="flex items-center text-sm text-gray-500 mb-4 space-x-4">
                       <div className="flex items-center">
                         <MapPin className="h-4 w-4 mr-1" />
-                        {story.location || "Unknown"}
+                        {story.location || "Global Community"}
                       </div>
                       <div className="flex items-center">
                         <Calendar className="h-4 w-4 mr-1" />
@@ -300,17 +311,17 @@ const CommunityPage = () => {
                 <div className="bg-white rounded-xl shadow-md p-12 border border-gray-200">
                   <Heart className="h-16 w-16 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-gray-700 mb-2">
-                    No Stories Yet
+                    Your Story Awaits
                   </h3>
-                  <p className="text-gray-600 mb-6">
-                    Be the first to inspire others by sharing your transformative
-                    journey with us.
+                  <p className="text-gray-600 mb-6 leading-relaxed">
+                    Be the first to inspire our global community by sharing how compassion changed your life. 
+                    Your journey could be the beacon of hope someone else needs to see.
                   </p>
                   <button
                     onClick={() => setShowForm(true)}
                     className="bg-[#C8A44D] text-white px-8 py-4 rounded-lg font-semibold hover:bg-amber-700 transition"
                   >
-                    Share Your Story
+                    Share Your Transformation
                   </button>
                 </div>
               </div>
@@ -321,23 +332,26 @@ const CommunityPage = () => {
         {/* Impact Statistics */}
         <section className="py-20 bg-white rounded-2xl shadow-lg mb-20">
           <div className="text-center mb-12 px-8">
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">Our Impact So Far</h2>
+            <h2 className="text-4xl font-bold text-gray-800 mb-4">Miracles Made Possible</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Every number represents a dream fulfilled, a prayer answered, and a life transformed through the collective power of giving. Together, we're building bridges of compassion across the globe.
+            </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8 px-8">
             <div className="text-center p-6 border-2 border-[#C8A44D] rounded-xl hover:bg-amber-50 transition-colors">
               <div className="text-4xl font-bold text-[#C8A44D] mb-2">120+</div>
-              <div className="text-gray-600 font-bold mb-1">Seekers Supported</div>
-              <div className="text-sm font-medium text-gray-500">from Pakistan, Indonesia, Nigeria, UAE, and more</div>
+              <div className="text-gray-600 font-bold mb-1">Sacred Dreams Fulfilled</div>
+              <div className="text-sm font-medium text-gray-500">Pilgrims from Pakistan, Indonesia, Nigeria, UAE, and 14 other nations have walked the sacred paths</div>
             </div>
             <div className="text-center p-6 border-2 border-[#C8A44D] rounded-xl hover:bg-amber-50 transition-colors">
               <div className="text-4xl font-bold text-[#C8A44D] mb-2">$250,000+</div>
-              <div className="text-gray-600 font-bold mb-1">Donations Raised</div>
-              <div className="text-sm font-medium text-gray-500">from donors across 20+ countries</div>
+              <div className="text-gray-600 font-bold mb-1">Generosity Unleashed</div>
+              <div className="text-sm font-medium text-gray-500">Compassionate hearts from 20+ countries proving that kindness knows no boundaries</div>
             </div>
             <div className="text-center p-6 border-2 border-[#C8A44D] rounded-xl hover:bg-amber-50 transition-colors">
               <div className="text-4xl font-bold text-[#C8A44D] mb-2">18</div>
-              <div className="text-gray-600 font-bold mb-1">Countries Reached</div>
-              <div className="text-sm font-medium text-gray-500">proving that generosity has no borders</div>
+              <div className="text-gray-600 font-bold mb-1">Nations United in Faith</div>
+              <div className="text-sm font-medium text-gray-500">A global tapestry of giving where every thread strengthens the fabric of humanity</div>
             </div>
           </div>
         </section>
@@ -347,11 +361,11 @@ const CommunityPage = () => {
           <div className="max-w-6xl mx-auto">
             <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-800 mb-6">Every Journey Inspires</h2>
-                <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
-                  Behind every story is a dream, a struggle, and a prayer. We collect and share 
-                  these stories so that donors and seekers across the globe can feel connected 
-                  through faith and generosity.
+                <h2 className="text-4xl font-bold text-gray-800 mb-6">The Ripple Effect of Compassion</h2>
+                <p className="text-lg text-gray-600 leading-relaxed max-w-4xl mx-auto">
+                  Every story shared here is more than words on a screen — it's a testament to the transformative power of human kindness. 
+                  Behind each testimonial lies a profound truth: when we give to help others reach the sacred, we ourselves are blessed beyond measure. 
+                  These voices remind us that charity isn't just about changing someone else's life; it's about discovering the divine within ourselves.
                 </p>
               </div>
               
@@ -361,9 +375,9 @@ const CommunityPage = () => {
                   <div className="w-16 h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
                     <Heart className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-3">Stories of Faith</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3">Hearts Connected</h3>
                   <p className="text-gray-600">
-                    Each story represents a journey of faith, hope, and the transformative power of community support.
+                    Each story weaves together souls across continents, creating an unbreakable bond of faith, hope, and shared humanity that transcends all differences.
                   </p>
                 </div>
                 
@@ -371,9 +385,9 @@ const CommunityPage = () => {
                   <div className="w-16 h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
                     <Users className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-3">Global Connection</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3">Global Brotherhood</h3>
                   <p className="text-gray-600">
-                    Connecting donors and seekers across continents through shared values and compassionate giving.
+                    Witness how generosity erases borders, uniting strangers in a sacred mission that proves we are one family under the divine canopy of compassion.
                   </p>
                 </div>
                 
@@ -381,9 +395,9 @@ const CommunityPage = () => {
                   <div className="w-16 h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
                     <BookOpen className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-3">Inspiring Others</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3">Legacy of Light</h3>
                   <p className="text-gray-600">
-                    Every shared experience becomes a beacon of hope for others on their own spiritual journey.
+                    Every shared experience becomes a guiding star for future pilgrims, creating an eternal chain of inspiration that will light paths for generations to come.
                   </p>
                 </div>
               </div>
@@ -394,17 +408,17 @@ const CommunityPage = () => {
                   <Quote className="h-8 w-8 text-amber-600 mr-4 mt-1 flex-shrink-0" />
                   <div>
                     <p className="text-xl text-gray-700 italic leading-relaxed mb-4">
-                      "When we share our stories, we don't just tell our past — we inspire someone else's future. 
-                      Every journey to the Holy Cities begins with a dream, and every dream fulfilled becomes 
-                      a story that lights the way for others."
+                      "In every story we share, we plant seeds of hope in hearts we may never meet. When a seeker tells their tale of transformation, 
+                      they don't just honor their benefactors — they kindle the flame of giving in future donors. This is how compassion multiplies: 
+                      one story at a time, one heart at a time, one sacred journey at a time."
                     </p>
                     <div className="flex items-center">
                       <div className="w-12 h-12 bg-[#C8A44D] rounded-full flex items-center justify-center mr-3">
                         <span className="text-white font-bold">GH</span>
                       </div>
                       <div>
-                        <p className="font-semibold text-gray-800">Give With Hajj Team</p>
-                        <p className="text-sm text-gray-600">Community Platform</p>
+                        <p className="font-semibold text-gray-800">Give With Hajj Foundation</p>
+                        <p className="text-sm text-gray-600">Bridging Hearts, Building Dreams</p>
                       </div>
                     </div>
                   </div>
@@ -423,7 +437,7 @@ const CommunityPage = () => {
             <div className="p-8">
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-2xl font-bold text-gray-800">
-                  Share Your Journey
+                  Share Your Sacred Journey
                 </h3>
                 <button
                   onClick={() => setShowForm(false)}
@@ -431,6 +445,13 @@ const CommunityPage = () => {
                 >
                   <X className="h-6 w-6 text-gray-600" />
                 </button>
+              </div>
+
+              <div className="mb-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                <p className="text-amber-800 text-sm leading-relaxed">
+                  <strong>Your voice matters.</strong> By sharing your story, you inspire others and show the world the beautiful impact of generosity. 
+                  Help us build a community where every act of kindness creates ripples of hope across the globe.
+                </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -441,7 +462,7 @@ const CommunityPage = () => {
                   <input
                     type="text"
                     name="title"
-                    placeholder="Give your story a meaningful title..."
+                    placeholder="e.g., 'How Your Generosity Changed My Life Forever' or 'My First Steps in Makkah'"
                     value={formData.title}
                     onChange={handleChange}
                     required
@@ -451,11 +472,11 @@ const CommunityPage = () => {
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Your Story
+                    Your Story of Transformation
                   </label>
                   <textarea
                     name="description"
-                    placeholder="Share your journey, experiences, and how it transformed your life..."
+                    placeholder="Share your heartfelt journey... How did the pilgrimage change you? What moments will you never forget? How did it feel to know strangers cared enough to make your dream possible? Your authentic experience will touch hearts and inspire others to give."
                     value={formData.description}
                     onChange={handleChange}
                     required
@@ -475,6 +496,9 @@ const CommunityPage = () => {
                     onChange={handleChange}
                     className="w-full p-4 border-2 border-dashed border-gray-300 rounded-xl hover:border-amber-400 transition cursor-pointer"
                   />
+                  <p className="text-xs text-gray-500 mt-2">
+                    Share a meaningful moment from your journey to help others connect with your experience.
+                  </p>
                 </div>
 
                 <div className="flex gap-4 pt-4">
@@ -490,7 +514,7 @@ const CommunityPage = () => {
                     disabled={loading}
                     className="flex-1 bg-yellow-500  text-white px-6 py-3 rounded-xl font-semibold hover:bg-yellow-600 disabled:opacity-50 disabled:cursor-not-allowed transition"
                   >
-                    {loading ? "Submitting..." : "Submit Story"}
+                    {loading ? "Submitting..." : "Inspire Others"}
                   </button>
                 </div>
               </form>

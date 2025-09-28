@@ -37,11 +37,14 @@ export default function LearnMore() {
             <div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-6">Who We Are</h2>
               <p className="text-base sm:text-lg leading-relaxed mb-6">
-                Give With Haji is a global faith-driven initiative dedicated to helping Muslims around the world fulfill their lifelong dream of performing Hajj and Umrah. We connect generous donors with sincere seekers who cannot afford the financial costs of the sacred journey. By building a transparent and trustworthy platform, we ensure that every contribution creates a real, lasting impact.
+                Give With Haji is a global, faith-driven initiative dedicated to helping Muslims around the world fulfill their lifelong dream of performing Hajj and Umrah. We connect compassionate donors with sincere seekers who face financial barriers on their sacred journey. 
               </p>
-              <p className="text-base sm:text-lg text-white leading-relaxed">
-                By building a transparent and trustworthy platform, we ensure that every contribution creates a real, 
-                lasting impact.
+              <p className="text-base sm:text-lg  leading-relaxed">
+                With a transparent and trustworthy platform, we ensure every contribution transforms into lasting impact — both for seekers and for the donors who share in their reward.
+              </p>
+              <br />
+              <p className="text-base sm:text-lg leading-relaxed">
+                Founded on the principles of faith, generosity, and community, Give With Haji is more than just a donation platform. We are a movement that unites believers worldwide, empowering them to make sacred journeys possible for one another.
               </p>
             </div>
             
@@ -78,26 +81,28 @@ export default function LearnMore() {
             <div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-6">Our Story</h2>
               <p className="text-base sm:text-lg leading-relaxed mb-6">
-                The journey began with a simple question: “How many believers dream of visiting the House of Allah but never get the chance?”
+                Our journey began with a simple yet profound question: 
+                “How many believers dream of visiting the House of Allah but never get the chance?”
               </p>
               
               {/* Quote Box */}
               <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md border-l-4 border-[#C8A44D] mb-6">
                 <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">
-                  "It was overwhelming to discover that millions of Muslims long to perform 
-                  Hajj or Umrah, yet financial limitations hold them back. At 
-                  the same time, countless believers with the resources that 
-                  brings both worldly and spiritual reward."
+                  "We discovered that millions of Muslims long to perform Hajj or Umrah, 
+                  yet financial struggles hold them back. At the same time, countless believers 
+                  seek the opportunity to give — gaining both worldly fulfillment and eternal reward."
                 </p>
                 <br />
-                <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">Give With Haji was born to bridge that gap — connecting donors who wish to give with seekers who need support. Since our inception, we’ve helped seekers from across the globe, proving that generosity knows no borders.</p>
+                <p className="text-gray-700 italic text-sm sm:text-base leading-relaxed">
+                  Give With Haji was created to bridge this gap — connecting generous donors with seekers 
+                  in need. Since our beginning, we’ve supported believers across the globe, proving that 
+                  faith and generosity know no borders.
+                </p>
               </div>
               
-              <p className="text-base sm:text-lg text-white leading-relaxed">
-                Give With Hajj was born to bridge that gap — connecting 
-                donors who wish to give with seekers who need support. Since 
-                our inception, we've helped seekers from across the globe, 
-                proving that generosity knows no borders.
+              <p className="text-base sm:text-lg  leading-relaxed">
+                Every story we encounter inspires us to expand further, building a community where hope, 
+                compassion, and sacred journeys are made possible for all.
               </p>
             </div>
           </div>
@@ -112,34 +117,31 @@ export default function LearnMore() {
             Our mission is to create a transparent, reliable, and impactful system where:
           </p>
           
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-gray-200">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 ">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border   hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
               <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Heart className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
               </div>
               <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-                Donors can contribute with full confidence that their funds are 
-                used wisely.
+                Donors contribute with full confidence, knowing their funds are used wisely and faithfully.
               </p>
             </div>
             
-            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-gray-200">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border  hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
               <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
               </div>
               <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-                Seekers are treated with dignity and fairness throughout the 
-                process.
+                Seekers are treated with dignity, compassion, and fairness at every stage.
               </p>
             </div>
             
-            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-gray-200">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border  hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
               <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#C8A44D] rounded-full flex items-center justify-center mx-auto mb-4">
                 <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
               </div>
               <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-                Every donation becomes a means of multiplying blessing and 
-                changing lives.
+                Every donation becomes a source of multiplied blessings, transforming lives forever.
               </p>
             </div>
           </div>
@@ -162,10 +164,10 @@ export default function LearnMore() {
               
               <div className="space-y-6">
                 {[
-                  { title: "Trust & Transparency", text: "Every donation is tracked, verified, and reported." },
-                  { title: "Fairness & Integrity", text: "Funds are allocated with honesty and equal opportunity." },
-                  { title: "Global Reach", text: "Serving seekers from diverse backgrounds and countries." },
-                  { title: "Community", text: "Donors and seekers form one united Ummah." },
+                  { title: "Trust & Transparency", text: "Every donation is carefully tracked, verified, and reported." },
+                  { title: "Fairness & Integrity", text: "Funds are distributed honestly and with equal opportunity for all." },
+                  { title: "Global Reach", text: "We serve seekers from diverse nations and communities worldwide." },
+                  { title: "Community", text: "Donors and seekers are united as one Ummah, bound by faith and compassion." },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start space-x-4">
                     <div className="w-8 h-8 bg-[#C8A44D] rounded-full flex items-center justify-center flex-shrink-0 mt-1">
@@ -181,15 +183,15 @@ export default function LearnMore() {
             </div>
             
             {/* Right Kaaba Image */}
-          <div className="hidden md:flex items-center justify-center lg:justify-end">
-  <div className="w-56 sm:w-64 md:w-80 h-40 sm:h-52 md:h-64 p-2 sm:p-4">
-    <img 
-      src="/images/kaaba.png" 
-      alt="Kaaba" 
-      className="w-full h-full object-cover rounded-lg"
-    />
-  </div>
-</div>
+            <div className="hidden md:flex items-center justify-center lg:justify-end">
+              <div className="w-56 sm:w-64 md:w-80 h-40 sm:h-52 md:h-64 p-2 sm:p-4">
+                <img 
+                  src="/images/kaaba.png" 
+                  alt="Kaaba" 
+                  className="w-full h-full object-cover rounded-lg"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -203,19 +205,19 @@ export default function LearnMore() {
             <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border-l-4 border-[#C8A44D]">
               <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#C8A44D] mb-2">120+</div>
               <div className="text-gray-800 font-bold mb-2">Seekers Supported</div>
-              <div className="text-sm">from Pakistan, Indonesia, Nigeria, UAE, and more.</div>
+              <div className="text-sm">from Pakistan, Indonesia, Nigeria, UAE, and beyond.</div>
             </div>
             
             <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border-l-4 border-[#C8A44D]">
               <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#C8A44D] mb-2">$250,000+</div>
               <div className="text-gray-800 font-bold mb-2">Donations Raised</div>
-              <div className="text-sm">from donors across 20+ countries.</div>
+              <div className="text-sm">from generous believers across 20+ countries.</div>
             </div>
             
             <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md border-l-4 border-[#C8A44D]">
               <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#C8A44D] mb-2">18</div>
               <div className="text-gray-800 font-bold mb-2">Countries Reached</div>
-              <div className="text-sm">proving that generosity has no borders.</div>
+              <div className="text-sm">showing that generosity truly knows no borders.</div>
             </div>
           </div>
         </div>
@@ -231,10 +233,10 @@ export default function LearnMore() {
               
               <div className="space-y-6">
                 {[
-                  { title: "Verified Seekers:", text: "Every applicant undergoes a transparent verification process." },
-                  { title: "Secure Donations:", text: "100% of funds go directly to seeker support." },
-                  { title: "Clear Reporting:", text: "Donors receive regular updates on where and how their contributions are used." },
-                  { title: "Community Driven:", text: "We believe in collective barakah — every donor and seeker is part of our family." },
+                  { title: "Verified Seekers:", text: "Every applicant goes through a transparent and thorough verification process." },
+                  { title: "Secure Donations:", text: "100% of funds go directly to seeker support, with no hidden cuts." },
+                  { title: "Clear Reporting:", text: "Donors receive regular updates showing how their generosity is making impact." },
+                  { title: "Community Driven:", text: "We believe in collective barakah — every donor and seeker is part of one family." },
                 ].map((item, idx) => (
                   <div key={idx}>
                     <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2">{item.title}</h3>
@@ -249,14 +251,13 @@ export default function LearnMore() {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">Together, We Make Sacred Journeys Possible</h2>
               
               <p className="text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">
-                The gates of mercy open doors to the holiest places on earth. Every dollar 
-                given is a step closer for a seeker standing at the gates of Makkah and 
-                Madinah.
+                Every donation is more than money — it is a key that unlocks the gates of Makkah and Madinah for a believer in need. 
+                Your support becomes a lifelong prayer on their lips.
               </p>
               
               <p className="text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
-                Join us in this mission — let's build a legacy of faith, compassion, and unity 
-                that will shine on the Day of Judgment.
+                Join us in this mission. Let’s build a legacy of faith, compassion, and unity 
+                that will shine for generations to come and on the Day of Judgment.
               </p>
               
               <div className="space-y-3 sm:space-y-4">
