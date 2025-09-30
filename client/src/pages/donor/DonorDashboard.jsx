@@ -55,55 +55,76 @@ const api = {
   },
 };
 
-// Header Component
+
+
+
+
+
+
 const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage(); // get active language
+
   return (
     <div className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
-          <div className="flex items-center space-x-3 sm:space-x-4">
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10  rounded-full flex items-center justify-center">
-                <img src="/images/download.png" alt="" />
-              </div>
-              <div>
-                 <Link to='/' className="text-lg font-bold text-gray-800">
-                    Give With Haji
-                  </Link>
-           
-              </div>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+          {/* Logo Section */}
+          <div className="flex items-center gap-2 sm:gap-3 rtl:flex-row-reverse">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0">
+              <img src="/images/download.png" alt="" />
             </div>
+            <Link
+              to="/"
+              className="text-base sm:text-lg font-bold text-gray-800 hover:text-amber-600 transition-colors whitespace-nowrap"
+            >
+              Give With Haji
+            </Link>
           </div>
-          
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+
+          {/* User Info and Actions */}
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            {/* Donor Info */}
             {donorData && (
-              <div className="flex items-center space-x-2 sm:space-x-3 px-3 sm:px-4 py-2 bg-gray-50 rounded-lg">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-blue-100 rounded-full flex items-center justify-center">
+              <div className="flex items-center gap-2 sm:gap-3 rtl:flex-row-reverse px-3 sm:px-4 py-2 bg-gray-50 rounded-lg w-full sm:w-auto">
+                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
                   <User className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" />
                 </div>
                 <div className="text-xs sm:text-sm min-w-0 flex-1">
-                  <p className="font-bold text-gray-900 truncate">{donorData.name || donorData.fullName || 'Donor'}</p>
-                  <p className="text-gray-500 truncate">{donorData.email}</p>
+                  <p className="font-bold text-gray-900 truncate">
+                    {donorData.name || donorData.fullName || "Donor"}
+                  </p>
+                  <p className="text-gray-500 truncate text-[10px] sm:text-xs">
+                    {donorData.email}
+                  </p>
                 </div>
               </div>
             )}
-            
-            <div className="flex space-x-2 sm:space-x-4">
+
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              {/* History Button */}
               <button
                 onClick={onViewHistory}
-                className="flex items-center justify-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors flex-1 sm:flex-initial"
+                className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors w-full sm:w-auto text-center"
               >
-                <Eye className="w-4 h-4" />
-                <span className="font-bold text-sm sm:text-base">{t('donorDashboard.myDonations')}</span>
+                <Eye className="w-4 h-4 " />
+                {/* Show text only if not RTL */}
+        
+                  <span className="font-medium  text-sm">
+                    {t("donorDashboard.myDonations")}
+                  </span>
+                
               </button>
-              
+
+              {/* Logout Button */}
               <button
                 onClick={onLogout}
-                className="flex items-center justify-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-1 sm:flex-initial"
+                className="flex items-center justify-center gap-2 rtl:flex-row-reverse px-3 sm:px-4 py-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors w-full sm:w-auto text-center"
               >
-                <LogOut className="w-4 h-4" />
-                <span className="font-bold text-sm sm:text-base">{t('donorDashboard.logout')}</span>
+                <LogOut className="w-4 h-4 flex-shrink-0" />
+                <span className="font-medium text-sm">
+                  {t("donorDashboard.logout")}
+                </span>
               </button>
             </div>
           </div>
@@ -112,6 +133,10 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
     </div>
   );
 };
+
+
+
+
 
 // Stats Cards Component
 const StatsCards = ({ applications }) => {

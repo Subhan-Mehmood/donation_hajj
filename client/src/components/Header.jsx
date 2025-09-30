@@ -230,9 +230,9 @@ const Header = () => {
                 <div className="relative language-dropdown mt-4">
                   <button
                     onClick={() => setIsLanguageOpen(!isLanguageOpen)}
-                    className="flex items-center space-x-2 px-4 py-2 border rounded-lg w-full hover:bg-gray-100 transition"
+                    className="flex items-center space-x-2 px-3 py-4 border rounded-lg w-full hover:bg-gray-100 transition"
                   >
-                    <Globe className="h-5 w-5 text-gray-700" />
+                    <Globe className="h-5 w-5 mr-5 text-gray-700" />
                     <span className="text-gray-700">Language</span>
                   </button>
                   {isLanguageOpen && (
