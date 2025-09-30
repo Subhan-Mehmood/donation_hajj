@@ -1,10 +1,12 @@
-// Updated Header.js with transparent background
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Heart, Menu, X } from "lucide-react";
+import { Heart, Menu, X, Globe } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLanguageOpen, setIsLanguageOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -15,13 +17,19 @@ const Header = () => {
       ) {
         setIsMenuOpen(false);
       }
+      if (
+        isLanguageOpen &&
+        !event.target.closest(".language-dropdown")
+      ) {
+        setIsLanguageOpen(false);
+      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, isLanguageOpen]);
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -43,6 +51,17 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
+  const handleLanguageChange = (lang) => {
+    setLanguage(lang);
+    setIsLanguageOpen(false);
+  };
+
+  const languages = {
+    en: 'English',
+    ar: 'العربية',
+    ur: 'اردو'
+  };
+
   return (
     <>
     <header className="bg-white/30 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b border-gray-200/50">
@@ -59,33 +78,84 @@ const Header = () => {
           to="/"
           className="text-lg sm:text-xl font-bold text-gray-800 hover:text-amber-600 transition-colors"
         >
-          Give With Haji
+          {t('header.logo')}
         </Link>
       </div>
 
       {/* Desktop Navigation */}
       <nav className="hidden lg:flex items-center space-x-8">
-        <Link to="/" className="nav-link">Home</Link>
-        <Link to="/community" className="nav-link">Stories</Link>
-        <Link to="/learn-more" className="nav-link">About Us</Link>
-        <Link to="/contact" className="nav-link">Contact Us</Link>
+        <Link to="/" className="nav-link">{t('header.home')}</Link>
+        <Link to="/community" className="nav-link">{t('header.stories')}</Link>
+        <Link to="/learn-more" className="nav-link">{t('header.about')}</Link>
+        <Link to="/contact" className="nav-link">{t('header.contact')}</Link>
 
-        <Link to="/donor/login" className="btn-yellow">Donate Now</Link>
-        <Link to="/seeker/login" className="btn-amber">Seeking Help</Link>
-        <Link to="/admin/login" className="btn-dark">Admin Login</Link>
+        <Link to="/donor/login" className="btn-yellow">{t('header.donate')}</Link>
+        <Link to="/seeker/login" className="btn-amber">{t('header.seeking')}</Link>
+        <Link to="/admin/login" className="btn-dark">{t('header.admin')}</Link>
+
+        <div className="relative language-dropdown">
+          <button
+            onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+            className="p-2 rounded-lg hover:bg-gray-100/80 transition-colors"
+            aria-label="Change language"
+          >
+            <Globe className="h-5 w-5 text-gray-700" />
+          </button>
+          {isLanguageOpen && (
+            <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg py-2 z-50">
+              {Object.entries(languages).map(([code, name]) => (
+                <button
+                  key={code}
+                  onClick={() => handleLanguageChange(code)}
+                  className={`w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors ${
+                    language === code ? 'bg-amber-50 text-amber-600 font-semibold' : 'text-gray-700'
+                  }`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
 
-      {/* Mobile Menu Button */}
-      <button
-        onClick={toggleMenu}
-        className="lg:hidden p-2 rounded-lg hover:bg-gray-100/80"
-      >
-        {isMenuOpen ? (
-          <X className="h-6 w-6 text-gray-700" />
-        ) : (
-          <Menu className="h-6 w-6 text-gray-700" />
-        )}
-      </button>
+      {/* Mobile Menu Button and Language Selector */}
+      <div className="lg:hidden flex items-center space-x-2">
+        <div className="relative language-dropdown">
+          <button
+            onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+            className="p-2 rounded-lg hover:bg-gray-100/80 transition-colors"
+            aria-label="Change language"
+          >
+            <Globe className="h-5 w-5 text-gray-700" />
+          </button>
+          {isLanguageOpen && (
+            <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg py-2 z-50">
+              {Object.entries(languages).map(([code, name]) => (
+                <button
+                  key={code}
+                  onClick={() => handleLanguageChange(code)}
+                  className={`w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors ${
+                    language === code ? 'bg-amber-50 text-amber-600 font-semibold' : 'text-gray-700'
+                  }`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <button
+          onClick={toggleMenu}
+          className="p-2 rounded-lg hover:bg-gray-100/80 menu-button"
+        >
+          {isMenuOpen ? (
+            <X className="h-6 w-6 text-gray-700" />
+          ) : (
+            <Menu className="h-6 w-6 text-gray-700" />
+          )}
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -102,7 +172,7 @@ const Header = () => {
                     <img src="/images/download.png" />
                   </div>
                   <span className="text-lg font-bold text-gray-800">
-                    Give With Haji
+                    {t('header.logo')}
                   </span>
                 </div>
                 <button
@@ -121,28 +191,28 @@ const Header = () => {
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    Home
+                    {t('header.home')}
                   </Link>
                   <Link
                     to="/community"
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    Stories
+                    {t('header.stories')}
                   </Link>
                   <Link
                     to="/learn-more"
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    About Us
+                    {t('header.about')}
                   </Link>
                   <Link
                     to="/contact"
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    Contact Us
+                    {t('header.contact')}
                   </Link>
                 </div>
 
@@ -152,21 +222,21 @@ const Header = () => {
                     onClick={closeMenu}
                     className="block bg-yellow-600 text-white px-4 py-3 rounded-full hover:bg-yellow-500 transition-all duration-200 font-medium text-center"
                   >
-                    Donate Now
+                    {t('header.donate')}
                   </Link>
                   <Link
                     to="/seeker/login"
                     onClick={closeMenu}
                     className="block bg-yellow-500 text-white px-4 py-3 rounded-full hover:bg-yellow-600 transition-all duration-200 font-medium text-center"
                   >
-                    Seeking Help
+                    {t('header.seeking')}
                   </Link>
                   <Link
                     to="/admin/login"
                     onClick={closeMenu}
                     className="block bg-yellow-700 text-white px-4 py-3 rounded-full hover:bg-yellow-800 transition-all duration-200 font-medium text-center"
                   >
-                    Admin Login
+                    {t('header.admin')}
                   </Link>
                 </div>
               </div>
