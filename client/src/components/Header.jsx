@@ -5,9 +5,8 @@ import { useLanguage } from "../contexts/LanguageContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLanguageOpen, setIsLanguageOpen] = useState(false);
-  const { language, setLanguage, t } = useLanguage();
-  const isRTL = language === 'ar' || language === 'ur';
+  const [isLanguageOpen, setIsLanguageOpen] = useState(false); // fixed typo
+  const { t, setLanguage } = useLanguage(); // added setLanguage
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -54,113 +53,99 @@ const Header = () => {
 
   const handleLanguageChange = (lang) => {
     setLanguage(lang);
+    document.body.dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr"; // RTL
     setIsLanguageOpen(false);
   };
 
   const languages = {
-    en: 'English',
-    ar: 'العربية',
-    ur: 'اردو'
+    en: "English",
+    ar: "العربية",
+    ur: "اردو",
   };
 
   return (
     <>
-    <header className="bg-white/30 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b border-gray-200/50">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="flex justify-between items-center h-16 sm:h-20">
-      {/* Logo */}
-      <div className="flex items-center space-x-2 ">
-        <img
-          src="/images/download.png"
-          alt="Logo"
-          className="h-8 w-8 object-contain mr-2"
-        />
-        <Link
-          to="/"
-          className="text-lg sm:text-xl font-bold text-gray-800 hover:text-amber-600 transition-colors"
-        >
-          {t('header.logo')}
-        </Link>
-      </div>
-
-      {/* Desktop Navigation */}
-      <nav className="hidden lg:flex items-center space-x-6">
-        <Link to="/" className="nav-link">{t('header.home')}</Link>
-        <Link to="/community" className="nav-link">{t('header.stories')}</Link>
-        <Link to="/learn-more" className="nav-link">{t('header.about')}</Link>
-        <Link to="/contact" className="nav-link">{t('header.contact')}</Link>
-
-        <Link to="/donor/login" className="btn-yellow">{t('header.donate')}</Link>
-        <Link to="/seeker/login" className="btn-amber">{t('header.seeking')}</Link>
-        <Link to="/admin/login" className="btn-dark">{t('header.admin')}</Link>
-
-        <div className="relative language-dropdown">
-          <button
-            onClick={() => setIsLanguageOpen(!isLanguageOpen)}
-            className="p-2 rounded-lg hover:bg-gray-100/80 transition-colors"
-            aria-label="Change language"
-          >
-            <Globe className="h-5 w-5 text-gray-700" />
-          </button>
-          {isLanguageOpen && (
-            <div className={`absolute ${isRTL ? 'left-0 origin-top-left' : 'right-0 origin-top-right'} mt-2 w-44 bg-white rounded-lg shadow-lg py-2 z-50`}> 
-              {Object.entries(languages).map(([code, name]) => (
-                <button
-                  key={code}
-                  onClick={() => handleLanguageChange(code)}
-                  className={`w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors ${
-                    language === code ? 'bg-amber-50 text-amber-600 font-semibold' : 'text-gray-700'
-                  }`}
-                >
-                  {name}
-                </button>
-              ))}
+      <header className="bg-white/30 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b border-gray-200/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16 sm:h-20">
+            {/* Logo */}
+            <div className="flex items-center space-x-2 ">
+              <img
+                src="/images/download.png"
+                alt="Logo"
+                className="h-8 w-8 object-contain mr-2"
+              />
+              <Link
+                to="/"
+                className="text-lg sm:text-xl font-bold text-gray-800 hover:text-amber-600 transition-colors"
+              >
+                {t("header.logo")}
+              </Link>
             </div>
-          )}
-        </div>
-      </nav>
 
-      {/* Mobile Menu Button and Language Selector */}
-      <div className="lg:hidden flex items-center space-x-2">
-        <div className="relative language-dropdown">
-          <button
-            onClick={() => setIsLanguageOpen(!isLanguageOpen)}
-            className="p-2 rounded-lg hover:bg-gray-100/80 transition-colors"
-            aria-label="Change language"
-          >
-            <Globe className="h-5 w-5 text-gray-700" />
-          </button>
-          {isLanguageOpen && (
-            <div className={`absolute ${isRTL ? 'left-0 origin-top-left' : 'right-0 origin-top-right'} mt-2 w-44 bg-white rounded-lg shadow-lg py-2 z-50`}>
-              {Object.entries(languages).map(([code, name]) => (
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center space-x-6">
+            <Link to="/" className="nav-link">
+  {t("header.home")}
+</Link>
+<Link to="/community" className="nav-link">
+  {t("header.stories")}
+</Link>
+<Link to="/learn-more" className="nav-link">
+  {t("header.about")}
+</Link>
+<Link to="/contact" className="nav-link">
+  {t("header.contact")}
+</Link>
+
+<Link to="/donor/login" className="btn-yellow">
+  {t("header.donate")}
+</Link>
+<Link to="/seeker/login" className="btn-amber">
+  {t("header.seeking")}
+</Link>
+<Link to="/admin/login" className="btn-dark">
+  {t("header.admin")}
+</Link>
+
+              {/* 🌐 Language Dropdown */}
+              <div className="relative  language-dropdown">
                 <button
-                  key={code}
-                  onClick={() => handleLanguageChange(code)}
-                  className={`w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors ${
-                    language === code ? 'bg-amber-50 text-amber-600 font-semibold' : 'text-gray-700'
-                  }`}
+                  onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+                  className="flex items-center space-x-1 px-3 py-2 rounded-lg  curpointer hover:bg-gray-100 transition"
                 >
-                  {name}
+                  <Globe className="h-5 w-5 text-gray-700" />
                 </button>
-              ))}
-            </div>
-          )}
-        </div>
-        <button
-          onClick={toggleMenu}
-          className="p-2 rounded-lg hover:bg-gray-100/80 menu-button"
-        >
-          {isMenuOpen ? (
-            <X className="h-6 w-6 text-gray-700" />
-          ) : (
-            <Menu className="h-6 w-6 text-gray-700" />
-          )}
-        </button>
-      </div>
-    </div>
-  </div>
-</header>
+                {isLanguageOpen && (
+                  <div className="absolute right-0 mt-2 w-32 bg-white border rounded-md shadow-lg z-50">
+                    {Object.entries(languages).map(([code, label]) => (
+                      <button
+                        key={code}
+                        onClick={() => handleLanguageChange(code)}
+                        className="block w-full text-left px-4 py-2 hover:bg-amber-200"
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </nav>
 
+            {/* Mobile Menu Button */}
+            <button
+              onClick={toggleMenu}
+              className="lg:hidden p-2 rounded-lg hover:bg-gray-100/80"
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6 text-gray-700" />
+              ) : (
+                <Menu className="h-6 w-6 text-gray-700" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
 
       {/* Mobile Sidebar Overlay */}
       {isMenuOpen && (
@@ -169,20 +154,20 @@ const Header = () => {
             <div className="flex flex-col h-full">
               <div className="flex items-center justify-between p-5 border-b border-gray-100">
                 <div className="flex items-center">
-                  <div className="p-2 w-8 bg-amber-50 rounded-xl mr-3">
+                  {/* <div className="p-2 w-8 bg-amber-50 rounded-xl mr-3">
                     <img src="/images/download.png" />
-                  </div>
-                  <span className="text-lg font-bold text-gray-800">
-                    {t('header.logo')}
-                  </span>
+                  </div> */}
+                  {/* <span className="text-lg font-bold text-gray-800">
+                    {t("header.logo")}
+                  </span> */}
                 </div>
-                <button
+                {/* <button
                   onClick={closeMenu}
                   className="p-2 rounded-xl hover:bg-gray-100 transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5 text-gray-700" />
-                </button>
+                </button> */}
               </div>
 
               <div className="flex-1 px-5 py-6 space-y-4">
@@ -192,28 +177,28 @@ const Header = () => {
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    {t('header.home')}
+                    {t("header.home")}
                   </Link>
                   <Link
                     to="/community"
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    {t('header.stories')}
+                    {t("header.stories")}
                   </Link>
                   <Link
                     to="/learn-more"
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    {t('header.about')}
+                    {t("header.about")}
                   </Link>
                   <Link
                     to="/contact"
                     onClick={closeMenu}
                     className="block text-gray-700 hover:text-amber-600 font-medium transition-all duration-200 p-2 rounded-xl hover:bg-amber-50"
                   >
-                    {t('header.contact')}
+                    {t("header.contact")}
                   </Link>
                 </div>
 
@@ -223,22 +208,46 @@ const Header = () => {
                     onClick={closeMenu}
                     className="block bg-yellow-600 text-white px-4 py-3 rounded-full hover:bg-yellow-500 transition-all duration-200 font-medium text-center"
                   >
-                    {t('header.donate')}
+                    {t("header.donate")}
                   </Link>
                   <Link
                     to="/seeker/login"
                     onClick={closeMenu}
                     className="block bg-yellow-500 text-white px-4 py-3 rounded-full hover:bg-yellow-600 transition-all duration-200 font-medium text-center"
                   >
-                    {t('header.seeking')}
+                    {t("header.seeking")}
                   </Link>
                   <Link
                     to="/admin/login"
                     onClick={closeMenu}
                     className="block bg-yellow-700 text-white px-4 py-3 rounded-full hover:bg-yellow-800 transition-all duration-200 font-medium text-center"
                   >
-                    {t('header.admin')}
+                    {t("header.admin")}
                   </Link>
+                </div>
+
+                {/* 🌐 Language Dropdown (Mobile) */}
+                <div className="relative language-dropdown mt-4">
+                  <button
+                    onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+                    className="flex items-center space-x-2 px-4 py-2 border rounded-lg w-full hover:bg-gray-100 transition"
+                  >
+                    <Globe className="h-5 w-5 text-gray-700" />
+                    <span className="text-gray-700">Language</span>
+                  </button>
+                  {isLanguageOpen && (
+                    <div className="absolute left-0 mt-2 w-full bg-white border rounded-md shadow-lg z-50">
+                      {Object.entries(languages).map(([code, label]) => (
+                        <button
+                          key={code}
+                          onClick={() => handleLanguageChange(code)}
+                          className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

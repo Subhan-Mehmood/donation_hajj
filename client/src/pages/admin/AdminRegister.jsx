@@ -63,30 +63,29 @@ const AdminRegister = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-     <Header/>
+      <Header/>
 
       {/* Main Content */}
       <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)]">
         {/* Left Side - Form */}
-        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 lg:p-16">
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12 xl:p-16 order-2 lg:order-1">
           <div className="w-full max-w-md">
             {/* Title */}
-            <div className="mb-8">
-              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">{t('adminRegister.title')}</h1>
-              <p className="text-gray-600 text-sm leading-relaxed mb-4">
+            <div className="mb-6 sm:mb-8">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">{t('adminRegister.title')}</h1>
+              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
                 {t('adminRegister.subtitle')}
               </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
                 {t('adminRegister.description')}
               </p>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               {/* Full Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Full Name:
                 </label>
                 <input
@@ -95,14 +94,14 @@ const AdminRegister = () => {
                   value={formData.fullname}
                   onChange={handleChange}
                   placeholder="Enter your Full name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-xs sm:text-sm"
                   required
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Email:
                 </label>
                 <input
@@ -111,14 +110,14 @@ const AdminRegister = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter your email"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-xs sm:text-sm"
                   required
                 />
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Password:
                 </label>
                 <div className="relative">
@@ -128,13 +127,13 @@ const AdminRegister = () => {
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="****************"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-10 sm:pr-12 text-xs sm:text-sm"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                    className="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4 text-gray-400" />
@@ -147,7 +146,7 @@ const AdminRegister = () => {
 
               {/* Confirm Password */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Confirm Password:
                 </label>
                 <div className="relative">
@@ -157,13 +156,13 @@ const AdminRegister = () => {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     placeholder="re-enter password"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-10 sm:pr-12 text-xs sm:text-sm"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                    className="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center"
                   >
                     {showConfirmPassword ? (
                       <EyeOff className="h-4 w-4 text-gray-400" />
@@ -176,14 +175,14 @@ const AdminRegister = () => {
 
               {/* Error Message */}
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                <div className="bg-red-50 border border-red-200 text-red-700 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm">
                   {error}
                 </div>
               )}
 
               {/* Success Message */}
               {successMessage && (
-                <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+                <div className="bg-green-50 border border-green-200 text-green-700 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm">
                   {successMessage}
                 </div>
               )}
@@ -192,15 +191,15 @@ const AdminRegister = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 text-sm shadow-md hover:shadow-lg"
+                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white py-2.5 sm:py-3 px-4 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 text-xs sm:text-sm shadow-md hover:shadow-lg"
               >
                 {loading ? t('adminRegister.submitButtonLoading') : t('adminRegister.submitButton')}
               </button>
 
               {/* Login Link */}
-              <div className="text-center pt-4">
-                <span className="text-gray-600 text-sm">{t('adminRegister.loginPrompt')} </span>
-                <Link to="/admin/login" className="text-amber-600 hover:text-amber-700 font-medium text-sm">
+              <div className="text-center pt-3 sm:pt-4">
+                <span className="text-gray-600 text-xs sm:text-sm">{t('adminRegister.loginPrompt')} </span>
+                <Link to="/admin/login" className="text-amber-600 hover:text-amber-700 font-medium text-xs sm:text-sm">
                   {t('adminRegister.loginLink')}
                 </Link>
               </div>
@@ -209,12 +208,12 @@ const AdminRegister = () => {
         </div>
 
         {/* Right Side - Centered Kaaba Image */}
-        <div className="flex-1 flex items-center justify-center p-8 bg-gray-50 lg:bg-white">
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-gray-50 lg:bg-white order-1 lg:order-2 min-h-[250px] sm:min-h-[300px] lg:min-h-0">
           <div className="flex items-center justify-center w-full h-full max-w-full">
             <img
               src="/images/kaaba.png"
               alt="Kaaba"
-              className="w-full h-auto  object-contain rounded-lg"
+              className="w-full h-auto max-h-[250px] sm:max-h-[300px] lg:max-h-full object-contain rounded-lg"
             />
           </div>
         </div>
