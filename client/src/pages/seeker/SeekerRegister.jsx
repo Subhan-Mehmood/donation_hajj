@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Heart } from 'lucide-react';
 import axios from 'axios';
 import Header from "../../components/Header";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const SeekerRegister = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -32,12 +34,12 @@ const SeekerRegister = () => {
     setError("");
     
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords don't match!");
+      setError(t('seekerRegister.errorPasswordMismatch'));
       return;
     }
     
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters long");
+      setError(t('seekerRegister.errorPasswordLength'));
       return;
     }
 
@@ -55,7 +57,7 @@ const SeekerRegister = () => {
         localStorage.setItem('seekerToken', response.data.token);
         localStorage.setItem('seekerData', JSON.stringify(response.data.seeker));
         
-        setSuccessMessage("Registration successful! Redirecting to login...");
+        setSuccessMessage(t('seekerRegister.successMessage'));
         setTimeout(() => {
           navigate('/seeker/login');
         }, 1500);
@@ -66,7 +68,7 @@ const SeekerRegister = () => {
       } else if (error.response?.data?.errors) {
         setError(error.response.data.errors[0].msg);
       } else {
-        setError("Registration failed. Please try again.");
+        setError(t('seekerRegister.errorRegistration'));
       }
     } finally {
       setLoading(false);
@@ -85,9 +87,12 @@ const SeekerRegister = () => {
           <div className="w-full max-w-md">
             {/* Title */}
             <div className="mb-8">
-              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">Become a Verified Seeker</h1>
+              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">{t('seekerRegister.title')}</h1>
+              <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                {t('seekerRegister.subtitle')}
+              </p>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Sign up to apply for support — after applying your profile and application will be verified by our admin team.
+                {t('seekerRegister.description')}
               </p>
             </div>
 
@@ -96,14 +101,14 @@ const SeekerRegister = () => {
               {/* Full Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Full Name:
+                  {t('seekerRegister.fullNameLabel')}:
                 </label>
                 <input
                   type="text"
                   name="fullname"
                   value={formData.fullname}
                   onChange={handleChange}
-                  placeholder="Enter your Full name"
+                  placeholder={t('seekerRegister.fullNamePlaceholder')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
                   required
                 />
@@ -112,14 +117,14 @@ const SeekerRegister = () => {
               {/* Email */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email:
+                  {t('seekerRegister.emailLabel')}:
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Enter your email"
+                  placeholder={t('seekerRegister.emailPlaceholder')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
                   required
                 />
@@ -128,7 +133,7 @@ const SeekerRegister = () => {
               {/* Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Password:
+                  {t('seekerRegister.passwordLabel')}:
                 </label>
                 <div className="relative">
                   <input
@@ -136,7 +141,7 @@ const SeekerRegister = () => {
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
-                    placeholder="****************"
+                    placeholder={t('seekerRegister.passwordPlaceholder')}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
                     required
                   />
@@ -157,7 +162,7 @@ const SeekerRegister = () => {
               {/* Confirm Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Confirm Password:
+                  {t('seekerRegister.confirmPasswordLabel')}:
                 </label>
                 <div className="relative">
                   <input
@@ -165,7 +170,7 @@ const SeekerRegister = () => {
                     name="confirmPassword"
                     value={formData.confirmPassword}
                     onChange={handleChange}
-                    placeholder="re-enter password"
+                    placeholder={t('seekerRegister.confirmPasswordPlaceholder')}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
                     required
                   />
@@ -201,16 +206,16 @@ const SeekerRegister = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-colors disabled:opacity-50 text-sm"
+                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 text-sm shadow-md hover:shadow-lg"
               >
-                {loading ? "Creating Account..." : "Register"}
+                {loading ? t('seekerRegister.submitButtonLoading') : t('seekerRegister.submitButton')}
               </button>
 
               {/* Login Link */}
               <div className="text-center pt-4">
-                <span className="text-gray-600 text-sm">Already have an account? </span>
+                <span className="text-gray-600 text-sm">{t('seekerRegister.loginPrompt')} </span>
                 <Link to="/seeker/login" className="text-amber-600 hover:text-amber-700 font-medium text-sm">
-                  Login
+                  {t('seekerRegister.loginLink')}
                 </Link>
               </div>
             </form>

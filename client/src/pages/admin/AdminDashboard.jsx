@@ -30,7 +30,9 @@ import {
   Gift,
 } from "lucide-react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useLanguage } from "../../contexts/LanguageContext";
+
 
 const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -69,6 +71,7 @@ const AdminApplicationCard = ({
   isProcessing,
 }) => {
   const [showDetails, setShowDetails] = useState(false);
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const formatDate = (dateString) =>
@@ -98,7 +101,7 @@ const AdminApplicationCard = ({
     } catch (error) {
       console.error("Error viewing document:", error);
       if (error.status === 401) {
-        alert("Authorization Failed Please Login First");
+        alert(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -301,7 +304,7 @@ const AdminApplicationCard = ({
             className="text-blue-600 hover:text-blue-700 font-medium flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-lg hover:bg-blue-50 transition-all duration-200 group"
           >
             <Eye className="h-4 w-4 group-hover:scale-110 transition-transform" />
-            <span>{showDetails ? "Hide Details" : "View Full Details"}</span>
+            <span>{showDetails ? t('adminDashboard.hideDetails') : t('adminDashboard.viewFullDetails')}</span>
           </button>
 
           {application.status === "pending" && (
@@ -312,7 +315,7 @@ const AdminApplicationCard = ({
                 className="bg-red-50 text-red-700 px-4 lg:px-6 py-2.5 lg:py-3 rounded-lg lg:rounded-xl hover:bg-red-100 transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 font-medium text-sm lg:text-base border border-red-200 hover:border-red-300"
               >
                 <XCircle className="h-4 w-4" />
-                <span>{isProcessing ? "Processing..." : "Reject Application"}</span>
+                <span>{isProcessing ? t('adminDashboard.processing') : t('adminDashboard.rejectApplication')}</span>
               </button>
               <button
                 onClick={() => onApprove(application._id)}
@@ -320,7 +323,7 @@ const AdminApplicationCard = ({
                 className="bg-green-50 text-green-700 px-4 lg:px-6 py-2.5 lg:py-3 rounded-lg lg:rounded-xl hover:bg-green-100 transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 font-medium text-sm lg:text-base border border-green-200 hover:border-green-300"
               >
                 <CheckCircle className="h-4 w-4" />
-                <span>{isProcessing ? "Processing..." : "Approve Application"}</span>
+                <span>{isProcessing ? t('adminDashboard.processing') : t('adminDashboard.approveApplication')}</span>
               </button>
             </div>
           )}
@@ -336,6 +339,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
   const [newStatus, setNewStatus] = useState("");
   const [updateMessage, setUpdateMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const { t } = useLanguage();
   const adminData = JSON.parse(localStorage.getItem("adminData"));
   const navigate = useNavigate();
 
@@ -361,7 +365,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
             },
           }
         );
-        setSuccessMessage("Status updated successfully!");
+        setSuccessMessage(t('adminDashboard.statusUpdated'));
         setSelectedDonation("");
         setNewStatus("");
         setUpdateMessage("");
@@ -369,7 +373,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
       } catch (error) {
         console.error("Error updating tracking:", error);
         if (error.status === 401) {
-          setErrorMessage("Authorization Failed Please Login First");
+          setErrorMessage(t('adminDashboard.authorizationFailed'));
           setTimeout(() => {
             navigate('/admin/login');
           }, 5000);
@@ -401,10 +405,8 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
               <Activity className="h-5 w-5 lg:h-6 lg:w-6" />
             </div>
             <div>
-              <h3 className="text-lg lg:text-2xl font-bold text-gray-900">
-                Donation Progress Tracker
-              </h3>
-              <p className="text-gray-600 text-sm lg:text-base">Keep donors informed about their impact and journey progress</p>
+              <h3 className="text-lg lg:text-2xl font-bold text-gray-900">{t('adminDashboard.donationProgressTracker')}</h3>
+              <p className="text-gray-600 text-sm lg:text-base">{t('adminDashboard.keepDonorsInformed')}</p>
             </div>
           </div>
 
@@ -424,14 +426,14 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center space-x-2">
                   <Target className="h-4 w-4 text-blue-600" />
-                  <span>Select Donation</span>
+                  <span>{t('adminDashboard.selectDonation')}</span>
                 </label>
                 <select
                   value={selectedDonation}
                   onChange={(e) => setSelectedDonation(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-sm lg:text-base shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <option value="">Choose donation...</option>
+                  <option value="">{t('adminDashboard.chooseDonation')}</option>
                   {donations.map((donation) => (
                     <option key={donation._id} value={donation._id}>
                       {donation.applicantName} from {donation.donorName}
@@ -443,14 +445,14 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center space-x-2">
                   <Star className="h-4 w-4 text-yellow-600" />
-                  <span>Update Status</span>
+                  <span>{t('adminDashboard.updateStatus')}</span>
                 </label>
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-sm lg:text-base shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <option value="">Select status...</option>
+                  <option value="">{t('adminDashboard.selectStatus')}</option>
                   <option value="pending">🕐 Pending</option>
                   <option value="ongoing">🚀 Ongoing</option>
                   <option value="completed">✅ Completed</option>
@@ -460,13 +462,13 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center space-x-2">
                   <Bell className="h-4 w-4 text-green-600" />
-                  <span>Progress Message</span>
+                  <span>{t('adminDashboard.progressMessage')}</span>
                 </label>
                 <input
                   type="text"
                   value={updateMessage}
                   onChange={(e) => setUpdateMessage(e.target.value)}
-                  placeholder="e.g., Visa processing completed successfully ✈️"
+                  placeholder={t('adminDashboard.progressPlaceholder')}
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base shadow-sm hover:shadow-md transition-shadow"
                 />
               </div>
@@ -477,7 +479,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
               className="w-full sm:w-auto bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700 transition-all duration-200 flex items-center justify-center space-x-2 font-semibold text-sm lg:text-base shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               <Zap className="h-5 w-5" />
-              <span>Send Progress Update</span>
+              <span>{t('adminDashboard.sendProgressUpdate')}</span>
             </button>
           </form>
         </div>
@@ -486,9 +488,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
       <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-100 p-4 lg:p-8">
         <div className="flex items-center space-x-3 mb-6">
           <Crown className="h-6 w-6 text-yellow-500" />
-          <h4 className="text-lg lg:text-xl font-bold text-gray-900">
-            Active Donations Dashboard
-          </h4>
+          <h4 className="text-lg lg:text-xl font-bold text-gray-900">{t('adminDashboard.activeDonationsDashboard')}</h4>
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -503,7 +503,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
                     {donation.applicantName}
                   </h5>
                   <p className="text-xs text-gray-600 truncate flex items-center space-x-1">
-                    <span>💖 by</span>
+                    <span>💖 {t('adminDashboard.by')}</span>
                     <span className="font-medium">{donation.donorName}</span>
                   </p>
                 </div>
@@ -515,9 +515,7 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
                 </span>
               </div>
               
-              <div className="text-xs text-gray-500 bg-white p-2 rounded-lg">
-                💰 Making dreams come true, one donation at a time
-              </div>
+              <div className="text-xs text-gray-500 bg-white p-2 rounded-lg">{t('adminDashboard.makingDreams')}</div>
             </div>
           ))}
         </div>
@@ -527,8 +525,8 @@ const DonationStatusManager = ({ donations, onUpdateStatus, setErrorMessage }) =
             <div className="h-20 w-20 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <CreditCard className="h-10 w-10 text-blue-500" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">No Active Donations</h3>
-            <p className="text-gray-500 text-sm lg:text-base">Donations will appear here once people start contributing</p>
+            <h3 className="text-lg font-bold text-gray-900 mb-2">{t('adminDashboard.noActiveDonations')}</h3>
+            <p className="text-gray-500 text-sm lg:text-base">{t('adminDashboard.donationsAppear')}</p>
           </div>
         )}
       </div>
@@ -541,6 +539,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
+  const { t } = useLanguage();
   const navigate = useNavigate();
   
   const fetchStories = async () => {
@@ -555,7 +554,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
     } catch (err) {
       console.error("Error fetching stories", err);
       if (err.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -591,12 +590,12 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
     } catch (err) {
       console.error("Error updating story", err);
       if (err.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
       } else {
-        setErrorMessage("Error updating story");
+        setErrorMessage(t('adminDashboard.errorUpdatingStory'));
       }
     } finally {
       setProcessing(false);
@@ -623,13 +622,9 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
       <div className="bg-indigo-50 rounded-xl lg:rounded-2xl p-6 lg:p-8 border border-indigo-100">
         <div className="flex items-center space-x-3 mb-4">
           <Sparkles className="h-6 w-6 text-indigo-600" />
-          <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
-            Story Moderation Center
-          </h2>
+          <h2 className="text-xl lg:text-2xl font-bold text-gray-900">{t('adminDashboard.storyModerationCenter')}</h2>
         </div>
-        <p className="text-gray-700 text-sm lg:text-base">
-          Review and approve inspiring stories from our community. Each story helps build trust and encourages more people to contribute to meaningful causes. 📖✨
-        </p>
+        <p className="text-gray-700 text-sm lg:text-base">{t('adminDashboard.reviewStories')}</p>
       </div>
 
       {stories.length === 0 ? (
@@ -637,18 +632,14 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
           <div className="h-24 w-24 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <FileImage className="h-12 w-12 text-indigo-500" />
           </div>
-          <h3 className="text-xl font-bold text-gray-900 mb-3">
-            All Stories Reviewed! 🎉
-          </h3>
-          <p className="text-gray-600 mb-6 px-4 max-w-md mx-auto">
-            Great job! All user stories have been reviewed and approved. New submissions will appear here for moderation.
-          </p>
+          <h3 className="text-xl font-bold text-gray-900 mb-3">{t('adminDashboard.allStoriesReviewed')}</h3>
+          <p className="text-gray-600 mb-6 px-4 max-w-md mx-auto">{t('adminDashboard.greatJob')}</p>
           <button
             onClick={fetchStories}
             className="text-indigo-600 hover:text-indigo-700 font-semibold px-6 py-3 bg-indigo-50 rounded-xl hover:bg-indigo-100 transition-all duration-200 inline-flex items-center space-x-2"
           >
             <Bell className="h-4 w-4" />
-            <span>Check for New Stories</span>
+            <span>{t('adminDashboard.checkNewStories')}</span>
           </button>
         </div>
       ) : (
@@ -672,15 +663,13 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
                       {story.title}
                     </h3>
                     <p className="text-sm text-gray-600 flex items-center space-x-1">
-                      <span>Story #{index + 1}</span>
+                      <span>{`${t('adminDashboard.storyContent').split(' ')[0]} #${index + 1}`}</span>
                       <span>•</span>
-                      <span>Pending Review</span>
+                      <span>{t('adminDashboard.pendingReview') || 'Pending Review'}</span>
                     </p>
                   </div>
                 </div>
-                <div className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-lg text-xs font-medium">
-                  ⏳ Awaiting Review
-                </div>
+                <div className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-lg text-xs font-medium">⏳ {t('adminDashboard.awaitingReview') || 'Awaiting Review'}</div>
               </div>
             </div>
 
@@ -688,7 +677,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
               <div className="mb-6">
                 <h4 className="font-semibold text-gray-900 mb-3 flex items-center space-x-2">
                   <FileText className="h-4 w-4 text-blue-500" />
-                  <span>Story Content</span>
+                  <span>{t('adminDashboard.storyContent')}</span>
                 </h4>
                 <p className="text-gray-700 leading-relaxed text-sm lg:text-base bg-gray-50 p-4 rounded-xl border-l-4 border-blue-200">
                   {story.description}
@@ -699,7 +688,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
               <div className="mb-6">
                 <h4 className="font-semibold text-gray-900 mb-3 flex items-center space-x-2">
                   <ImageIcon className="h-4 w-4 text-green-500" />
-                  <span>Media Preview</span>
+                  <span>{t('adminDashboard.mediaPreview')}</span>
                 </h4>
                 <div className="bg-blue-50 rounded-xl p-4 border-2 border-dashed border-gray-200">
                   {story.fileType?.startsWith("video/") ? (
@@ -728,25 +717,23 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:text-blue-700 font-medium underline"
                       >
-                        📄 View Attached File
+                        {t('adminDashboard.viewAttachedFile')}
                       </a>
                     </div>
                   ) : (
                     <div className="text-center py-8">
-                      <p className="text-gray-500">No media attached</p>
+                      <p className="text-gray-500">{t('adminDashboard.noMediaAttached')}</p>
                     </div>
                   )}
                 </div>
               </div>
 
               <div className="bg-gray-50 rounded-xl p-4 mb-6">
-                <h4 className="font-semibold text-gray-900 mb-2 text-sm">
-                  💡 Moderation Guidelines
-                </h4>
+                <h4 className="font-semibold text-gray-900 mb-2 text-sm">{t('adminDashboard.moderationGuidelines')}</h4>
                 <ul className="text-xs text-gray-600 space-y-1">
-                  <li>• Ensure content is appropriate and respectful</li>
-                  <li>• Verify story authenticity and relevance</li>
-                  <li>• Check for any inappropriate language or content</li>
+                  <li>{t('adminDashboard.ensureContent')}</li>
+                  <li>{t('adminDashboard.verifyStory')}</li>
+                  <li>{t('adminDashboard.checkLanguage')}</li>
                 </ul>
               </div>
 
@@ -757,7 +744,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
                   className="bg-red-50 text-red-700 px-6 py-3 rounded-xl hover:bg-red-100 transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 font-semibold border border-red-200 hover:border-red-300"
                 >
                   <XCircle className="h-4 w-4" />
-                  <span>{processing ? "Processing..." : "Reject Story"}</span>
+                  <span>{processing ? t('adminDashboard.processing') : t('adminDashboard.rejectStory')}</span>
                 </button>
                 <button
                   onClick={() => handleUpdate(story._id, "approved")}
@@ -765,7 +752,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
                   className="bg-green-50 text-green-700 px-6 py-3 rounded-xl hover:bg-green-100 transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 font-semibold border border-green-200 hover:border-green-300"
                 >
                   <CheckCircle className="h-4 w-4" />
-                  <span>{processing ? "Processing..." : "Approve & Publish"}</span>
+                  <span>{processing ? t('adminDashboard.processing') : t('adminDashboard.approvePublish')}</span>
                 </button>
               </div>
             </div>
@@ -778,6 +765,7 @@ const StoryModeration = ({ setSelectedImage, setSuccessMessage, setErrorMessage 
 
 // ------------------ Main Admin Dashboard ------------------
 const AdminDashboard = () => {
+  const { t } = useLanguage();
   const [selectedTab, setSelectedTab] = useState("pending");
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -809,7 +797,7 @@ const AdminDashboard = () => {
     } catch (error) {
       console.error("Error fetching applications:", error);
       if (error.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -830,7 +818,7 @@ const AdminDashboard = () => {
     } catch (error) {
       console.error("Error fetching donations:", error);
       if (error.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -849,7 +837,7 @@ const AdminDashboard = () => {
     } catch (error) {
       console.error("Error fetching stories:", error);
       if (error.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -874,7 +862,7 @@ const AdminDashboard = () => {
     } catch (error) {
       console.error("Error approving application:", error);
       if (error.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -902,7 +890,7 @@ const AdminDashboard = () => {
     } catch (error) {
       console.error("Error rejecting application:", error);
       if (error.status === 401) {
-        setErrorMessage("Authorization Failed Please Login First");
+        setErrorMessage(t('adminDashboard.authorizationFailed'));
         setTimeout(() => {
           navigate('/admin/login');
         }, 5000);
@@ -960,15 +948,15 @@ const AdminDashboard = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 lg:py-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             {/* Logo Section */}
-            <div className="flex items-center">
-              <div className="p-3 bg-blue-500 rounded-xl lg:rounded-2xl mr-4 shadow-lg">
-                <Heart className="h-6 w-6 lg:h-8 lg:w-8 text-white" />
+            <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10  rounded-full flex items-center justify-center">
+                <img src="/images/download.png" alt="" />
               </div>
               <div>
-                <span className="text-xl lg:text-2xl font-bold text-blue-600">
-                  Give With Haji
-                </span>
-                <p className="text-sm text-gray-600 font-medium">Admin Management Portal</p>
+                 <Link to='/' className="text-lg font-bold text-gray-800">
+                    Give With Haji
+                  </Link>
+           
               </div>
             </div>
 
@@ -979,7 +967,7 @@ const AdminDashboard = () => {
               </div>
               <div className="min-w-0">
                 <h1 className="text-lg lg:text-xl font-bold text-gray-900">
-                  Welcome back, {adminData?.name || 'Admin'} 👋
+                  {t('adminDashboard.welcomeBack', { name: adminData?.name || 'Admin' })}
                 </h1>
                 <p className="text-sm text-gray-600 truncate flex items-center space-x-1">
                   <Shield className="h-3 w-3" />
@@ -996,53 +984,53 @@ const AdminDashboard = () => {
         <div className="text-center mb-8 sm:mb-12">
           <div className="inline-flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full border border-blue-200 mb-4">
             <Sparkles className="h-4 w-4 text-blue-600" />
-            <span className="text-sm font-medium text-blue-700">Admin Dashboard</span>
+            <span className="text-sm font-medium text-blue-700">{t('adminDashboard.adminDashboard')}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Transform Lives Through Sacred Journeys 🕋
+            {t('adminDashboard.transformLives')}
           </h1>
           <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto px-4">
-            Manage applications, track donations, and moderate community stories to help believers complete their spiritual pilgrimage to the Holy Land. Your management makes dreams come true! ✨
+            {t('adminDashboard.manageApplications')}
           </p>
         </div>
 
         {/* Stats Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 mb-6 lg:mb-8">
           <StatsCard
-            title="⏳ Pending Reviews"
+            title={t('adminDashboard.pendingReviews')}
             value={applications.filter(app => app.status === "pending").length}
             icon={Clock}
             bgColor="bg-yellow-50"
             textColor="text-yellow-600"
-            description="Awaiting your approval"
+            description={t('adminDashboard.awaitingApproval')}
             trend="+12% this week"
           />
           <StatsCard
-            title="✅ Approved Journeys"
+            title={t('adminDashboard.approvedJourneys')}
             value={applications.filter(app => app.status === "approved").length}
             icon={CheckCircle}
             bgColor="bg-green-50"
             textColor="text-green-600"
-            description="Dreams made possible"
+            description={t('adminDashboard.dreamsPossible')}
             trend="+8% this month"
           />
           <StatsCard
-            title="💰 Total Donations"
+            title={t('adminDashboard.totalDonations')}
             value={`$${totalDonationAmount.toLocaleString()}`}
             icon={CreditCard}
             bgColor="bg-blue-50"
             textColor="text-blue-600"
-            description="Community generosity"
+            description={t('adminDashboard.communityGenerosity')}
             trend="+23% this month"
           />
           <StatsCard
-            title="📊 Active Tracking"
+            title={t('adminDashboard.activeTracking')}
             value={donations.filter(d => d.status === "completed").length}
             icon={Activity}
             bgColor="bg-indigo-50"
             textColor="text-indigo-600"
-            description="Journey progress updates"
-            trend="Real-time"
+            description={t('adminDashboard.journeyProgress')}
+            trend={t('adminDashboard.realTime')}
           />
         </div>
 
@@ -1060,7 +1048,7 @@ const AdminDashboard = () => {
                 }`}
               >
                 {getTabIcon(tab)}
-                <span className="capitalize">{tab}</span>
+                <span className="capitalize">{t(`adminDashboard.${tab}`)}</span>
              {getTabCount(tab) > 0 && (
   <span className={`px-2 py-1 text-xs rounded-full font-bold ${
     selectedTab === tab
@@ -1102,7 +1090,7 @@ const AdminDashboard = () => {
           <div className="flex items-center justify-center py-16">
             <div className="text-center">
               <div className="animate-spin h-8 w-8 border-3 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-              <p className="text-gray-500 text-base font-medium">Loading dashboard data...</p>
+              <p className="text-gray-500 text-base font-medium">{t('adminDashboard.loadingDashboard')}</p>
             </div>
           </div>
         ) : selectedTab === "tracking" ? (
@@ -1117,12 +1105,12 @@ const AdminDashboard = () => {
                   <Users className="h-12 w-12 text-blue-500" />
                 </div>
                 <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3">
-                  {selectedTab === "pending" ? "All Caught Up! 🎉" : `No ${selectedTab} applications`}
+                  {selectedTab === "pending" ? t('adminDashboard.allCaughtUp') : t('adminDashboard.noApplications', { status: t(`adminDashboard.${selectedTab}`) })}
                 </h3>
                 <p className="text-gray-600 text-sm lg:text-base px-4 mb-6 max-w-md mx-auto">
                   {selectedTab === "pending" 
-                    ? "Great job! All applications have been reviewed. New submissions will appear here for your review."
-                    : `No applications have been ${selectedTab} yet. Check back as more applications are processed.`
+                    ? t('adminDashboard.allReviewed')
+                    : t('adminDashboard.checkBackProcessed', { status: t(`adminDashboard.${selectedTab}`) })
                   }
                 </p>
                 <div className="text-4xl mb-4">
@@ -1135,14 +1123,14 @@ const AdminDashboard = () => {
                   <div className="flex items-center space-x-3">
                     <Star className="h-5 w-5 text-blue-600" />
                     <h2 className="text-lg font-bold text-gray-900">
-                      {selectedTab.charAt(0).toUpperCase() + selectedTab.slice(1)} Applications 
+                      {t('adminDashboard.applicationsTitle', { status: t(`adminDashboard.${selectedTab}`) })} 
                       <span className="text-blue-600">({filteredApplications.length})</span>
                     </h2>
                   </div>
                   <p className="text-sm text-gray-700 mt-2">
-                    {selectedTab === "pending" && "Review these applications carefully to help deserving individuals reach their spiritual destination."}
-                    {selectedTab === "approved" && "These approved applications are now available for community funding."}
-                    {selectedTab === "rejected" && "Applications that didn't meet the criteria for approval."}
+                    {selectedTab === "pending" && t('adminDashboard.reviewCarefully')}
+                    {selectedTab === "approved" && t('adminDashboard.approvedAvailable')}
+                    {selectedTab === "rejected" && t('adminDashboard.rejectedCriteria')}
                   </p>
                 </div>
                 <div className="grid gap-6 lg:gap-8">
@@ -1179,7 +1167,7 @@ const AdminDashboard = () => {
               <div className="p-4">
                 <img
                   src={selectedImage}
-                  alt="Preview"
+                  alt={t('adminDashboard.imagePreview')}
                   className="max-h-full max-w-full rounded-xl shadow-lg mx-auto"
                 />
               </div>

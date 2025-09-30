@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Heart } from "lucide-react";
 import axios from "axios";
 import Header from "../../components/Header";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -38,7 +40,7 @@ const AdminLogin = () => {
       }, 3000);
     } catch (error) {
       console.error("Login failed:", error.response?.data || error.message);
-      seterrorMessage(error.response?.data?.message || "Login failed");
+      setError(error.response?.data?.message || t('adminLogin.errorLogin'));
     }
   };
 
@@ -62,10 +64,13 @@ const AdminLogin = () => {
             {/* Title */}
             <div className="mb-8">
               <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">
-                Welcome Back Admin!
+                {t('adminLogin.title')}
               </h1>
+              <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                {t('adminLogin.subtitle')}
+              </p>
               <p className="text-gray-600 text-sm leading-relaxed">
-               Login to access pending Application form and manage seekers support requests and fullfill their sacred journey manage campaigns and funds also share verified media content on our community page.
+                {t('adminLogin.description')}
               </p>
             </div>
 
@@ -74,14 +79,14 @@ const AdminLogin = () => {
               {/* Email */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email:
+                  {t('adminLogin.emailLabel')}:
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Enter your email"
+                  placeholder={t('adminLogin.emailPlaceholder')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
                   required
                 />
@@ -90,7 +95,7 @@ const AdminLogin = () => {
               {/* Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Password:
+                  {t('adminLogin.passwordLabel')}:
                 </label>
                 <div className="relative">
                   <input
@@ -98,7 +103,7 @@ const AdminLogin = () => {
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
-                    placeholder="****************"
+                    placeholder={t('adminLogin.passwordPlaceholder')}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
                     required
                   />
@@ -134,21 +139,21 @@ const AdminLogin = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-colors disabled:opacity-50 text-sm"
+                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 text-sm shadow-md hover:shadow-lg"
               >
-                {loading ? "Signing In..." : "Login"}
+                {loading ? t('adminLogin.submitButtonLoading') : t('adminLogin.submitButton')}
               </button>
 
               {/* register Link */}
               <div className="text-center pt-4">
                 <span className="text-gray-600 text-sm">
-                  New to Give With Haji?{" "}
+                  {t('adminLogin.registerPrompt')}{" "}
                 </span>
                 <Link
                   to="/admin/register"
                   className="text-amber-600 hover:text-amber-700 font-medium text-sm"
                 >
-                  Register
+                  {t('adminLogin.registerLink')}
                 </Link>
               </div>
             </form>

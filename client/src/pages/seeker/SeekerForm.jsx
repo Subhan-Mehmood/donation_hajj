@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import { User, Mail, Phone, MapPin, Upload, Users, DollarSign, FileText, UserCheck, CheckCircle, AlertCircle } from 'lucide-react';
 import axios from "axios";
 import Header from "../../components/Header";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const SeekerForm = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -55,7 +57,7 @@ const SeekerForm = () => {
       });
       console.log("Response:", response.data);
 
-      setSuccessMessage("✅ Application submitted successfully! We will review your request within 2-3 business days.");
+      setSuccessMessage(t('seekerForm.successMessage'));
       setSubmitted(true);
 
       setTimeout(() => {
@@ -79,7 +81,7 @@ const SeekerForm = () => {
       }, 15000);
 
     } catch (error) {
-      setErrorMessage("❌ Failed to submit application. Please try again.");
+      setErrorMessage(t('seekerForm.errorMessage'));
         console.error("Submission error:", error.response || error.message || error);
 
     } finally {
@@ -95,18 +97,18 @@ const SeekerForm = () => {
             <div className="mb-6">
               <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Application Submitted Successfully!
+                {t('seekerForm.applicationSubmitted')}
               </h2>
               <p className="text-gray-600 mb-6">
-                Thank you for submitting your pilgrimage support application. Our team will carefully review your request within 2-3 business days. You will receive an email notification once the review is complete.
+                {t('seekerForm.thankYouMessage')}
               </p>
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <h3 className="text-sm font-semibold text-blue-800 mb-2">What happens next?</h3>
+                <h3 className="text-sm font-semibold text-blue-800 mb-2">{t('seekerForm.whatHappensNext')}</h3>
                 <ul className="text-sm text-blue-700 space-y-1 text-left">
-                  <li>• Admin team reviews your application</li>
-                  <li>• Document verification process</li>
-                  <li>• Admin will contact you if case it approved</li>
-                  <li>• If approved, your case goes live for donations</li>
+                  <li>{t('seekerForm.adminReviews')}</li>
+                  <li>{t('seekerForm.documentVerification')}</li>
+                  <li>{t('seekerForm.adminContact')}</li>
+                  <li>{t('seekerForm.caseGoesLive')}</li>
                 </ul>
               </div>
             </div>
@@ -147,14 +149,14 @@ const SeekerForm = () => {
               <div className="border-b border-gray-200 pb-4">
                 <h2 className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
                   <User className="h-5 w-5 text-blue-600" />
-                  <span>Personal Information</span>
+                  <span>{t('seekerForm.personalInfo')}</span>
                 </h2>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name *
+                    {t('seekerForm.fullNameLabel')} *
                   </label>
                   <div className="relative">
                     <User className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
@@ -164,7 +166,7 @@ const SeekerForm = () => {
                       value={formData.fullName}
                       onChange={handleChange}
                       className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Enter your full name"
+                      placeholder={t('seekerForm.fullNamePlaceholder')}
                       required
                     />
                   </div>
@@ -172,7 +174,7 @@ const SeekerForm = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address *
+                    {t('seekerForm.emailLabel')} *
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
@@ -182,7 +184,7 @@ const SeekerForm = () => {
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Enter your email"
+                      placeholder={t('seekerForm.emailPlaceholder')}
                       required
                     />
                   </div>
@@ -190,7 +192,7 @@ const SeekerForm = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone Number *
+                    {t('seekerForm.phoneLabel')} *
                   </label>
                   <div className="relative">
                     <Phone className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
@@ -200,7 +202,7 @@ const SeekerForm = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Enter your phone number"
+                      placeholder={t('seekerForm.phonePlaceholder')}
                       required
                     />
                   </div>
@@ -208,7 +210,7 @@ const SeekerForm = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Travel Type *
+                    {t('seekerForm.travelTypeLabel')} *
                   </label>
                   <select
                     name="travelType"
@@ -225,7 +227,7 @@ const SeekerForm = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Complete Address *
+                  {t('seekerForm.addressLabel')} *
                 </label>
                 <div className="relative">
                   <MapPin className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
@@ -235,7 +237,7 @@ const SeekerForm = () => {
                     onChange={handleChange}
                     rows="3"
                     className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Enter your complete address"
+                    placeholder={t('seekerForm.addressPlaceholder')}
                     required
                   />
                 </div>
@@ -247,14 +249,14 @@ const SeekerForm = () => {
               <div className="border-b border-gray-200 pb-4">
                 <h2 className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
                   <Users className="h-5 w-5 text-blue-600" />
-                  <span>Family & Financial Information</span>
+                  <span>{t('seekerForm.familyFinancialInfo')}</span>
                 </h2>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Family Size *
+                    {t('seekerForm.familySizeLabel')} *
                   </label>
                   <select
                     name="familySize"
@@ -263,19 +265,19 @@ const SeekerForm = () => {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   >
-                    <option value="">Select family size</option>
-                    <option value="1">1 person</option>
-                    <option value="2">2 people</option>
-                    <option value="3">3 people</option>
-                    <option value="4">4 people</option>
-                    <option value="5">5 people</option>
-                    <option value="6+">6+ people</option>
+                    <option value="">{t('seekerForm.familySizePlaceholder')}</option>
+                    <option value="1">{t('seekerForm.onePerson')}</option>
+                    <option value="2">{t('seekerForm.twoPeople')}</option>
+                    <option value="3">{t('seekerForm.threePeople')}</option>
+                    <option value="4">{t('seekerForm.fourPeople')}</option>
+                    <option value="5">{t('seekerForm.fivePeople')}</option>
+                    <option value="6+">{t('seekerForm.sixPlusPeople')}</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Monthly Income Bracket *
+                    {t('seekerForm.monthlyIncomeLabel')} *
                   </label>
                   <select
                     name="incomeBracket"
@@ -284,12 +286,12 @@ const SeekerForm = () => {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   >
-                    <option value="">Select income bracket</option>
-                    <option value="under-500">Under $500</option>
-                    <option value="500-1000">$500 - $1,000</option>
-                    <option value="1000-2000">$1,000 - $2,000</option>
-                    <option value="2000-3000">$2,000 - $3,000</option>
-                    <option value="over-3000">Over $3,000</option>
+                    <option value="">{t('seekerForm.monthlyIncomePlaceholder')}</option>
+                    <option value="under-500">{t('seekerForm.under500')}</option>
+                    <option value="500-1000">{t('seekerForm.fiveToThousand')}</option>
+                    <option value="1000-2000">{t('seekerForm.thousandToTwoThousand')}</option>
+                    <option value="2000-3000">{t('seekerForm.twoToThreeThousand')}</option>
+                    <option value="over-3000">{t('seekerForm.overThreeThousand')}</option>
                   </select>
                 </div>
               </div>
@@ -299,7 +301,7 @@ const SeekerForm = () => {
 
   <div>
     <label className="block text-sm font-medium text-gray-700 mb-2">
-      Requested Amount *
+      {t('seekerForm.requestedAmountLabel')} *
     </label>
     <div className="relative">
       <DollarSign className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
@@ -309,7 +311,7 @@ const SeekerForm = () => {
         value={formData.requestedAmount}
         onChange={handleChange}
         className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-        placeholder="Enter amount needed"
+        placeholder={t('seekerForm.requestedAmountPlaceholder')}
         required
       />
     </div>
@@ -320,21 +322,21 @@ const SeekerForm = () => {
               <div className="border-b border-gray-200 pb-4">
                 <h2 className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
                   <FileText className="h-5 w-5 text-blue-600" />
-                  <span>Documentation</span>
+                  <span>{t('seekerForm.documentation')}</span>
                 </h2>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  ID Upload (Passport/National ID) *
+                  {t('seekerForm.idUploadLabel')} *
                 </label>
                 <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors duration-200">
                   <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-600 mb-2">
-                    Upload a clear photo of your passport or national ID card
+                    {t('seekerForm.idUploadDesc')}
                   </p>
                   <p className="text-sm text-gray-500 mb-4">
-                    Supported formats: JPG, PNG, PDF (Max 5MB)
+                    {t('seekerForm.idUploadFormats')}
                   </p>
 
                   {/* File Input */}
@@ -350,11 +352,11 @@ const SeekerForm = () => {
                     htmlFor="idUpload"
                     className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-200 cursor-pointer inline-block"
                   >
-                    Choose File
+{t('seekerForm.chooseFile')}
                   </label>
                   {formData.idUpload && (
                     <div className="mt-4 text-sm text-gray-600">
-                      <span className="font-medium">Selected: </span>
+                      <span className="font-medium">{t('seekerForm.selected')}</span>
                       {formData.idUpload.name}
                     </div>
                   )}
@@ -367,13 +369,13 @@ const SeekerForm = () => {
               <div className="border-b border-gray-200 pb-4">
                 <h2 className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
                   <UserCheck className="h-5 w-5 text-blue-600" />
-                  <span>Reason & Reference</span>
+                  <span>{t('seekerForm.reasonReference')}</span>
                 </h2>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Reason for Hajj/Umrah Request *
+                  {t('seekerForm.reasonLabel')} *
                 </label>
                 <textarea
                   name="hajjReason"
@@ -381,21 +383,21 @@ const SeekerForm = () => {
                   onChange={handleChange}
                   rows="4"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Please explain your situation and why you need support for this spiritual journey..."
+                  placeholder={t('seekerForm.reasonPlaceholder')}
                   required
                 />
                 <p className="text-sm text-gray-500 mt-1">
-                  Please be detailed and honest about your circumstances.
+                  {t('seekerForm.reasonHelp')}
                 </p>
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-lg font-medium text-gray-900">Reference Contact (Imam/Elder/Community Leader)</h3>
+                <h3 className="text-lg font-medium text-gray-900">{t('seekerForm.referenceContact')}</h3>
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Reference Name *
+                      {t('seekerForm.referenceNameLabel')} *
                     </label>
                     <input
                       type="text"
@@ -403,14 +405,14 @@ const SeekerForm = () => {
                       value={formData.referenceName}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Full name of reference"
+                      placeholder={t('seekerForm.referenceNamePlaceholder')}
                       required
                     />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Reference Phone *
+                      {t('seekerForm.referencePhoneLabel')} *
                     </label>
                     <input
                       type="tel"
@@ -418,7 +420,7 @@ const SeekerForm = () => {
                       value={formData.referencePhone}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Reference contact number"
+                      placeholder={t('seekerForm.referencePhonePlaceholder')}
                       required
                     />
                   </div>
@@ -426,7 +428,7 @@ const SeekerForm = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Relationship/Position *
+                    {t('seekerForm.relationshipPosition')} *
                   </label>
                   <input
                     type="text"
@@ -434,7 +436,7 @@ const SeekerForm = () => {
                     value={formData.referenceRelation}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="e.g., Local Imam, Community Elder, etc."
+                    placeholder={t('seekerForm.relationshipPlaceholder')}
                     required
                   />
                 </div>
@@ -447,10 +449,9 @@ const SeekerForm = () => {
                 <div className="flex items-start space-x-3">
                   <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-semibold text-blue-800">Important Notice</h4>
+                    <h4 className="text-sm font-semibold text-blue-800">{t('seekerForm.importantNotice')}</h4>
                     <p className="text-sm text-blue-700 mt-1">
-                      All information provided will be verified. False information may result in application rejection. 
-                      We respect your privacy and will only use this information for application review purposes.
+                      {t('seekerForm.importantNoticeText')}
                     </p>
                   </div>
                 </div>
@@ -467,12 +468,12 @@ const SeekerForm = () => {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    <span>Submitting...</span>
+                    <span>{t('seekerForm.submitButtonLoading')}</span>
                   </>
                 ) : (
                   <>
                     <CheckCircle className="h-5 w-5" />
-                    <span>Submit Application</span>
+                    <span>{t('seekerForm.submitButton')}</span>
                   </>
                 )}
               </button>

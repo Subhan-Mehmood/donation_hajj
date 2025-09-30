@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 // API functions
 const api = {
@@ -56,6 +57,7 @@ const api = {
 
 // Header Component
 const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
+  const { t } = useLanguage();
   return (
     <div className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
@@ -93,7 +95,7 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
                 className="flex items-center justify-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors flex-1 sm:flex-initial"
               >
                 <Eye className="w-4 h-4" />
-                <span className="font-bold text-sm sm:text-base">My Donations</span>
+                <span className="font-bold text-sm sm:text-base">{t('donorDashboard.myDonations')}</span>
               </button>
               
               <button
@@ -101,7 +103,7 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
                 className="flex items-center justify-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-1 sm:flex-initial"
               >
                 <LogOut className="w-4 h-4" />
-                <span className="font-bold text-sm sm:text-base">Logout</span>
+                <span className="font-bold text-sm sm:text-base">{t('donorDashboard.logout')}</span>
               </button>
             </div>
           </div>
@@ -113,6 +115,7 @@ const DashboardHeader = ({ onViewHistory, onLogout, donorData }) => {
 
 // Stats Cards Component
 const StatsCards = ({ applications }) => {
+  const { t } = useLanguage();
   const totalRequests = applications.length;
   const totalNeeded = applications.reduce((sum, app) => sum + app.requestedAmount, 0);
   const totalRaised = applications.reduce((sum, app) => sum + (app.collectedAmount || 0), 0);
@@ -124,7 +127,7 @@ const StatsCards = ({ applications }) => {
        
         <div className="flex  items-center justify-between">
           <div>
-            <p className="text-xs  sm:text-sm font-bold text-gray-600">Active Requests</p>
+            <p className="text-xs  sm:text-sm font-bold text-gray-600">{t('donorDashboard.activeRequests')}</p>
             <p className="text-xl sm:text-2xl  font-bold text-[#C8A44D]">{totalRequests}</p>
           </div>
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -136,7 +139,7 @@ const StatsCards = ({ applications }) => {
       <div className="bg-white  rounded-xl shadow-sm border-[#C8A44D] border-2  p-4 sm:p-6">
         <div className="flex  items-center justify-between">
           <div>
-            <p className="text-xs  sm:text-sm font-bold text-gray-600">Total Needed</p>
+            <p className="text-xs  sm:text-sm font-bold text-gray-600">{t('donorDashboard.totalNeeded')}</p>
             <p className="text-xl sm:text-2xl font-bold text-[#C8A44D]">${totalNeeded.toLocaleString()}</p>
           </div>
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-lg flex items-center justify-center">
@@ -148,7 +151,7 @@ const StatsCards = ({ applications }) => {
       <div className="bg-white rounded-xl shadow-sm border-[#C8A44D] border-2 p-4 sm:p-6 sm:col-span-2 lg:col-span-1">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs sm:text-sm font-bold text-gray-600">Total Raised</p>
+            <p className="text-xs sm:text-sm font-bold text-gray-600">{t('donorDashboard.totalRaised')}</p>
             <p className="text-xl sm:text-2xl font-bold text-[#C8A44D]">${totalRaised.toLocaleString()}</p>
           </div>
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-lg flex items-center justify-center">
@@ -162,6 +165,7 @@ const StatsCards = ({ applications }) => {
 
 // Tracking Updates Component
 const TrackingUpdates = ({ donorData }) => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [trackingUpdates, setTrackingUpdates] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -240,8 +244,8 @@ const TrackingUpdates = ({ donorData }) => {
               <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-gray-900">Tracking Updates</h2>
-              <p className="text-xs sm:text-sm text-gray-600">Stay updated on your donation impact</p>
+              <h2 className="text-base sm:text-lg font-semibold text-gray-900">{t('donorDashboard.trackingUpdates')}</h2>
+              <p className="text-xs sm:text-sm text-gray-600">{t('donorDashboard.stayUpdated')}</p>
             </div>
           </div>
           <button
@@ -250,7 +254,7 @@ const TrackingUpdates = ({ donorData }) => {
             disabled={loading}
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span className="text-sm font-bold">Refresh</span>
+            <span className="text-sm font-bold">{t('donorDashboard.refresh')}</span>
           </button>
         </div>
       </div>
@@ -265,13 +269,13 @@ const TrackingUpdates = ({ donorData }) => {
         {loading ? (
           <div className="flex items-center justify-center py-8">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-            <span className="ml-3 text-gray-600 text-sm sm:text-base">Loading updates...</span>
+            <span className="ml-3 text-gray-600 text-sm sm:text-base">{t('donorDashboard.loadingUpdates')}</span>
           </div>
         ) : trackingUpdates.length === 0 ? (
           <div className="text-center py-8 sm:py-12">
             <Bell className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-500 text-base sm:text-lg">No tracking updates yet</p>
-            <p className="text-gray-400 text-sm sm:text-base">Updates will appear here as your donations progress</p>
+            <p className="text-gray-500 text-base sm:text-lg">{t('donorDashboard.noUpdates')}</p>
+            <p className="text-gray-400 text-sm sm:text-base">{t('donorDashboard.updatesDesc')}</p>
           </div>
         ) : (
           <div className="space-y-3 sm:space-y-4">
@@ -320,6 +324,7 @@ const TrackingUpdates = ({ donorData }) => {
 
 // Donation Card Component
 const DonationCard = ({ application, onDonate }) => {
+  const { t } = useLanguage();
   const [donationAmount, setDonationAmount] = useState("");
   const [recurring, setRecurring] = useState(false);
 
@@ -374,7 +379,7 @@ const DonationCard = ({ application, onDonate }) => {
       {/* Content Section */}
       <div className="p-4 sm:p-6">
         <div className="mb-4 sm:mb-6">
-          <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-2">Why this journey matters:</h4>
+          <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-2">{t('donorDashboard.whyMatters')}</h4>
           <p className="text-gray-700 text-xs sm:text-sm leading-relaxed bg-gray-50 p-3 rounded-lg line-clamp-3">
             "{application.hajjReason}"
           </p>
@@ -383,7 +388,7 @@ const DonationCard = ({ application, onDonate }) => {
         {/* Progress Section */}
         <div className="mb-4 sm:mb-6">
           <div className="flex items-center justify-between text-xs sm:text-sm mb-2 sm:mb-3">
-            <span className="font-bold text-gray-900">Progress</span>
+            <span className="font-bold text-gray-900">{t('donorDashboard.progress')}</span>
             <span className="font-semibold text-gray-900 text-xs sm:text-sm">
               ${application.collectedAmount || 0} / ${application.requestedAmount}
             </span>
@@ -397,8 +402,8 @@ const DonationCard = ({ application, onDonate }) => {
           </div>
           
           <div className="flex items-center justify-between text-xs text-gray-500 mt-2">
-            <span>{Math.round(progress)}% funded</span>
-            <span>{application.donorCount || 0} donors</span>
+            <span>{Math.round(progress)}% {t('donorDashboard.funded')}</span>
+            <span>{application.donorCount || 0} {t('donorDashboard.donors')}</span>
           </div>
         </div>
 
@@ -406,8 +411,8 @@ const DonationCard = ({ application, onDonate }) => {
         {isCompleted ? (
           <div className="text-center py-4 sm:py-6">
             <CheckCircle className="w-8 h-8 sm:w-10 sm:h-10 text-green-600 mx-auto mb-3" />
-            <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Goal Achieved!</h3>
-            <p className="text-xs sm:text-sm text-gray-600">This fundraising request has been fully funded. Thank you to all the generous donors!</p>
+            <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">{t('donorDashboard.goalAchieved')}</h3>
+            <p className="text-xs sm:text-sm text-gray-600">{t('donorDashboard.fullyFunded')}</p>
           </div>
         ) : (
           <div className="space-y-3 sm:space-y-4">
@@ -415,7 +420,7 @@ const DonationCard = ({ application, onDonate }) => {
               {!recurring ? (
                 <input
                   type="number"
-                  placeholder="Enter amount ($)"
+                  placeholder={t('donorDashboard.enterAmount')}
                   value={donationAmount}
                   onChange={(e) => setDonationAmount(e.target.value)}
                   className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
@@ -427,7 +432,7 @@ const DonationCard = ({ application, onDonate }) => {
                   onChange={(e) => setDonationAmount(e.target.value)}
                   className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white text-sm"
                 >
-                  <option value="">Select monthly amount</option>
+                  <option value="">{t('donorDashboard.selectMonthly')}</option>
                   <option value="10">$10/month</option>
                   <option value="20">$20/month</option>
                   <option value="30">$30/month</option>
@@ -439,7 +444,7 @@ const DonationCard = ({ application, onDonate }) => {
                 disabled={!donationAmount || parseFloat(donationAmount) <= 0}
                 className="bg-[#C8A44D] text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold text-sm w-full sm:w-auto"
               >
-                Donate
+                {t('donorDashboard.donate')}
               </button>
             </div>
 
@@ -453,7 +458,7 @@ const DonationCard = ({ application, onDonate }) => {
                 }}
                 className="w-4 h-4 text-blue-600 border-gray-300 rounded"
               />
-              <span>Make this a monthly donation</span>
+              <span>{t('donorDashboard.makeMonthly')}</span>
             </label>
 
             <button
@@ -462,7 +467,7 @@ const DonationCard = ({ application, onDonate }) => {
               className="w-full bg-[#C8A44D] text-white py-2 sm:py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm sm:text-base"
             >
               <Heart className="w-4 h-4" />
-              <span>Quick Donate $50</span>
+              <span>{t('donorDashboard.quickDonate')}</span>
             </button>
           </div>
         )}
@@ -473,6 +478,7 @@ const DonationCard = ({ application, onDonate }) => {
 
 // Donation History Component
 const DonationHistory = ({ onBack, donorData }) => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [donations, setDonations] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
@@ -520,13 +526,13 @@ const DonationHistory = ({ onBack, donorData }) => {
             className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="font-bold text-sm sm:text-base">Back to Dashboard</span>
+            <span className="font-bold text-sm sm:text-base">{t('donorDashboard.backToDashboard')}</span>
           </button>
           
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-2 sm:space-y-0">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">My Donation History</h1>
-              <p className="text-gray-600 mt-1 text-sm sm:text-base">Track your generous contributions</p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{t('donorDashboard.donationHistory')}</h1>
+              <p className="text-gray-600 mt-1 text-sm sm:text-base">{t('donorDashboard.trackContributions')}</p>
             </div>
           </div>
         </div>
@@ -547,7 +553,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-gray-600">Total Donated</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">{t('donorDashboard.totalDonated')}</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">${totalDonated}</p>
               </div>
             </div>
@@ -559,7 +565,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-gray-600">Completed</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">{t('donorDashboard.completed')}</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">{completedDonations}</p>
               </div>
             </div>
@@ -571,7 +577,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <Users className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-gray-600">Lives Helped</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">{t('donorDashboard.livesHelped')}</p>
                 <p className="text-lg sm:text-xl font-bold text-gray-900">{donations.length}</p>
               </div>
             </div>
@@ -583,8 +589,8 @@ const DonationHistory = ({ onBack, donorData }) => {
                 <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-gray-600">Impact Score</p>
-                <p className="text-lg sm:text-xl font-bold text-gray-900">Excellent</p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600">{t('donorDashboard.impactScore')}</p>
+                <p className="text-lg sm:text-xl font-bold text-gray-900">{t('donorDashboard.excellent')}</p>
               </div>
             </div>
           </div>
@@ -593,15 +599,15 @@ const DonationHistory = ({ onBack, donorData }) => {
         {/* Donation List */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200">
           <div className="p-4 sm:p-6 border-b border-gray-200">
-            <h2 className="text-base sm:text-lg font-semibold text-gray-900">Recent Donations</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-gray-900">{t('donorDashboard.recentDonations')}</h2>
           </div>
           
           <div className="p-4 sm:p-6">
             {donations.length === 0 ? (
               <div className="text-center py-8 sm:py-12">
                 <Heart className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400 mx-auto mb-4" />
-                <p className="text-gray-500 text-base sm:text-lg">No donations yet</p>
-                <p className="text-gray-400 text-sm sm:text-base">Start making a difference today!</p>
+                <p className="text-gray-500 text-base sm:text-lg">{t('donorDashboard.noDonations')}</p>
+                <p className="text-gray-400 text-sm sm:text-base">{t('donorDashboard.startMakingDifference')}</p>
               </div>
             ) : (
               <div className="space-y-3 sm:space-y-4">
@@ -626,7 +632,7 @@ const DonationHistory = ({ onBack, donorData }) => {
                           </div>
                           <div className="flex items-center space-x-1">
                             <Clock className="w-3 h-3" />
-                            <span>{donation.recurring === 'monthly' ? 'Monthly' : 'One-time'}</span>
+                            <span>{donation.recurring === 'monthly' ? t('donorDashboard.monthly') : t('donorDashboard.oneTime')}</span>
                           </div>
                         </div>
                       </div>
@@ -659,6 +665,7 @@ const DonationHistory = ({ onBack, donorData }) => {
 
 // Main Donor Dashboard Component
 const DonorDashboard = () => {
+  const { t } = useLanguage();
   const [applications, setApplications] = useState([]);
   const [viewHistory, setViewHistory] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -741,10 +748,10 @@ const DonorDashboard = () => {
         {/* Hero Section */}
         <div className="text-center mb-8 sm:mb-12">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
-           Welcome Back to Your Giving Family
+           {t('donorDashboard.welcomeTitle')}
           </h1>
            <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto px-4">
-           Together, we make sacred journeys possible. Review your support and join new causes today.
+           {t('donorDashboard.welcomeDesc')}
           </p>
         </div>
 
@@ -755,15 +762,15 @@ const DonorDashboard = () => {
 
         {/* Applications Section */}
         <div className="mb-4 sm:mb-6">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Active Fundraising Requests</h2>
-          <p className="text-sm sm:text-base text-gray-600">Choose a cause that speaks to your heart</p>
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{t('donorDashboard.activeFundraising')}</h2>
+          <p className="text-sm sm:text-base text-gray-600">{t('donorDashboard.chooseCause')}</p>
         </div>
 
         {applications.length === 0 ? (
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 sm:p-12 text-center">
             <Heart className="w-12 h-12 sm:w-16 sm:h-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">No Active Requests</h3>
-            <p className="text-sm sm:text-base text-gray-600">Check back soon for new fundraising opportunities.</p>
+            <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">{t('donorDashboard.noActiveRequests')}</h3>
+            <p className="text-sm sm:text-base text-gray-600">{t('donorDashboard.checkBackSoon')}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">

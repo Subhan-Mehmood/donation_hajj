@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ContactPage = () => {
+  const { t } = useLanguage();
   const [openFAQ, setOpenFAQ] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -14,16 +16,16 @@ const ContactPage = () => {
 
   const faqs = [
     {
-      question: "How can I make a donation?",
-      answer: "You can donate easily through our secure online portal. First Login than Just click 'Donate Now' and follow the steps."
+      question: t('contact.faq1Question'),
+      answer: t('contact.faq1Answer')
     },
     {
-      question: "Is my donation secure?",
-      answer: "Yes, we ensure 100% security of all transactions with complete transparency and reporting."
+      question: t('contact.faq2Question'),
+      answer: t('contact.faq2Answer')
     },
     {
-      question: "How do I get updates on my donation?",
-      answer: "You’ll receive updates and impact reports via admin on your dashbaord once your donation has been processed."
+      question: t('contact.faq3Question'),
+      answer: t('contact.faq3Answer')
     }
   ];
 
@@ -58,7 +60,7 @@ const ContactPage = () => {
         </div>
         <div className="absolute inset-0 flex items-center justify-center z-10">
           <h1 className="text-4xl md:text-6xl font-bold text-white text-center">
-            Contact Us
+            {t('contact.title')}
           </h1>
         </div>
       </div>
@@ -72,18 +74,18 @@ const ContactPage = () => {
             
             {/* Form */}
             <div className="bg-white rounded-lg shadow-lg p-8">
-              <h2 className="text-2xl font-bold text-gray-800 mb-2">Get in touch</h2>
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">{t('contact.getInTouch')}</h2>
               <p className="text-gray-600 mb-6">
-                We're here to answer your questions and support you every step of the way.
+                {t('contact.description')}
               </p>
               
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-600 mb-1">Your Name:</label>
+                  <label className="block text-sm text-gray-600 mb-1">{t('contact.yourName')}</label>
                   <input
                     type="text"
                     name="name"
-                    placeholder="Enter Full Name"
+                    placeholder={t('contact.namePlaceholder')}
                     value={formData.name}
                     onChange={handleInputChange}
                     className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
@@ -92,11 +94,11 @@ const ContactPage = () => {
                 </div>
                 
                 <div>
-                  <label className="block text-sm text-gray-600 mb-1">Your Email:</label>
+                  <label className="block text-sm text-gray-600 mb-1">{t('contact.yourEmail')}</label>
                   <input
                     type="email"
                     name="email"
-                    placeholder="Enter Email"
+                    placeholder={t('contact.emailPlaceholder')}
                     value={formData.email}
                     onChange={handleInputChange}
                     className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
@@ -105,11 +107,11 @@ const ContactPage = () => {
                 </div>
                 
                 <div>
-                  <label className="block text-sm text-gray-600 mb-1">Subject:</label>
+                  <label className="block text-sm text-gray-600 mb-1">{t('contact.subject')}</label>
                   <input
                     type="text"
                     name="subject"
-                    placeholder="Subject"
+                    placeholder={t('contact.subjectPlaceholder')}
                     value={formData.subject}
                     onChange={handleInputChange}
                     className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
@@ -118,10 +120,10 @@ const ContactPage = () => {
                 </div>
                 
                 <div>
-                  <label className="block text-sm text-gray-600 mb-1">Message:</label>
+                  <label className="block text-sm text-gray-600 mb-1">{t('contact.message')}</label>
                   <textarea
                     name="message"
-                    placeholder="Write your message..."
+                    placeholder={t('contact.messagePlaceholder')}
                     value={formData.message}
                     onChange={handleInputChange}
                     className="w-full p-3 border border-gray-300 rounded h-32 focus:outline-none focus:ring-2 focus:ring-[#C8A44D] focus:border-transparent"
@@ -133,7 +135,7 @@ const ContactPage = () => {
                   type="submit"
                   className="w-full bg-[#C8A44D] text-white py-3 rounded font-bold hover:bg-[#b8943f] transition"
                 >
-                  Send Message
+                  {t('contact.sendMessage')}
                 </button>
               </form>
             </div>
@@ -150,7 +152,7 @@ const ContactPage = () => {
 
           {/* FAQs */}
           <div className="bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">FAQs</h2>
+            <h2 className="text-2xl font-bold text-gray-800 mb-6">{t('contact.faqs')}</h2>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
                 <div key={index} className="border-b border-gray-200 pb-4">

@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Heart } from 'lucide-react';
 import axios from 'axios';
 import Header from "../../components/Header";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const AdminRegister = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -32,7 +34,7 @@ const AdminRegister = () => {
   const backendUrl = import.meta.env.VITE_BACKEND_URL ;
    console.log(backendUrl);
   if (formData.password !== formData.confirmPassword) {
-    seterrorMessage("Passwords don't match!");
+    setError(t('adminRegister.errorPasswordMismatch'));
     return;
   }
    setLoading(true)
@@ -44,7 +46,7 @@ const AdminRegister = () => {
       password: formData.password,
     });
     console.log("Registration success:", response.data);
-    setSuccessMessage("✅ Admin registered successfully redirecting to Login!");
+    setSuccessMessage(t('adminRegister.successMessage'));
     setLoading(false)
     setTimeout(() => {
       navigate('/admin/login');
@@ -54,7 +56,7 @@ const AdminRegister = () => {
   } catch (error) {
     console.error("Registration failed:", error.response?.data || error.message);
     // alert( `${error.response?.data?.message || 'Registration failed. Please try again.'}` );
-    setError(`${error.response?.data?.message || 'Registration failed. Please try again.'}`);
+    setError(error.response?.data?.message || t('adminRegister.errorRegistration'));
     setLoading(false)
   }
 };
@@ -71,9 +73,12 @@ const AdminRegister = () => {
           <div className="w-full max-w-md">
             {/* Title */}
             <div className="mb-8">
-              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">Become an Admin</h1>
-              <p className="text-gray-600 font-semibold text-sm leading-relaxed">
-                Sign up to manage and verify seekers' applications, ensuring support reaches those in need managing the platform effectively sending real time tracking and reports to donors managing campaigns and funds also ensuring approved media content is shared on our community page.
+              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">{t('adminRegister.title')}</h1>
+              <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                {t('adminRegister.subtitle')}
+              </p>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {t('adminRegister.description')}
               </p>
             </div>
 
@@ -187,20 +192,20 @@ const AdminRegister = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-colors disabled:opacity-50 text-sm"
+                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 text-sm shadow-md hover:shadow-lg"
               >
-                {loading ? "Creating Account..." : "Register"}
+                {loading ? t('adminRegister.submitButtonLoading') : t('adminRegister.submitButton')}
               </button>
 
               {/* Login Link */}
               <div className="text-center pt-4">
-                <span className="text-gray-600 text-sm">Already have an account? </span>
+                <span className="text-gray-600 text-sm">{t('adminRegister.loginPrompt')} </span>
                 <Link to="/admin/login" className="text-amber-600 hover:text-amber-700 font-medium text-sm">
-                  Login
+                  {t('adminRegister.loginLink')}
                 </Link>
               </div>
             </form>
-          </div>
+          </div> 
         </div>
 
         {/* Right Side - Centered Kaaba Image */}

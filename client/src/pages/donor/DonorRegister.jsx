@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Heart } from 'lucide-react';
 import axios from 'axios';
 import Header from "../../components/Header";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const DonorRegister = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -32,12 +34,12 @@ const DonorRegister = () => {
     setError("");
     
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords don't match!");
+      setError(t('donorRegister.errorPasswordMismatch'));
       return;
     }
     
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters long");
+      setError(t('donorRegister.errorPasswordLength'));
       return;
     }
 
@@ -55,7 +57,7 @@ const DonorRegister = () => {
         localStorage.setItem('donorToken', response.data.token);
         localStorage.setItem('donorData', JSON.stringify(response.data.donor));
         
-        setSuccessMessage("Registration successful! Redirecting to login...");
+        setSuccessMessage(t('donorRegister.successMessage'));
         setTimeout(() => {
           navigate('/donor/login');
         }, 1500);
@@ -66,7 +68,7 @@ const DonorRegister = () => {
       } else if (error.response?.data?.errors) {
         setError(error.response.data.errors[0].msg);
       } else {
-        setError("Registration failed. Please try again.");
+        setError(t('donorRegister.errorRegistration'));
       }
     } finally {
       setLoading(false);
@@ -85,9 +87,12 @@ const DonorRegister = () => {
           <div className="w-full max-w-md">
             {/* Title */}
             <div className="mb-8">
-              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">Become a Verified Donor</h1>
+              <h1 className="text-3xl lg:text-4xl font-serif font-bold text-gray-900 mb-4">{t('donorRegister.title')}</h1>
+              <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                {t('donorRegister.subtitle')}
+              </p>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Sign up to give with confidence — verified profiles, clear reporting, real impact.
+                {t('donorRegister.description')}
               </p>
             </div>
 
@@ -96,14 +101,14 @@ const DonorRegister = () => {
               {/* Full Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Full Name:
+                  {t('donorRegister.fullNameLabel')}:
                 </label>
                 <input
                   type="text"
                   name="fullname"
                   value={formData.fullname}
                   onChange={handleChange}
-                  placeholder="Enter your Full name"
+                  placeholder={t('donorRegister.fullNamePlaceholder')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
                   required
                 />
@@ -112,14 +117,14 @@ const DonorRegister = () => {
               {/* Email */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email:
+                  {t('donorRegister.emailLabel')}:
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Enter your email"
+                  placeholder={t('donorRegister.emailPlaceholder')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm"
                   required
                 />
@@ -128,7 +133,7 @@ const DonorRegister = () => {
               {/* Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Password:
+                  {t('donorRegister.passwordLabel')}:
                 </label>
                 <div className="relative">
                   <input
@@ -136,7 +141,7 @@ const DonorRegister = () => {
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
-                    placeholder="****************"
+                    placeholder={t('donorRegister.passwordPlaceholder')}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
                     required
                   />
@@ -157,7 +162,7 @@ const DonorRegister = () => {
               {/* Confirm Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Confirm Password:
+                  {t('donorRegister.confirmPasswordLabel')}:
                 </label>
                 <div className="relative">
                   <input
@@ -165,7 +170,7 @@ const DonorRegister = () => {
                     name="confirmPassword"
                     value={formData.confirmPassword}
                     onChange={handleChange}
-                    placeholder="re-enter password"
+                    placeholder={t('donorRegister.confirmPasswordPlaceholder')}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12 text-sm"
                     required
                   />
@@ -201,16 +206,16 @@ const DonorRegister = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-colors disabled:opacity-50 text-sm"
+                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 text-sm shadow-md hover:shadow-lg"
               >
-                {loading ? "Creating Account..." : "Register"}
+                {loading ? t('donorRegister.submitButtonLoading') : t('donorRegister.submitButton')}
               </button>
 
               {/* Login Link */}
               <div className="text-center pt-4">
-                <span className="text-gray-600 text-sm">Already have an account? </span>
+                <span className="text-gray-600 text-sm">{t('donorRegister.loginPrompt')} </span>
                 <Link to="/donor/login" className="text-amber-600 hover:text-amber-700 font-medium text-sm">
-                  Login
+                  {t('donorRegister.loginLink')}
                 </Link>
               </div>
             </form>

@@ -2,8 +2,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Footer = () => {
+  const { t } = useLanguage();
   return (
     <footer style={{ backgroundColor: "#A9967E" }} className="text-gray-800">
       <div className="max-w-7xl mx-auto px-4 font-bold sm:px-6 lg:px-8 py-12">
@@ -14,42 +16,42 @@ const Footer = () => {
               <div className="p-2 rounded-xl mr-3 shadow-sm">
                 <img src="/images/download.png" alt="Logo" className="h-8 w-8 bg-none object-contain" />
               </div>
-              <span className="text-xl font-bold text-gray-800">Give With Haji</span>
+              <span className="text-xl font-bold text-gray-800">{t('footer.companyName')}</span>
             </div>
             <div className="space-y-3 text-sm">
-              <p><span className="font-semibold">Address:</span> 123 Dar Support Center, Riyadh, Saudi Arabia, 12345</p>
-              <p><span className="font-semibold">Phone:</span> +92 300 1234567</p>
-              <p><span className="font-semibold">Email:</span> support@givewithhaji.org</p>
+              <p><span className="font-semibold">{t('footer.address')}</span> {t('footer.addressValue')}</p>
+              <p><span className="font-semibold">{t('footer.phone')}</span> {t('footer.phoneValue')}</p>
+              <p><span className="font-semibold">{t('footer.email')}</span> {t('footer.emailValue')}</p>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-6 text-gray-800">Quick Links</h3>
+            <h3 className="text-lg font-semibold mb-6 text-gray-800">{t('footer.quickLinks')}</h3>
             <div className="space-y-3 text-sm">
-              <Link to="/" className="block hover:text-amber-700 transition-colors">Home</Link>
-              <Link to="/community" className="block hover:text-amber-700 transition-colors">Stories</Link>
-              <Link to="/learn-more" className="block hover:text-amber-700 transition-colors">How It Works</Link>
-              <Link to="/donor/login" className="block hover:text-amber-700 transition-colors">Donate</Link>
-              <Link to="/seeker/login" className="block hover:text-amber-700 transition-colors">Apply for Support</Link>
-              <Link to="/contact" className="block hover:text-amber-700 transition-colors">Contact</Link>
+              <Link to="/" className="block hover:text-amber-700 transition-colors">{t('footer.home')}</Link>
+              <Link to="/community" className="block hover:text-amber-700 transition-colors">{t('footer.stories')}</Link>
+              <Link to="/learn-more" className="block hover:text-amber-700 transition-colors">{t('footer.howItWorks')}</Link>
+              <Link to="/donor/login" className="block hover:text-amber-700 transition-colors">{t('footer.donate')}</Link>
+              <Link to="/seeker/login" className="block hover:text-amber-700 transition-colors">{t('footer.applyForSupport')}</Link>
+              <Link to="/contact" className="block hover:text-amber-700 transition-colors">{t('footer.contact')}</Link>
             </div>
           </div>
 
           {/* Social Media */}
           <div>
-            <h3 className="text-lg font-semibold mb-6 text-gray-800">Social Media</h3>
+            <h3 className="text-lg font-semibold mb-6 text-gray-800">{t('footer.socialMedia')}</h3>
             <div className="space-y-3 text-sm">
-              <a href="#" className="block hover:text-amber-700 transition-colors">Facebook</a>
-              <a href="#" className="block hover:text-amber-700 transition-colors">Instagram</a>
-              <a href="#" className="block hover:text-amber-700 transition-colors">Twitter (X)</a>
-              <a href="#" className="block hover:text-amber-700 transition-colors">LinkedIn</a>
+              <a href="#" className="block hover:text-amber-700 transition-colors">{t('footer.facebook')}</a>
+              <a href="#" className="block hover:text-amber-700 transition-colors">{t('footer.instagram')}</a>
+              <a href="#" className="block hover:text-amber-700 transition-colors">{t('footer.twitter')}</a>
+              <a href="#" className="block hover:text-amber-700 transition-colors">{t('footer.linkedin')}</a>
             </div>
           </div>
         </div>
 
         <div className="border-t border-stone-400 mt-8 pt-8 text-center text-sm">
-          <p className="text-gray-700">© 2025 Give With Haji - All Rights Reserved</p>
+          <p className="text-gray-700">{t('footer.copyright')}</p>
         </div>
       </div>
     </footer>
