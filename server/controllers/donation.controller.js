@@ -18,6 +18,10 @@ const MONTHLY_PRICE_IDS = {
 // ---------------------------
 const createCheckoutSession = async (req, res) => {
   try {
+    // checking origin of request
+    const origin = req.headers.origin || process.env.CLIENT_URL;
+     console.log("Request Origin:", origin);
+
     const { applicationId, donorId, amount, recurring } = req.body;
   
     const application = await Application.findById(applicationId);
@@ -68,8 +72,8 @@ const createCheckoutSession = async (req, res) => {
         recurring: recurring || "one_time",
         amount: amount.toString(),
       },
-      success_url: `${process.env.CLIENT_URL}/donor/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.CLIENT_URL}/donor/cancel`,
+     success_url: `${origin}/donor/success?session_id={CHECKOUT_SESSION_ID}`,
+     cancel_url: `${origin}/donor/cancel`,
     });
 
    
