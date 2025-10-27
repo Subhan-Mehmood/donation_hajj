@@ -69,3 +69,8 @@ It provides a transparent and efficient donation management system — where see
 | **Payments** | Stripe |
 
 
+## Running app
+
+install node modules on both folders server and client
+run (npm run dev) on client terminal
+run (npm start) on server terminal
